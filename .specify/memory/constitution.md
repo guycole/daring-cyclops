@@ -1,3 +1,13 @@
+<!--
+Sync Impact Report
+Version change: 0.1.0 to 1.0.0
+Modified sections: 3. Product and Architecture Invariants, 7. Persistence and Data Boundaries
+Added or removed sections: none
+Updated contributor guidance: AGENTS.md
+The SpecKit templates and existing feature specs already accommodate in-memory storage.
+Deferred follow-ups: none
+-->
+
 # Cyclops Project Constitution
 
 ## Purpose
@@ -32,7 +42,7 @@ The following principles are mandatory unless explicitly amended:
 - Game state, simulation time, scheduled events, and player actions must be isolated per game instance.
 - The server must run on Linux and support both local or LAN-hosted play and cloud-hosted deployment, including AWS.
 - The server must be packaged and deployed as a Docker container.
-- Backing services (PostgreSQL and Redis) must also be deployable as Docker containers for local and development environments.
+- The baseline deployment must run as a single backend container with in-memory game state. Any optional backing services must be deployable as Docker containers for local and development environments.
 - Cloud infrastructure, especially AWS infrastructure, must be managed declaratively with Terraform.
 - Non-cloud deployments must also use reproducible, version-controlled deployment artifacts and configuration.
 
@@ -67,12 +77,10 @@ Daring Cyclops is governed by virtual time rather than wall-clock time for gamep
 ---
 
 ## 7. Persistence and Data Boundaries
-- **PostgreSQL** is the designated store for durable data: player identity, cumulative scores, GRIPE records, NEWS entries, tournament configurations, and game history.
-- **Redis** is the designated store for ephemeral, high-frequency data: active session state, ship slots, kill queues, and pub/sub game events.
-- Both stores must be accessed through well-defined Go interfaces so implementations can be swapped (e.g., in-memory stubs for unit tests, real stores for integration and production).
-- Early feature phases may use in-memory implementations of these interfaces; the interfaces themselves must be defined before any feature that requires persistence.
-- Any schema migration or data model change for PostgreSQL must be tracked in a specification before implementation.
-- If hosted deployments require persistence, backup and restore expectations must be documented before production use.
+- Persistence is optional. The baseline deployment keeps game state in process memory and loses it when the server process exits.
+- A feature that needs persistent data must specify what must survive a restart and why. Select storage based on those requirements and the deployment constraints.
+- If a feature introduces a backing store, access it through a well-defined Go interface. Specify any schema migrations or persistent data model changes before implementation.
+- If a hosted deployment enables persistence, document backup and restore expectations before production use.
 
 ---
 
@@ -103,4 +111,4 @@ Daring Cyclops is governed by virtual time rather than wall-clock time for gamep
 ## 11. Adoption
 By contributing to, deploying, or administering Daring Cyclops, maintainers and contributors agree to follow the governance and architectural principles defined in this constitution.
 
-**Version**: 0.1.0 | **Ratified**: 2026-06-15 | **Last Amended**: 2026-06-15
+**Version**: 1.0.0 | **Ratified**: 2026-06-15 | **Last Amended**: 2026-12-25
