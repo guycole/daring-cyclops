@@ -9,7 +9,9 @@ import (
 	sessionv1 "github.com/guycole/daring-cyclops/gen/proto/session/v1"
 	sessionserver "github.com/guycole/daring-cyclops/internal/server/session"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 )
 
@@ -26,7 +28,7 @@ func TestGRPCSessionFullLifecycle(t *testing.T) {
 		PlayerName: "Kirk",
 		Config: &sessionv1.SessionConfig{
 			GameMode:         sessionv1.GameMode_GAME_MODE_REGULAR,
-			RomulansEnabled:  true,
+			AcheronEnabled:   new(true),
 			RespawnWaitTicks: 0, // instant respawn for testing
 		},
 	})
@@ -121,9 +123,13 @@ func TestGRPCSessionFullLifecycle(t *testing.T) {
 	if st.GetState() != sessionv1.SessionState_SESSION_STATE_ACTIVE {
 		t.Errorf("status.state = %v; want ACTIVE", st.GetState())
 	}
-	if len(st.GetFederationSlots()) != 9 {
-		t.Errorf("federation_slots len = %d; want 9", len(st.GetFederationSlots()))
+	if len(st.GetFederationSlots()) != 20 || len(st.GetEmpireSlots()) != 20 {
+		t.Fatalf("ship counts = %d and %d, want 20 each", len(st.GetFederationSlots()), len(st.GetEmpireSlots()))
 	}
+	if st.FederationSlots[19].GetShipName() != "Vega" || st.EmpireSlots[19].GetShipName() != "Welink" {
+		t.Error("status missing final flagship names")
+	}
+
 }
 
 // ---------------------------------------------------------------------------
@@ -210,4 +216,61 @@ func newSessionBufconnClient(t *testing.T) sessionv1.SessionServiceClient {
 	_ = time.Second
 
 	return sessionv1.NewSessionServiceClient(conn)
+}
+
+func TestAcheronSetting(t *testing.T) {
+	client := newSessionBufconnClient(t)
+	for _, tc := range []struct {
+		name   string
+		config *sessionv1.SessionConfig
+		want   bool
+	}{
+		{"no config", nil, true},
+		{"omitted", &sessionv1.SessionConfig{}, true},
+		{"enabled", &sessionv1.SessionConfig{AcheronEnabled: new(true)}, true},
+		{"disabled", &sessionv1.SessionConfig{AcheronEnabled: new(false)}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			created, err := client.CreateSession(t.Context(), &sessionv1.CreateSessionRequest{PlayerName: "Alice", Config: tc.config})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if created.GetConfig() == nil || created.Config.AcheronEnabled == nil || created.Config.GetAcheronEnabled() != tc.want {
+				t.Fatalf("confirmed config = %v, want Acheron %v", created.GetConfig(), tc.want)
+			}
+			joined, err := client.JoinSession(t.Context(), &sessionv1.JoinSessionRequest{SessionId: created.GetSessionId(), PlayerName: "Bob", PreferredSide: sessionv1.Side_SIDE_EMPIRE})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if joined.GetAcheronEnabled() != tc.want {
+				t.Fatalf("join Acheron = %v, want %v", joined.GetAcheronEnabled(), tc.want)
+			}
+		})
+	}
+}
+
+func TestTeamPopulationLimit(t *testing.T) {
+	client := newSessionBufconnClient(t)
+	ctx := t.Context()
+	game, err := client.CreateSession(ctx, &sessionv1.CreateSessionRequest{PlayerName: "A"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fed, emp := sessionv1.Side_SIDE_FEDERATION, sessionv1.Side_SIDE_EMPIRE
+	for i, name := range []string{"B", "C", "D", "E", "F", "G", "H", "I", "J", "K"} {
+		side := fed
+		if i%2 == 0 && i < 8 {
+			side = emp
+		}
+		resp, err := client.JoinSession(ctx, &sessionv1.JoinSessionRequest{SessionId: game.GetSessionId(), PlayerName: name, PreferredSide: side})
+		if i == 9 {
+			if status.Code(err) != codes.ResourceExhausted {
+				t.Fatalf("eleventh join: %v", err)
+			}
+		} else if err != nil {
+			t.Fatal(err)
+		} else if i == 8 && (!resp.GetSideRedirected() || resp.GetAssignedSide() != emp) {
+			t.Fatalf("expected tenth player redirected to Empire, got %v", resp)
+		}
+	}
 }

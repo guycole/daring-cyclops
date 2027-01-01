@@ -1,0 +1,25 @@
+# Standard galaxy draft. Only stargate positions are confirmed.
+# Coordinates are [x, y] from the lower left. The server populates free sectors per game.
+width: 75
+height: 75
+
+stargates:
+  - [11, 11]
+  - [37, 11]
+  - [66, 11]
+  - [11, 37]
+  - [37, 37]
+  - [66, 37]
+  - [11, 66]
+  - [37, 66]
+  - [66, 66]
+
+# No Void sectors yet. Each future row spans x_min through x_max at y, inclusive.
+void: []
+
+# Counts for random placement. The session option controls black holes.
+generation:
+  bases_per_side: 10
+  neutral_planets: 60
+  stars: {min: 100, max: 350, step: 5}
+  black_holes: {min: 10, max: 50, step: 1}

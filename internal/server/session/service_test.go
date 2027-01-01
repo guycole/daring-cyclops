@@ -285,8 +285,8 @@ func TestGetSessionStatus(t *testing.T) {
 	if st.GetSessionId() != sessionID {
 		t.Errorf("session_id = %q; want %q", st.GetSessionId(), sessionID)
 	}
-	if len(st.GetFederationSlots()) != 9 {
-		t.Errorf("federation_slots len = %d; want 9", len(st.GetFederationSlots()))
+	if len(st.GetFederationSlots()) != 20 {
+		t.Errorf("federation_slots len = %d; want 20", len(st.GetFederationSlots()))
 	}
 }
 

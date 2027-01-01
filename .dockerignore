@@ -1,0 +1,13 @@
+**
+!go.mod
+!go.sum
+!cmd/
+!cmd/**/*.go
+!config/
+!config/layout.go
+!config/galaxy.yaml
+!gen/
+!gen/**/*.go
+!internal/
+!internal/**/*.go
+**/*_test.go

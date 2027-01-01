@@ -152,3 +152,112 @@ is idiomatic and avoids forcing callers to supply raw integers.
 - Client supplies a raw int64: rejected because it is less usable from a CLI
   (users name tournaments, they do not generate integers).
 - UUID-based seed: rejected because UUIDs are not reproducible by the player.
+
+---
+
+## Reference: MegaWars as primary design source
+
+**Source**: `dox/megawars_original.md` (MegaWars Commander's Manual)
+
+MegaWars is a significantly closer model to the Daring Cyclops design goal than
+DECWAR. It introduces multi-player real-time combat, a full command vocabulary,
+ranked players, multiple ship types, and a pre-game lobby — all of which are
+central to Daring Cyclops. The following notes document key design facts sourced
+from the manual that directly influenced or corrected decisions in this feature.
+
+### Pre-Game Lobby Command Set
+
+MegaWars pre-game accepted 15 commands: ACTIVATE, CHRONICLES, EXIT, GRIPE,
+HELP, HISTORY, HONOR ROLL, NEWS, POINTS, QUIT, SET, SUMMARY, TIME, TYPE,
+USERS.
+
+The initial spec (FR-012) included only 9 (HELP, NEWS, USERS, POINTS, SUMMARY,
+TIME, GRIPE, QUIT, ACTIVATE). FR-012 has been updated to add CHRONICLES,
+HISTORY, HONOR ROLL, SET, and TYPE, aligning the lobby command set with
+MegaWars.
+
+- **CHRONICLES**: displays summarised results of past games (start/end time,
+  scores per side, ship counts, top scorer).
+- **HISTORY**: displays background narrative on the conflict (Coalition-Kryon in
+  MegaWars; Federation-Empire in Daring Cyclops).
+- **HONOR ROLL**: displays the current top-10 players per side by score within
+  the current game.
+- **SET**: configures output format, prompt style, scan format, and coordinate
+  defaults; settings are player-scoped and persist for the session.
+- **TYPE**: lists the current output and option settings (read-only counterpart
+  to SET).
+
+### Ship Types and Rank Restrictions
+
+Four ship classes, sourced directly from the MegaWars manual:
+
+| Ship Type | Min Rank    | Normal Range | Max Range | Notes                                          |
+|-----------|-------------|-------------:|----------:|------------------------------------------------|
+| Scout     | Lieutenant  | 14 sectors   | 16        | Heavy shields; recon role                      |
+| Fighter   | Cadet       | 6 sectors    | 8         | Workhorse; Cadets get trainer variant (50% firepower) |
+| Miner     | Captain     | 4 sectors    | 6         | Deploys photon mines; defensive role           |
+| Flagship  | Admiral     | 4 sectors    | 6         | Mobile starbase; can rearm allied ships; max 1 per team |
+
+### Player Ranks
+
+Four ranks with cumulative score promotion thresholds (cumulative score
+persists across sessions):
+
+| Rank        | Promotion At      | Allowed Ships                                        |
+|-------------|-------------------|------------------------------------------------------|
+| Cadet       | (starting rank)   | Fighter (trainer variant: 50% damage, 50% score)     |
+| Lieutenant  | 10,000 pts        | Scout, Fighter                                       |
+| Captain     | 100,000 pts       | Scout, Fighter, Miner                                |
+| Admiral     | 500,000 pts       | All types; Flagship requires no other active flagship on the team |
+
+### Canonical Ship Names
+
+Ship names are sourced directly from the MegaWars Commander's Manual and
+adapted to the Federation/Empire faction naming used in Daring Cyclops
+(Coalition → Federation; Kryons → Empire). Each team has 20 named ships across
+4 types, but only 5 may be active simultaneously per side.
+
+**Full Federation name registry (Coalition in MegaWars)**:
+
+| Scout  | Fighter  | Miner   | Flagship |
+|--------|----------|---------|----------|
+| Lazor  | Levant   | Lynx    | Lotus    |
+| Nike   | Nimrod   | Napier  | Nemesis  |
+| Rapier | Ronin    | Rigel   | Reliant  |
+| Saber  | Scorpion | Spartan | Shogun   |
+| Vanir  | Viper    | Voyager | Vega     |
+
+**Full Empire name registry (Kryons in MegaWars)**:
+
+| Scout  | Fighter  | Miner   | Flagship |
+|--------|----------|---------|----------|
+| Dirk   | Demon    | Delphos | Dagon    |
+| Griffin| Gargoyle | Gibbet  | Gordon   |
+| Hornet | Hunter   | Hansen  | Hydra    |
+| Talon  | Triton   | Tirade  | Tendril  |
+| Wasp   | Wolf     | Wight   | Welink   |
+
+All 20 ships per side are represented in the [session registry](data-model.md#canonical-ship-name-constants).
+Only five players may join each side and only one flagship per side may be active.
+
+### Galaxy Dimensions
+
+75×75 sector grid (columns 1–75, rows 1–75). The standard galaxy contains
+stars (`*`), stargates (`X`), black holes (blank on scan), and VOID regions
+(dense multi-black-hole zones caused by Acheron activity). Two stargates appear
+in the standard galaxy map (visible in section 1.1 of the manual).
+
+### Acheron NPC
+
+The [Acheron NPC specification](../005-acheron-npc/spec.md) covers the
+independent hostile ship. At most one Acheron exists per session. It uses a
+cloaking device that hides it from scan and prevents computer-lock targeting;
+it carries infinite energy and torpedoes; it respawns after destruction unless
+more than 3 players are active in the session. The VOID is described as the
+result of Acheron activity.
+
+### Session Structure
+
+MegaWars originally supported up to 4 concurrent game instances (3 using the
+standard 75×75 galaxy map, 1 using a random map). Multiple concurrent isolated
+sessions remain the correct model for Daring Cyclops.

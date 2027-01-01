@@ -1,0 +1,144 @@
+# Gameplay balance configuration
+
+**Status** Adopted design. Runtime configuration loading is pending.
+
+## Operator scenario
+
+An operator can tune gameplay using the [common YAML file](../../config/cyclops.example.yaml)
+without editing Go or rebuilding the Docker image. For example, set only
+`movement.duration_ticks.move` to 3, restart the server, and start a game.
+A MOVE beginning at tick 10 completes at tick 13. A queued SCAN waits until
+arrival. IMPULSE and GATE still take two ticks.
+
+## Requirements
+
+- **FR-001** Treat numerical balance values in feature specifications as
+  defaults. Keep rules such as command ordering, access control, and the
+  distinction between warp and impulse in server logic.
+- **FR-002** Follow the [startup configuration rules](../003-simulation-engine/spec.md).
+  Support a read-only mounted file in Docker. Merge partial overrides by
+  field before validation. Distinguish omission from an explicit zero.
+  Reject unknown or duplicate keys and invalid combinations before serving.
+  Identify the offending YAML path and expected units or range.
+- **FR-003** Resolve typed settings once per session, including allowed
+  session overrides such as respawn wait. Keep the result immutable and
+  separate from changing balances, damage, and timers. Apply the same
+  rules to human and automated players. Clients cannot override costs.
+- **FR-004** Record the effective gameplay values and layout revision with
+  the tournament seed and server version for replay. Keep operational
+  settings and secrets out of that record. A seed alone does not identify
+  a ruleset. Preserve the record when persistence is introduced.
+- **FR-005** Express gameplay durations in simulation ticks, distances in
+  sectors, promotion thresholds in cumulative points, and percentages
+  on a 0–100 scale. Validate positive durations and ranges, safe warp at
+  or below maximum, and strictly increasing positive promotion thresholds.
+  Apply the [energy profile validation rules](../009-ship-systems/spec.md).
+- **FR-006** For each new balance setting, document the unit, default,
+  allowed range, and effects on related values. Cover overrides and invalid
+  values in tests. Derive dependent quantities such as yellow alert energy.
+
+- **FR-007** Default `notifications.ship_combat_scope` to `global` within
+  each game. This is the only initial value. If playtesting favors local
+  reports, define a radius in sectors and recipient rules before enabling
+  a local option. Planetary fire has its own announcement rule.
+
+## Coverage
+
+| Topic | Defaults currently documented | Still to decide |
+| --- | --- | --- |
+| Movement | Command durations, one-tick engine stall, class warp ranges, [damage-based range limits](../008-ship-movement/spec.md#damaged-warp-range) and towing multiplier | Propulsion costs |
+| Energy, shields and hull | Per-profile energy and hull capacities, alert percentage, shield activation cost | Transfer losses and docking amounts |
+| [Ship shield damage](../009-ship-systems/spec.md#ship-shield-damage) | 75% energy cost, 10% minimum depletion factor, nova loss of 20–30% of capacity | Fractional rounding |
+| [Torpedo flight](../011-combat-weapons/spec.md#photon-torpedoes) | One tick between burst launches, two sectors per tick starting one tick after launch | Range distribution |
+| [Torpedo accuracy and misfires](../011-combat-weapons/spec.md#torpedo-accuracy-and-misfires) | 10% normal drift, up to 5% each from damage and shields, 4% misfire chance, 10% extra drift, abort remaining burst, 20% chance of 50–350 tube damage on misfire | — |
+| [Torpedo reload](../011-combat-weapons/spec.md#photon-torpedoes) | Three ticks per launch plus one per complete 100 tube damage points per launch | — |
+| [Torpedo deflection](../011-combat-weapons/spec.md#torpedo-deflection) | Enabled, 10% probability offset, 5% shield loss scale | — |
+| [Torpedo manufacture](../009-ship-systems/spec.md#torpedo-manufacture) | 100 installation energy units per round, up to 10 rounds per DOCK at a starbase or Flagship and 5 at a planet | Flagship reserve capacity |
+| Planets and bases | Finite shared energy reserve for resupply and phaser defense, independent regeneration, 1,000 shield points per starbase | Starting energy, capacity, regeneration per tick, firing range, interval and shot cost by installation type |
+| Stargates | Maximum distance | Initial and maximum gate energy, recharge per tick, costs by class, nova disable threshold and recovery rate |
+| Weapons | Trainer damage percentage | Remaining weapon damage and timing |
+| [Ship phasers](../011-combat-weapons/spec.md#ship-phasers) | Two banks, ten sectors, 50–500 energy, four ticks per bank, configurable damage modifiers and overheating | Overheat severity and planetary hit chance |
+| [Photon mines](../011-combat-weapons/spec.md#photon-mines) | One torpedo equivalent, one-sector blast radius, 50% chance per adjacent mine, one tick per generation | — |
+| Novas | Two-sector radius, 50% ignition per adjacent star per blast, one tick per generation, three builds or 200–299 shield points per hit | Duration, ship damage by distance and mine trigger chance |
+| [Subsystem damage](../009-ship-systems/spec.md#subsystem-damage) | Inoperative at 300 points, critical hit threshold 170, 10% roll offset, 50% device share, 50-point hull variance | Computed targeting errors |
+| [Device repairs](../009-ship-systems/spec.md#explicit-repairs) | 30 points per device per tick plus 50 per default REPAIR over four ticks, double explicit rate docked | Hull repair amounts |
+| Life support | Five reserve ticks, checked after repairs | — |
+| Scoring | Trainer percentage and promotion points | Points per event |
+
+Player ships cannot generate energy. Keep that rule fixed across profiles.
+Validate `mines.damage_torpedo_equivalents` as a positive multiplier,
+`mines.blast_radius_sectors` as a whole number from 1 to 74, and
+`mines.cascade_percent` as a whole percentage from 0 to 100. Zero disables
+chain reactions without disabling direct detonations. Require a positive
+integer for each of `mines.cascade_delay_ticks` and `novas.cascade_delay_ticks`
+(both default to 1). Require an integer from 1 to 74 for
+`novas.blast_radius_sectors`. Require positive integers for
+`starbases.shield_capacity`, `novas.planet_build_damage` and both inclusive
+bounds of `novas.starbase_shield_damage`. Reject a minimum above the maximum.
+
+Require whole percentages from 0 through 100 for `shields.absorption_energy_percent`,
+`shields.minimum_depletion_factor_percent` and both `shields.nova_loss_percent`
+bounds. Reject a minimum above the maximum. Equal bounds give a fixed loss.
+
+Require a positive integer for `torpedoes.manufacturing_energy_per_round`
+(default 100) for both planets and starbases. Require positive integer
+round counts for `starbase`, `planet` and `flagship` under
+`torpedoes.replenishment_per_dock`.
+Require a positive integer for `torpedoes.sectors_per_tick` (default 2).
+Require a positive integer for `torpedoes.burst_interval_ticks` (default 1).
+This interval controls launch spacing independently of flight speed.
+Require positive integers for `torpedoes.reload.ticks_per_torpedo` and
+`torpedoes.reload.damage_per_additional_tick` (tube damage points).
+Under `torpedoes.accuracy` and `torpedoes.misfire`, require all percentage
+fields to be whole numbers from 0 through 100. Require a boolean
+`abort_remaining_burst` and nonnegative integer damage bounds with
+`minimum_tube_damage` ≤ `maximum_tube_damage`. Equal bounds give fixed damage.
+Under `torpedoes.deflection`, require a boolean `enabled` and whole percentages
+from 0 through 100 for `probability_offset_percent` and
+`shield_loss_scale_percent`. A zero scale makes successful deflections free.
+
+Validate `phasers` settings as follows. Require positive integers for bank
+count, maximum range in sectors, base cooldown ticks and damage points per
+additional tick. Require positive whole energy units with minimum ≤ default
+≤ maximum and a nonnegative whole surcharge. Require whole percentages
+from 0 through 100 for both attenuation bounds and damaged effectiveness.
+Reject reversed bounds. Require a positive unshielded multiplier, a boolean
+overheating switch, a nonnegative integer roll × energy threshold and a
+nonnegative whole BUILD damage limit.
+
+Require a positive integer for `movement.engine_stall_ticks`. Require
+`movement.maximum_deviation_percent` to be a whole percentage from 1
+through 100 (default 25). It scales the maximum navigation error on a
+failed check without changing the probability of failure. Derive
+[device reliability](../009-ship-systems/spec.md#subsystem-degradation)
+from current damage and the configured inoperative threshold.
+
+Require positive integer damage points for `subsystems.critical_damage` and
+`subsystems.critical_hits.threshold`. Under `subsystems.critical_hits`,
+require a nonnegative integer point limit for `hull_variance` and whole
+percentages from 0 through 100 for `random_offset_percent` and
+`device_damage_percent`. Subtract the configured device share from
+penetrating damage before applying hull variance.
+
+Require a nonnegative integer for `subsystems.repairs.automatic_per_tick`.
+Zero disables only automatic device repairs. Under `subsystems.repairs`,
+require positive integers for `default_underway` (points per device),
+`default_duration_ticks` and `docked_speed_multiplier`. Derive the default
+docked amount from the underway amount and multiplier. Require a positive
+integer for `subsystems.life_support.reserve_ticks`.
+
+Pending settings are design topics. Add their YAML keys when the owning
+feature defines their semantics and defaults. Keep spatial layout and
+random placement counts in [galaxy.yaml](../../config/galaxy.yaml).
+
+## Acceptance checks
+
+1. With no overrides, reproduce the documented class profiles, ranges,
+   command durations, and promotion thresholds.
+2. Apply the single-field MOVE override above. Verify other settings and
+   sequential command processing remain intact.
+3. Reject a zero duration, safe range above maximum, reversed promotion
+   thresholds, and an unknown key. Report each failing field.
+4. Replay identical inputs with the same version, layout, seed and resolved
+   values. Verify identical outcomes. Changing only the MOVE duration
+   produces a distinguishable ruleset even with the same seed.

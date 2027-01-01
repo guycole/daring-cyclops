@@ -34,7 +34,7 @@ gRPC testing without real sockets
 **Project Type**: Separate CLI client and gRPC server binaries in one Go module
 
 **Performance Goals**: All session lifecycle RPCs complete in under 100 ms on a
-local or LAN-hosted server; up to 18 concurrent players per session
+local or LAN-hosted server; up to 10 players per session, 5 per side
 
 **Constraints**: gRPC with Protocol Buffers as source of truth; no authentication
 for this feature; no persistence; server is authoritative for all session state,
@@ -57,7 +57,8 @@ isolation
 - **gRPC and protobuf contract**: PASS. All session operations defined as
   protobuf RPCs in `proto/session/v1/session.proto`.
 - **Server authority**: PASS. Server enforces all state transitions, side
-  assignments, and kill-queue rules; the client is presentation only.
+  assignments, and kill-queue rules; the client is presentation only
+  (thin client design: no game logic, state, or validation on the client).
 - **Multiple concurrent game instances**: PASS. Session IDs and per-instance
   isolation are central to the design.
 - **Simulation time model**: PASS. Kill-queue countdown is expressed in

@@ -58,8 +58,8 @@ message SessionConfig {
   // Required when game_mode is TOURNAMENT. The server derives the seed from
   // this name; the raw seed is never accepted from clients.
   string tournament_name = 2;
-  // Whether the Romulan NPC is present. Default: true.
-  bool romulans_enabled = 3;
+  // Enable the Acheron NPC. Omission defaults to true.
+  optional bool acheron_enabled = 3;
   // Whether black holes are placed in the galaxy. Default: false.
   bool black_holes_enabled = 4;
   // Simulation ticks a killed player must wait before returning to the lobby.
@@ -189,8 +189,8 @@ message JoinSessionResponse {
   bool side_redirected = 2;
   // Human-readable explanation when side_redirected is true.
   string redirect_reason = 3;
-  // Whether the session has Romulans and black holes, for lobby display.
-  bool romulans_enabled = 4;
+  // Whether the session enables the Acheron and black holes, for lobby display.
+  bool acheron_enabled = 4;
   bool black_holes_enabled = 5;
 }
 

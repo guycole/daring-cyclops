@@ -1,0 +1,156 @@
+# Proposed cyclopsd defaults. Configuration loading is pending implementation.
+server:
+  listen: "127.0.0.1:50051"
+
+simulation:
+  # Duration per tick. For example, 250ms gives four ticks per second.
+  tick_interval: "1s"
+  # Session creation may override this wait in simulation ticks.
+  respawn_wait_ticks: 120
+
+galaxy:
+  # Relative to this configuration file.
+  layout: "galaxy.yaml"
+  # Proposed number of hidden devices per game, excluding Acheron equipment.
+  acheron_device_count: 2
+
+# Playtest defaults. Ship and shield capacities use energy units. Hull capacity uses damage points.
+ship_energy:
+  yellow_alert_percent: 20
+  raise_shields_cost: 100
+  profiles:
+    scout:    {ship_capacity: 5000, shield_capacity: 5000, hull_capacity: 2500}
+    fighter:  {ship_capacity: 5000, shield_capacity: 2500, hull_capacity: 2500}
+    # Cadet Fighter variant, not a separate ship class.
+    trainer:  {ship_capacity: 5000, shield_capacity: 5000, hull_capacity: 2500}
+    miner:    {ship_capacity: 5000, shield_capacity: 3500, hull_capacity: 2500}
+    flagship: {ship_capacity: 10000, shield_capacity: 5000, hull_capacity: 5000}
+
+subsystems:
+  critical_damage: 300
+  repairs:
+    automatic_per_tick: 30  # Damage points per damaged device
+    default_underway: 50
+    default_duration_ticks: 4
+    docked_speed_multiplier: 2  # Default docked repair is 50 × 2 = 100 points.
+  life_support:
+    reserve_ticks: 5
+  critical_hits:
+    threshold: 170
+    random_offset_percent: 10
+    device_damage_percent: 50
+    hull_variance: 50
+
+# Ship shields. Nova loss is a percentage of full shield capacity.
+shields:
+  absorption_energy_percent: 75
+  minimum_depletion_factor_percent: 10
+  nova_loss_percent:
+    min: 20
+    max: 30
+
+# Gameplay balance defaults. Durations are per command, in simulation ticks.
+movement:
+  engine_stall_ticks: 1
+  # Maximum course error as a percentage of distance at critical computer damage.
+  maximum_deviation_percent: 25
+  towing_energy_multiplier: 3
+  duration_ticks:
+    impulse: 2
+    move: 2
+    gate: 2
+  # Ranges are in sectors. Trainer uses Fighter propulsion.
+  # Warp damage scales maximum only. The safe threshold stays fixed.
+  warp_range:
+    scout:    {safe: 14, maximum: 16}
+    fighter:  {safe: 6, maximum: 8}
+    miner:    {safe: 4, maximum: 6}
+    flagship: {safe: 4, maximum: 6}
+  # Energy costs await movement balancing decisions.
+
+stargates:
+  range_sectors: 35
+  # Gate capacity, recharge and class charges are pending.
+
+notifications:
+  # Global means everyone in the same game, subject to visibility rules.
+  ship_combat_scope: global
+
+weapons:
+  trainer_damage_percent: 50
+
+phasers:
+  banks: 2
+  maximum_range: 10
+  energy:
+    minimum: 50
+    default: 200
+    maximum: 500
+    shields_raised_surcharge: 200
+  attenuation:
+    minimum_percent: 90
+    maximum_percent: 92
+  unshielded_damage_multiplier: 2
+  damaged_system_effectiveness_percent: 80
+  cooldown:
+    base_ticks: 4
+    damage_per_additional_tick: 100
+  overheating:
+    enabled: true
+    # Overheat when a roll from 1 through 100 times firing energy exceeds this value.
+    threshold: 18900
+  maximum_planet_build_damage: 1
+
+torpedoes:
+  manufacturing_energy_per_round: 100
+  replenishment_per_dock:
+    starbase: 10
+    planet: 5
+    flagship: 10
+  sectors_per_tick: 2
+  burst_interval_ticks: 1
+  # Maximum lateral drift per sector, expressed as a percentage.
+  accuracy:
+    normal_deviation_percent: 10
+    maximum_damage_deviation_percent: 5
+    maximum_shield_deviation_percent: 5
+  misfire:
+    probability_percent: 4
+    additional_deviation_percent: 10
+    tube_damage_chance_percent: 20
+    minimum_tube_damage: 50
+    maximum_tube_damage: 350
+    abort_remaining_burst: true
+  reload:
+    ticks_per_torpedo: 3
+    damage_per_additional_tick: 100
+  deflection:
+    enabled: true
+    probability_offset_percent: 10
+    shield_loss_scale_percent: 5
+
+mines:
+  damage_torpedo_equivalents: 1
+  blast_radius_sectors: 1
+  # Independent roll per adjacent armed mine, including diagonals.
+  cascade_percent: 50
+  cascade_delay_ticks: 1
+
+starbases:
+  shield_capacity: 1000
+
+novas:
+  blast_radius_sectors: 2
+  planet_build_damage: 3
+  starbase_shield_damage: {min: 200, max: 299}
+  # Independent chance per adjacent star for each nova.
+  ignition_percent: 50
+  cascade_delay_ticks: 1
+
+
+scoring:
+  trainer_score_percent: 50
+  promotion_points:
+    lieutenant: 10000
+    captain: 100000
+    admiral: 500000
