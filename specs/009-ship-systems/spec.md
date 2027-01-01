@@ -24,6 +24,66 @@ Combined energy is descriptive only. An engine cannot draw shield energy
 without a transfer. The [Acheron NPC](../005-acheron-npc/spec.md) has
 unlimited ship energy. Acquiring its cloaking device does not grant that supply.
 
+## Acheron cloaking
+
+- **FR-058** Apply the same cloak rules to human ships, automated ships
+  and the Acheron NPC. Activating, maintaining and dropping the cloak
+  cost no energy. An equipped ship can toggle it at zero energy.
+  [Void access and gate eligibility](../004-galaxy-model/spec.md) depend
+  on carrying the device, even while the cloak is off.
+- **FR-059** Hide cloaked ships from scans and prevent all phaser locks,
+  including those by planets and bases. Cloaking provides no damage
+  resistance. Taking damage does not break a surviving ship's cloak.
+  MOVE, IMPULSE, GATE, mine laying and radio use preserve cloak state.
+  Existing radio and sensor visibility rules still apply.
+- **FR-060** Drop cloak when phasers discharge or the first torpedo
+  actually launches, including a misfire. Resolve the state change
+  before reporting the shot. Queuing, waiting for a weapon and rejecting
+  a command without firing leave the cloak unchanged. Apply ordinary
+  visibility rules after firing, including inside the Void.
+- **FR-061** Require explicit decloaking before DOCK, CAPTURE or BUILD.
+  Both ships must be uncloaked to establish and maintain a tractor link.
+  Reject cloak activation while linked. Check these conditions at command
+  execution and reject incompatible actions without changing cloak state.
+- **FR-062** Each phaser discharge or torpedo launch at tick T prevents
+  cloak activation until T + `cloaking.recloak_cooldown_ticks` (default 3).
+  Restart the cooldown on every launch in a burst, including misfires.
+  Rejected shots and mine laying do not start or extend it. Check at
+  execution time and reject early activation without delaying the queue.
+  Expiry permits activation but does not automatically cloak the ship.
+- **FR-063** Require shields down to activate the cloak. Reject activation
+  with shields up and leave them raised. A successful shield raise drops
+  cloak immediately. A failed raise preserves cloak. Decloaking never
+  raises shields automatically. Only firing weapons starts or resets the
+  cooldown in FR-062.
+
+### Cloaking acceptance checks
+
+1. With shields down, activate cloak at zero energy and advance several ticks. Verify the
+   ship remains hidden and cannot dock until it drops cloak. Verify a
+   cloaked ship at either end prevents tractor attachment.
+2. Queue a friendly phaser shot followed by a torpedo burst. Verify the
+   rejection preserves cloak and the first launch breaks it, even on a
+   misfire. Repeat with an Acheron firing phasers and verify concealment
+   ends at discharge.
+3. Transit a gate into the Void while cloaked, lay a mine, send TELL and
+   survive a torpedo hit. Verify cloak persists. Reject CAPTURE and BUILD
+   until the ship decloaks, then verify normal planet rules apply and
+   observers without devices still cannot see the ship in the Void.
+4. Fire phasers at tick 10. Reject activation at 12 and permit it at 13.
+   In a separate trial launch torpedoes at 10 and 11. Verify eligibility
+   starts at 14, independently of any remaining reload delay. With a
+   five-tick override, verify eligibility starts at 16. Reject zero,
+   negative and fractional cooldowns at startup.
+5. With shields up, verify cloak activation fails without lowering them.
+   Lower shields, cloak and force a failed shield raise. Verify the ship
+   stays cloaked. Raise shields successfully and verify concealment ends.
+   Lower shields again and verify immediate cloaking is possible without
+   recent weapons fire. Decloak manually and verify shields remain down.
+6. Fire while cloaked at tick 10. Verify shields stay down. Raise and
+   lower them before tick 13 and verify the original cooldown still
+   expires at tick 13 with default settings.
+
 ## Hull damage
 
 - **FR-024** A newly commissioned player ship starts with zero hull damage.
@@ -52,7 +112,9 @@ fractional capacities at startup with the offending YAML path.
   percentages under `shields` as fractions. Calculate both results before
   changing either balance. Clamp shield energy at zero and automatically
   lower exhausted shields. Resolve the next hit using the updated state.
-  Ships cannot regenerate shield energy.
+  Player ships cannot regenerate shield energy. Only the
+  [Acheron NPC](../005-acheron-npc/spec.md#combat-resources) regenerates
+  its shield reserve.
 - **FR-027** For each nova striking an exposed ship with raised shields,
   replace ordinary depletion with a uniform whole percentage drawn from
   the session random generator (20 through 30 inclusive by default).
@@ -76,19 +138,23 @@ remains open.
 
 ## Subsystem damage
 
-- **FR-028** Track damage independently for nine devices on each player
+- **FR-028** Track damage independently for ten devices on each player
   ship. These are warp engines, impulse engines, photon torpedo tubes,
   phaser control, deflector shields, computer, life support, subspace
-  radio and tractor beam. Each starts at zero. Positive damage below
+  radio, tractor beam and sensors. Each starts at zero. Positive damage below
   `subsystems.critical_damage` degrades the device. At or above the
   threshold (default 300 points), it is inoperative. Retain excess damage.
+- **FR-064** An installed Acheron device is immune to subsystem damage
+  until the ship is destroyed. Exclude it from critical hit selection,
+  degradation and repairs. Damage to other systems still limits their
+  functions, including sensor range, without disabling the device.
 - **FR-029** For a penetrating phaser or photon torpedo hit, let P be the
   damage after shield absorption. A critical hit occurs when
   P × (R + 0.10) ≥ 170. Reuse the second [deflection draw V](../011-combat-weapons/spec.md#torpedo-deflection)
   as R for a failed torpedo deflection. Otherwise draw R uniformly from
   [0, 1) using the session generator. Skip the check for deflected or
   fully absorbed shots. A noncritical hit adds P to hull damage.
-- **FR-030** On a critical hit, select one of the nine devices uniformly
+- **FR-030** On a critical hit, select one of the ten devices uniformly
   using the session generator. Add 50% of P to its damage. A hit to
   deflector shields drops them immediately, even below 300 points.
   Add the remaining share of P to hull damage with an independent uniform
@@ -102,6 +168,10 @@ no device damage. At R = 0.75 and U = 0.5, verify 100 hull damage and
 Select healthy shields and verify they drop at 100 damage. Repeat with
 a failed deflection using V = 0.75 and verify no new critical roll.
 Replay the same inputs and seed to reproduce device selection and damage.
+Repeat with an Acheron device installed and verify the same subsystem
+takes the same damage. After a nonlethal critical hit inside the Void,
+verify the ship retains Void access and can still operate the cloak
+under the usual shield and cooldown rules.
 
 ## Subsystem degradation
 
@@ -118,7 +188,9 @@ available for diagnosis and recovery.
 
 - **FR-037 Radio** Check transmission once per message. If successful, check
   reception separately for each eligible recipient using their radio.
-  A failed reception loses only that copy. Keep mandatory global combat
+  A failed reception loses only that copy. Apply these checks to
+  [remote friendly ship reports](../014-team-intelligence/spec.md#friendly-ship-reports).
+  Keep mandatory global combat
   and planetary announcements independent of player radio traffic.
 - **FR-038 Deflector shields** Multiply the stored shield fraction by reliability
   for absorption and torpedo deflection. With 80% charge and 75 damage,
@@ -133,7 +205,7 @@ available for diagnosis and recovery.
   Invalid moves still return immediately. GATE uses neither engine.
 - **FR-040 Computer and tractor beam** Roll for computed targeting and
   navigation accuracy using computer reliability. Roll for tractor lock
-  acquisition using the towing ship's tractor beam reliability. A failed
+  acquisition using the initiating ship's tractor beam reliability. A failed
   lock leaves both ships unattached.
 - **FR-041 Weapons and life support** Use the existing
   [phaser power and cooldown rules](../011-combat-weapons/spec.md#ship-phasers).
@@ -141,6 +213,11 @@ available for diagnosis and recovery.
   and increase reload time. Do not
   add a separate firing failure roll for these devices. Life support uses
   the emergency countdown in FR-034 once inoperative.
+- **FR-057 Sensors** Track sensor damage separately from computer damage.
+  Apply the same critical threshold, automatic repairs and REPAIR command
+  as for other devices. Sensor damage degrades [scans and passive detection](../013-scan/spec.md#sensor-damage-and-passive-warnings).
+  Computer damage affects automated threat assessment independently.
+  Neither failure suppresses mandatory game announcements.
 
 **Acceptance checks** At 150 radio damage, a transmission draw of 0.50
 fails and 0.49 succeeds. After a successful send, two equally damaged
@@ -226,6 +303,8 @@ the threshold returns to 2,000.
   Use ship energy alone. The threshold is 2,000 units for the Flagship and
   1,000 for all other player ships. Clear the low-energy warning above it.
 - **FR-007** Friendly ships may dock with the Flagship for resupply.
+  Docking, resupply and transfers never move an installed
+  [Acheron device](../004-galaxy-model/spec.md) between ships.
   Deduct supplied energy from the Flagship's own ship energy reserve.
 - **FR-008** Only Admirals may command a Flagship. Each team may operate
   one at a time. Its safe warp range is four sectors and its maximum is six.
@@ -245,15 +324,16 @@ the threshold returns to 2,000.
   on demand for docked ships. Each round costs 100 energy units by
   default, configured by `torpedoes.manufacturing_energy_per_round`.
   Use the same regenerating reserve as refueling and defensive phaser fire.
-  Installations keep no torpedo stockpile. Only energy regenerates.
+  Installations keep no torpedo stockpile.
 - **FR-043** Supply only whole rounds that fit aboard the ship and are
   affordable at the time of resupply, subject to the docking limit.
-  Debit the installation once for the rounds actually delivered. A full
-  magazine or insufficient energy for one round costs nothing.
+  Debit the installation once for the rounds actually delivered. If all
+  eligible torpedo stores are full or energy cannot cover one round,
+  charge nothing for torpedoes.
 - **FR-044** Each DOCK supplies up to 10 torpedoes from a friendly
   starbase, 5 from a friendly planet or 10 from a friendly Flagship.
   Configure each limit under `torpedoes.replenishment_per_dock`.
-  Limit delivery to free magazine space and available supply. A Flagship
+  Limit delivery to free storage and available supply. A Flagship
   transfers existing reserve torpedoes and deducts only the rounds
   delivered. The manufacturing energy charge applies only to installations.
 
@@ -261,7 +341,7 @@ the threshold returns to 2,000.
 and the default cost. With room and docking allowance
 for three rounds, supply two and leave 50 energy. Verify another request
 delivers none. Regenerate 50 energy and verify the next request delivers
-one and leaves zero for defense. Repeat with a full magazine and verify
+one and leaves zero for defense. Repeat with all torpedo stores full and verify
 the reserve remains unchanged. Override the cost to 125 and verify that
 two rounds consume all 250 units.
 
@@ -272,15 +352,84 @@ retains two. Repeat with only three empty slots and verify it retains
 nine. MegaWars lists the installation limits. The Flagship limit is a
 Cyclops default.
 
+## Mine manufacture
+
+- **FR-049** Only friendly planets and starbases manufacture ammunition
+  for docked ships. No ship, including a Flagship, manufactures photon
+  mines or torpedoes. A Flagship supplying a Miner transfers existing
+  mines from its fleet reserve and deducts exactly the quantity delivered.
+- **FR-050** Manufacture mines on demand for Miners and Flagship reserves.
+  Each mine costs 100 installation energy units by default. Each DOCK
+  supplies up to 10 mines from a starbase or 5 from a planet. Apply these
+  limits separately from torpedo limits. Deliver only whole mines that
+  fit and that the remaining installation energy can cover. Charge only
+  for mines delivered. Follow FR-048 for Flagship ammunition priority.
+
+**Acceptance checks** With full torpedo stores and ten empty mine slots,
+verify a starbase supplies ten mines for 1,000 energy and a planet supplies
+five for 500. With 250 energy available, either supplies two and retains
+50 energy. A Flagship with three reserve mines and ample ship energy can
+supply at most three to a Miner. A second request yields none.
+
+## Flagship ammunition
+
+- **FR-045** Track the Flagship's ready magazine (10 torpedoes), fleet
+  reserve (50 torpedoes) and mine reserve (50 photon mines) separately.
+  Fire only from the ready magazine. Both personal RELOAD and friendly
+  resupply under FR-044 draw from the same fleet reserve. Mine reserves
+  supply friendly Miners only. The Flagship cannot deploy mines or move
+  them into its ready magazine.
+- **FR-046** Only a Flagship may issue RELOAD. When it reaches the head
+  of the command queue, reject a full magazine or empty torpedo reserve
+  without spending ticks. Otherwise hold subsequent commands for 10 ticks,
+  even for a partial refill. The Flagship remains vulnerable throughout.
+  [Automatic tube reloading](../011-combat-weapons/spec.md#photon-torpedoes)
+  after firing must finish before RELOAD can start.
+- **FR-047** At completion transfer the lesser of current free magazine
+  space and remaining reserve torpedoes. Update both counts together.
+  Resolve competing DOCK and RELOAD actions in session event order so
+  a round can be issued only once. Never refill the magazine automatically
+  from reserves after a burst.
+- **FR-048** When a Flagship docks at a friendly starbase or planet,
+  DOCK automatically fills the ready magazine first, then the fleet
+  torpedo reserve, then the mine reserve. Skip full stores. Both torpedo
+  stores share one FR-044 allowance per DOCK. Charge the installation
+  only for rounds delivered under FR-042 and FR-043. No separate supply
+  command or DOCK selector is required. RELOAD remains an internal transfer.
+
+**Acceptance checks** Start RELOAD at tick 20 with three ready and 50
+reserve torpedoes. Verify no transfer through tick 29. At tick 30 verify
+ten ready and 43 in reserve before a queued STATUS runs. Repeat with
+five reserve rounds and supply three to a visitor during the wait.
+Verify five ready and zero reserve at completion. Both cases leave mines
+unchanged. Override the delay to six ticks and verify completion at 26.
+
+With ample installation energy and full mine stores, start at four ready
+and 30 reserve torpedoes. Three successive starbase DOCK commands yield
+(10, 34), (10, 44) and (10, 50). Verify torpedo charges of 1,000, 1,000
+and 600 energy. From the same starting state, two planetary DOCK commands
+yield (9, 30) and (10, 34). With only 500 energy available for torpedoes,
+a starbase delivers five to the ready magazine and none to reserves.
+
 ## Planet and starbase defenses
 
 - **FR-019** Each planet and starbase has its own finite energy reserve.
-  Charge that reserve for energy transfers, [torpedo manufacture](#torpedo-manufacture)
-  and defensive phaser shots. Never spend more than is available.
+  Charge that reserve for energy transfers, [torpedoes](#torpedo-manufacture),
+  [mines](#mine-manufacture) and defensive phaser shots. Never spend more than is available.
   At zero energy the installation remains intact. Regeneration under FR-014
   restores resupply and firing as each cost becomes affordable.
   Track starbase shields separately from this reserve for
   [nova damage](../011-combat-weapons/spec.md#nova-effects).
+- **FR-056** At galaxy generation, fill every planet and starbase to
+  its configured operational energy capacity. This applies once per new
+  game, including installations in the Void. Capture and [conversion](../012-planet-capture/spec.md#build)
+  preserve the existing balance.
+- **FR-052** Each simulation tick, restore 25 energy units per planet
+  (capacity 5,000) and 50 per starbase (capacity 10,000). Independently
+  restore 10 shield points per surviving starbase (capacity 1,000), even
+  at zero energy. Cap each reserve separately. Rates are independent of
+  player count and command activity. Regeneration never restores lost
+  BUILDs or destroyed installations. See [balance settings](../010-gameplay-balance/spec.md).
 - **FR-020** Neutral planets, captured planets and starbases use only
   phasers for automatic defense. They never launch torpedoes. Friendly
   planets and starbases can supply torpedoes to docked ships.
@@ -292,6 +441,30 @@ Cyclops default.
   Neutral planets fire on eligible Federation ships, Empire ships, and
   the Acheron. After capture, the planet immediately treats the capturing
   team as friendly and continues to target the opposing team and the Acheron.
+  The [final defensive shot](../012-planet-capture/spec.md#capture) uses
+  the former allegiance and fortifications. Regular defense continues
+  while CAPTURE is pending.
+- **FR-053** Check defenses every four simulation ticks by default,
+  independently of player count and command activity. Captured planets
+  and surviving starbases activate every cycle. For each neutral planet,
+  roll once per cycle using the session generator. A uniform integer from
+  1 through 100 at or below 50 activates defense against all eligible
+  targets. Otherwise skip that cycle without cost or announcement.
+- **FR-054** Measure range as max(|Δx|, |Δy|), including the boundary.
+  Planets reach two sectors with power 50 + 30 × current BUILDs.
+  Starbases reach four sectors with power 200 even at reduced shields.
+  Do not scale power by player count or split it among targets.
+- **FR-055** Charge one energy unit per point of firing power per shot,
+  before distance attenuation or target defenses. If the reserve cannot
+  fund a full shot, do not fire. Apply normal [phaser attenuation](../011-combat-weapons/spec.md#ship-phasers),
+  shield absorption and critical hits. Ship firing costs, overheating and
+  bank cooldowns do not apply to installations.
+- **FR-051** During each active defensive cycle, a planet or starbase
+  fires one phaser shot at each eligible target in range while it can
+  afford the shots. Resolve and charge each shot separately, including
+  misses. Recheck FR-020 before each shot and skip any target that is
+  no longer eligible. Never fire twice at the same target in one cycle.
+  Apply FR-021 separately to every shot a planet fires.
 - **FR-021** Whenever a neutral or captured planet fires, notify every player
   in that game once per shot, regardless of team, distance, or player state.
   Announce misses as well as hits. Do not announce a shot that never fired.
@@ -322,7 +495,10 @@ Cyclops default.
   remains vulnerable to attack under normal targeting rules. Report the
   disabled condition in STATUS and the acting player's structured view.
 - **FR-015** While disabled, reject MOVE, IMPULSE, GATE, phaser fire, and raising
-  shields. Permit REPAIR, STATUS, radio calls, lowering shields, receiving energy,
+  shields. Permit [SCAN and SRSCAN](../013-scan/spec.md#commands-and-timing),
+  REPAIR, STATUS, radio calls including
+  [DISTRESS](../014-team-intelligence/spec.md#distress), lowering shields,
+  receiving energy,
   transferring remaining shield energy to ship reserves, and being towed.
   Ordinary equipment and proximity requirements still apply.
 - **FR-016** A disabled ship may dock with an adjacent friendly planet,
@@ -391,13 +567,23 @@ tick five and verify survival at 250 damage.
 11. For both a planet and a starbase, use a docking transfer to leave less
     energy than one shot costs. Verify no shot occurs until regeneration
     covers the cost. Fire once and verify the reserve is debited once.
+    Repeat with two eligible enemy ships, a visible Acheron and a friendly
+    ship in range together. With energy for three shots, verify one attack
+    per eligible target and three charges. With energy for only two shots,
+    verify attacks on two distinct eligible targets and two charges.
+    For a planet, verify one announcement per shot, including misses.
+    With no spending or incoming damage, start both energy reserves at
+    zero and the base at 995 shield points. After one tick verify 25
+    planet energy, 50 base energy and 1,000 base shields. After 200 ticks
+    verify both energy reserves are full and remain capped. Repeat with
+    different player counts. Destroy the base and verify it stays absent.
 12. Present a friendly ship, an enemy ship, and a visible Acheron separately
     in range. Verify both installation types fire on the latter two only.
     Repeat after a planet changes hands and verify its allegiance reverses.
     A cloaked Acheron cannot be targeted by phasers.
 13. With sufficient energy and weapons ready, present a Federation ship,
     an Empire ship, and a visible Acheron to a neutral planet one at a time.
-    Verify it fires on each. Capture it for the Federation before the next
+    Force active cycles and verify it fires on each. Capture it for the Federation before the next
     shot. Verify it spares Federation ships and still fires on Empire ships
     and the visible Acheron. Repeat with the teams reversed.
     For neutral planets, captured planets and starbases, verify each
@@ -421,6 +607,25 @@ tick five and verify survival at 250 damage.
     another game receives none. Repeat with a hidden attacker and verify
     observers cannot identify or locate it from the reports.
 
+### Defensive phaser acceptance checks
+
+- Before the first tick, verify all generated planets have 5,000 energy
+  and both teams' bases have 10,000 each. Override the respective
+  capacities to 4,000 and 8,000 in another session and verify those
+  starting balances without changing the first session.
+
+- At offsets (2, 2) and (3, 0), only the first target is in planetary
+  range. For zero through four BUILDs verify 50, 80, 110, 140 and 170
+  energy per shot. Losing one BUILD immediately reduces the next shot's
+  power by 30. Repeat with different player counts.
+- With two eligible targets, force neutral activation rolls of 50 and 51
+  on successive cycles. Verify two shots and two announcements on the
+  first cycle and none on the second, with no additional firing cost.
+- A damaged starbase with 400 energy can fire at two targets four sectors
+  away, including diagonally. Exclude a third at five sectors. With no
+  other spending, four ticks restore 200 energy, enough for one shot.
+  Verify 199 energy at the firing check produces no shot or debit.
+
 ## Evidence and open decisions
 
 MegaWars sections 2.3 and 2.5 show 5,000 ship units in the class examples.
@@ -431,8 +636,7 @@ separate reserve. DECWAR.DOC lines 152–165 give a common 5,000 / 2,500
 baseline. MegaWars sections 7.6 and 7.8 supply the docking and transfer examples.
 
 The 10,000-unit Flagship reserve is a Cyclops design choice.
-Remaining decisions include movement costs, installation capacities and
-regeneration rates, Flagship energy transfer limits per docking action, transfer losses and
-rounding, and whether a voluntary
-action may exhaust ship energy.
-Decide defensive phaser range, firing interval, shot cost and target priority.
+Remaining decisions include movement costs,
+Flagship energy transfer limits per docking action, transfer losses and
+rounding, and whether a voluntary action may exhaust ship energy.
+Choose target priority when energy cannot cover all shots.

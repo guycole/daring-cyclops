@@ -8,6 +8,25 @@ simulation:
   # Session creation may override this wait in simulation ticks.
   respawn_wait_ticks: 120
 
+acheron:
+  hull_capacity: 2500
+  shield_capacity: 2500
+  max_move_sectors: 4
+  attack_range: 10
+  attack_interval_ticks: 2
+  phaser_energy: 200
+  phaser_selection_percent: 50
+  torpedo_burst_size: 3
+  shield_regeneration_per_tick: 10
+  spawn_warning_radius: 10
+  respawn_ticks_per_player: 30
+  respawn_retry_ticks: 5
+  respawn_probability_percent: 80
+  tell_relocation_percent: 25
+
+cloaking:
+  recloak_cooldown_ticks: 3
+
 galaxy:
   # Relative to this configuration file.
   layout: "galaxy.yaml"
@@ -25,6 +44,10 @@ ship_energy:
     trainer:  {ship_capacity: 5000, shield_capacity: 5000, hull_capacity: 2500}
     miner:    {ship_capacity: 5000, shield_capacity: 3500, hull_capacity: 2500}
     flagship: {ship_capacity: 10000, shield_capacity: 5000, hull_capacity: 5000}
+
+sensors:
+  maximum_range_sectors: 10
+  short_range_sectors: 7  # SRSCAN default and passive torpedo detection radius.
 
 subsystems:
   critical_damage: 300
@@ -70,7 +93,23 @@ movement:
 
 stargates:
   range_sectors: 35
-  # Gate capacity, recharge and class charges are pending.
+  energy_capacity: 1000
+  energy_regeneration_per_tick: 50
+  integrity_capacity: 1000
+  integrity_regeneration_per_tick: 25
+  minimum_operating_integrity: 500
+  torpedo_damage: {minimum: 100, maximum: 200}
+  mine_damage: {minimum: 100, maximum: 200}
+  nova_damage:
+    distance_1: {minimum: 750, maximum: 1000}
+    distance_2: {minimum: 500, maximum: 750}
+  # Each endpoint pays the full charge at transit start.
+  transfer_cost:
+    scout: 200
+    fighter: 300
+    trainer: 300
+    miner: 400
+    flagship: 600
 
 notifications:
   # Global means everyone in the same game, subject to visibility rules.
@@ -101,6 +140,12 @@ phasers:
     threshold: 18900
   maximum_planet_build_damage: 1
 
+flagship:
+  ready_torpedo_capacity: 10
+  reserve_torpedo_capacity: 50
+  reserve_mine_capacity: 50
+  reserve_reload_ticks: 10
+
 torpedoes:
   manufacturing_energy_per_round: 100
   replenishment_per_dock:
@@ -130,14 +175,34 @@ torpedoes:
     shield_loss_scale_percent: 5
 
 mines:
+  manufacturing_energy_per_mine: 100
+  replenishment_per_dock:
+    starbase: 10
+    planet: 5
   damage_torpedo_equivalents: 1
   blast_radius_sectors: 1
   # Independent roll per adjacent armed mine, including diagonals.
   cascade_percent: 50
   cascade_delay_ticks: 1
 
+# Each defensive shot costs one energy unit per point of firing power.
+planets:
+  phaser_range: 2
+  base_phaser_power: 50
+  phaser_power_per_build: 30
+  firing_interval_ticks: 4
+  neutral_activation_percent: 50
+  energy_capacity: 5000
+  energy_regeneration_per_tick: 25
+
 starbases:
+  phaser_range: 4
+  phaser_power: 200
+  firing_interval_ticks: 4
+  energy_capacity: 10000
+  energy_regeneration_per_tick: 50
   shield_capacity: 1000
+  shield_regeneration_per_tick: 10
 
 novas:
   blast_radius_sectors: 2
@@ -147,8 +212,22 @@ novas:
   ignition_percent: 50
   cascade_delay_ticks: 1
 
+capture:
+  base_duration_ticks: 5
+  additional_ticks_per_build: 1
+  energy_per_build: 50
+  final_defensive_shot: true
+  remove_existing_builds: true
+
+construction:
+  duration_ticks: 5
+  energy_cost: 0
+  maximum_planet_builds: 4
+  maximum_starbases_per_team: 10
 
 scoring:
+  planet_capture: 100
+  build_points: [50, 100, 150, 200, 500]
   trainer_score_percent: 50
   promotion_points:
     lieutenant: 10000

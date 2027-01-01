@@ -86,6 +86,19 @@ must never advance the simulation.
   conventions as planetary fire. Apply the same audience and visibility
   rules to automated players and humans.
 
+- **FR-010** Deliver [passive torpedo warnings](../013-scan/spec.md#sensor-damage-and-passive-warnings)
+  only to the threatened player. Use a typed event with session-scoped
+  event ID, tick, bearing and range in sectors. Preserve the same timing,
+  visibility and command queue as the CLI. Repeated delivery of an event
+  must retain its ID so clients can suppress duplicates.
+
+- **FR-011** Provide [DISTRESS](../014-team-intelligence/spec.md#distress)
+  as a queued action with typed transmission success or failure. Apply
+  FR-006 to retries, including failed transmissions. Deliver the same
+  recipient-filtered snapshot as the CLI using a typed event with a
+  session-scoped event ID and tick. Preserve zero energy and distinguish
+  an inactive life-support countdown from a reported tick count.
+
 ## v1 contract review
 
 | Existing surface | Proposed follow-up |

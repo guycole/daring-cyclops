@@ -2,6 +2,9 @@
 
 **Status** Requirements draft covering phasers, torpedoes, mines and novas.
 
+Phaser discharge and torpedo launch [break cloak](../009-ship-systems/spec.md#acheron-cloaking).
+Laying a mine preserves cloak.
+
 ## Phaser targeting
 
 - **FR-001** Phasers cannot lock onto friendly ships, bases or planets.
@@ -61,8 +64,11 @@ Use the [balance settings](../010-gameplay-balance/spec.md) for these defaults.
   first torpedo launches at tick T, launch each subsequent torpedo
   `torpedoes.burst_interval_ticks` after the preceding launch (default
   one tick). Each torpedo advances independently. Earlier torpedoes
-  can still be in flight when later ones launch.
-- **FR-037** Reload is part of the firing command. Begin reloading after
+  can still be in flight when later ones launch. The [Acheron NPC](../005-acheron-npc/spec.md#attack-cadence-and-weapon-selection)
+  selects a fresh aim point before each launch under the same timing rules.
+- **FR-037** Automatic tube reload is part of the firing command. It
+  leaves the [Flagship fleet reserve](../009-ship-systems/spec.md#flagship-ammunition)
+  untouched. Begin reloading after
   the last launch or when a partial burst stops. Until reload completes,
   hold every subsequent gameplay command from the firing player in order,
   including SCAN, STATUS and radio calls. Apply [simulation FR-013](../003-simulation-engine/spec.md#functional-requirements)
@@ -85,6 +91,7 @@ Use the [balance settings](../010-gameplay-balance/spec.md) for these defaults.
   path can evade the shot. A new occupant can intercept it. Use shield
   state at contact and resolve damage and any triggered effects from
   the impact tick. Never skip intervening sectors or retarget in flight.
+  Expose current position and heading under [scan visibility rules](../013-scan/spec.md#torpedoes-in-flight).
 - **FR-004** Trace each photon torpedo from the first sector beyond the
   launcher in travel order. End the flight at the first object encountered.
   Unless absorbed or deflected, detonate once and resolve normal impact
@@ -168,7 +175,30 @@ Use the [balance settings](../010-gameplay-balance/spec.md) for these defaults.
   Clamp at zero and lower depleted ship shields. Apply no ordinary impact,
   hull or subsystem damage. The torpedo cannot strike a second object.
 
+## Stargate damage
+
+- **FR-043** A direct photon torpedo hit detonates once and removes
+  100–200 gate integrity. Phasers cannot damage gates. Mines may be
+  placed adjacent to gates, including diagonally. Each adjacent mine
+  detonation, including a cascade, removes 100–200 integrity points.
+  A torpedo that detonates a mine stops there. Only the mine damages
+  the adjacent gate.
+- **FR-044** A nova within blast range removes 750–1,000 integrity at
+  one sector or 500–750 at two sectors. Use FR-021 distance. For each
+  affected gate and explosion, draw once from the corresponding inclusive
+  integer range using the session generator. Apply [gate integrity and
+  announcement rules](../008-ship-movement/spec.md#gate-integrity-and-announcements).
+
+**Acceptance checks** From 1,000 integrity, four direct 150-point hits
+without intervening recovery leave 400. From 750, trigger two adjacent
+mines with a torpedo and force a one-tick cascade. With 150 damage per
+blast and one recovery tick, verify 475 remaining and one outage alert.
+A two-sector nova dealing exactly 500 to a full gate leaves it operational.
+
 ## Photon mines
+
+[Mine manufacture](../009-ship-systems/spec.md#mine-manufacture) occurs
+only at planets and starbases. Flagships resupply Miners from inventory.
 
 - **FR-010** Preserve [warp immunity](../008-ship-movement/spec.md#transit-and-command-sequencing)
   when MOVE crosses a mine in an intermediate sector. The mine remains
@@ -306,7 +336,7 @@ misfire unless the scenario specifies otherwise.
     with and without an active cloak. Given identical defenses and damage
     rolls, both exposed ships take equal damage.
 19. Trigger a mine with a nova and verify it can start a normal mine chain.
-    With a blast reaching two sectors, disable a gate two sectors away.
+    Force 750 nova damage to disable a full gate two sectors away.
     Verify incoming and outgoing transfers fail until recovery, then
     succeed when the gate has enough energy.
 

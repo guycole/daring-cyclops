@@ -1,6 +1,6 @@
 # Ship movement and navigation
 
-**Status** Requirements draft. Directional gate travel is confirmed. Energy amounts remain open.
+**Status** Requirements draft. Directional gate travel and class-based gate charges are confirmed.
 
 Numerical balance values are defaults under the [gameplay balance configuration](../010-gameplay-balance/spec.md).
 
@@ -75,11 +75,29 @@ The diagram does not fully specify routing or scale.
   on the ship. Enforce Void access at the exit as well. Avoid revealing
   hidden gates in failure messages.
 - **FR-009** When GATE reaches the head of the queue, validate the ship,
-  both gates and the exit together before charging or starting transit.
-  Charge both gates together by ship class. On rejection leave the ship
-  and gate energy unchanged. Treat an occupied or off-map exit as blocked.
-  A mine alone does not block the exit. Resolve it upon arrival.
-  Confirm whether a black hole at the exit permits a lethal arrival.
+  the absence of an active tractor link (FR-034), both gates, exit bounds
+  and Void access before starting transit.
+  Reject off-map exits, reserved exits and exits occupied by another
+  ship in normal space. A parked ship blocks that route regardless of allegiance.
+  Never displace the occupant. On refusal the traveler stays at the
+  origin, neither gate pays, and the next queued command can start
+  immediately. Do not reveal hidden occupants in the refusal.
+  Charge both gates together by ship class only on acceptance.
+- **FR-031** Mines and black holes do not block departure. Resolve
+  hazards on arrival before processing the next queued command. Entering
+  a black hole destroys the ship under galaxy FR-016. Resolve mines under
+  movement FR-016. Process simultaneous arrivals in session event order.
+- **FR-032** Reserve the exit sector for the accepted transfer in the
+  same session operation that charges both gates and starts transit.
+  The reservation lasts for the entire configured transit duration.
+  The first valid request in session order wins. Reject competing GATE
+  requests under FR-009 without revealing the reserving ship.
+- **FR-033** Check reservations before placing any other ship, including
+  moves already underway. If a MOVE or IMPULSE would end on a reserved
+  sector, apply the last-clear-sector rule in FR-004. A reservation
+  protects occupancy only. It does not intercept weapons or clear hazards.
+  Resolve arrival and release the reservation atomically, even on a lethal
+  arrival. Clear outstanding reservations on cancellation or session end.
 - **FR-010** Every successful transfer consumes energy at both the sending
   and receiving gates according to ship class. Each gate must independently
   cover its charge. A surplus at one cannot cover a deficit at the other.
@@ -91,7 +109,7 @@ The diagram does not fully specify routing or scale.
   with shields down. Lowering shields is free. Raising them afterward
   costs 100 units of ship energy and requires a separate command.
 - **FR-012** Each gate regenerates energy independently in simulation ticks
-  up to its capacity. Proposed readiness is class-specific. While either
+  up to its capacity. Readiness is class-specific. While either
   endpoint is recharging below the required energy for the requested ship,
   refuse the transfer. Once both endpoints can pay, allow a new attempt
   subject to normal checks. Refused requests never queue an automatic jump.
@@ -99,10 +117,56 @@ The diagram does not fully specify routing or scale.
   may see both gates. Include ticks until sufficient energy when predictable.
   Do not reveal an undiscovered gate through its energy or recovery time.
 
-- **FR-021** A gate disabled by nova damage cannot send or receive ships,
+- **FR-021** A disabled gate cannot send or receive ships,
   even with sufficient energy. Regenerate damage in simulation ticks.
   Once recovered, apply the normal transfer checks. A refused transfer
   costs no energy and does not automatically retry.
+
+### Gate integrity and announcements
+
+- **FR-028** Start gates at full integrity (1,000). Apply cumulative
+  [explosive damage](../011-combat-weapons/spec.md#stargate-damage)
+  down to zero. A gate remains on the map and automatically restores
+  25 integrity points per simulation tick up to capacity. Energy and
+  integrity regenerate independently, including during outages.
+- **FR-029** Disable a gate immediately below 500 integrity. Restore
+  operation at 500 or above. Check both endpoints before starting GATE.
+  Damage after departure does not interrupt a transfer already in flight.
+  Insufficient energy alone never changes the integrity status.
+- **FR-030** Announce each disablement and restoration once to all players
+  in the session permitted to see the gate. Include tick, coordinates and
+  new status. Suppress the entire event for undiscovered or inaccessible
+  Void gates. Further damage while disabled creates no duplicate alert.
+  LIST STARGATES shows status and estimated ticks to restoration for
+  visible gates. Divide the integrity shortfall by the recovery rate and
+  round up, assuming no further hits. Report energy readiness separately.
+
+### Gate energy model
+
+MegaWars §7.10 specifies class-based charges at both endpoints. The
+[shared YAML](../../config/cyclops.example.yaml) defines the Cyclops defaults.
+Start each gate at its configured capacity (1,000 energy) and regenerate
+50 per tick, capped at capacity.
+
+| Ship profile | Energy spent at each gate | Ticks to replace one charge |
+| --- | ---: | ---: |
+| Scout | 200 | 4 |
+| Fighter or Trainer | 300 | 6 |
+| Miner | 400 | 8 |
+| Flagship | 600 | 12 |
+
+Look up one fixed charge by ship profile. Distance, direction, remaining
+ship energy and cargo do not change it. Apply FR-009 at transit start.
+Partial recharge permits any class both gates can afford. With no other
+traffic, estimate the wait in ticks by dividing the shortfall at the
+lower-energy gate by the recharge rate and rounding up. Return zero
+if both gates can pay. This estimate covers energy only.
+
+**Playtest check** A Flagship leaves two full gates at 400 each.
+Immediately after the debit, either gate can fund a Miner but cannot
+fund another Flagship. With no further use, both reach 600 after four
+ticks. With balances of 450 and 525, the Flagship must wait three ticks.
+Rejecting it preserves both balances.
 
 ## Transit and command sequencing
 
@@ -162,19 +226,34 @@ The diagram does not fully specify routing or scale.
 ## Tractor beam rescue
 
 - **FR-019** A friendly ship can establish a tractor beam on an adjacent
-  teammate with both ships' shields down. The towed ship can have zero
-  energy. Check the towing ship's tractor beam reliability before attaching.
-  On a successful lock the towed ship follows the towing ship during MOVE or IMPULSE without
-  spending its own energy. Raising shields on either ship breaks the tow.
+  teammate with both ships' shields down and both ships
+  [uncloaked](../009-ship-systems/spec.md#acheron-cloaking). The towed ship can have zero
+  energy. Check the initiating ship's tractor beam reliability at attachment.
+  Either ship may lead a MOVE or IMPULSE if its own engines and energy
+  permit. The other ship trails the leader without spending energy.
+  Raising shields on either ship breaks the tow.
 - **FR-020** Charge the towing ship three times the normal shields-down
   movement cost for the requested distance. Apply the ordinary movement
   duration. See [disabled ship recovery](../009-ship-systems/spec.md#dead-in-space-and-rescue).
+- **FR-034** Neither linked ship may initiate GATE. Reject the command
+  immediately when processed, leaving the link and both positions intact.
+  Spend no energy, reserve no exit and grant no transit immunity. Either
+  ship may issue TRACTOR OFF to release the link. Each ship must then
+  qualify for and enter GATE independently. A tractor beam cannot reach
+  through a gate or attach to a ship in transit.
 
 ## Acceptance checks
 
 - Tow a disabled teammate one sector by IMPULSE. Verify only the towing
   ship pays the triple cost and both move upon completion. Repeat with
   either ship's shields raised and verify the beam cannot be established.
+- Let A attach to B. With both engines operational and sufficient energy,
+  have B lead a MOVE and A lead the next IMPULSE. Verify only the leader
+  pays for each move.
+- With both linked ships otherwise eligible, try GATE from each end of
+  the link. Verify immediate refusal, unchanged balances, no reservation
+  and an intact link. Queue TRACTOR OFF then GATE on B. Verify only B
+  enters transit and A remains in place.
 
 - At tick 10 from (72, 10), queue two relative moves of (+2, 0) followed
   by SCAN. On a clear path, the first move finishes at (74, 10) at tick 12.
@@ -238,8 +317,14 @@ The diagram does not fully specify routing or scale.
   A rejected GATE never grants immunity.
 - Test all eight approach directions, a gate exactly 35 steps away, a gate
   36 steps away, and a nearer gate on the same line.
-- Repeat with raised shields, either endpoint depleted, a blocked exit,
+- Repeat with raised shields, either endpoint depleted, an off-map exit,
   and each discovery/device combination. Check both gate balances.
+- From (10, 11), process GATE at tick 10 with a ship parked at (38, 11).
+  Verify immediate refusal, unchanged positions and gate balances, no
+  transit immunity and a queued SCAN from (10, 11) at tick 10. Repeat
+  with a friendly and an enemy occupant. After the occupant leaves,
+  verify a fresh GATE succeeds. With a black hole alone at the exit,
+  verify destruction on arrival without a refund.
 - For each ship class, test a transfer with exactly the required energy
   at each gate. Both balances should reach zero. Repeat with either gate
   one unit short and verify no movement or charge.
@@ -249,17 +334,28 @@ The diagram does not fully specify routing or scale.
   successfully. Repeat with the endpoints reversed. Check that shields
   remain down and only raising them costs the ship 100 units.
 - Use identical rules for humans and automated players. Return typed
-  outcomes without exposing private state. Verify two simultaneous arrivals
-  cannot occupy the same sector.
+  outcomes without exposing private state. With a transfer reserving
+  (38, 11) at tick 10, verify an IMPULSE ending there at tick 11 stops
+  short. A competing GATE for that exit pays nothing and cannot replace
+  the reservation. At tick 12 verify only the traveler occupies the exit.
+  After it moves away, verify the sector is available again.
+- Repeat with a lethal arrival and verify no stale reservation remains.
+  Another session may reserve the same coordinates throughout.
 - Verify no movement changes another session's terrain, energy or clock.
+
+- At 500 integrity permit an otherwise valid transfer. After departure
+  apply 100 damage to the receiving gate. Verify the ship arrives normally
+  but new transfers fail in both directions. Verify one outage alert.
+  Apply another 150 damage before regeneration. At 250 integrity report
+  ten ticks remaining and no second alert. After ten recovery ticks verify
+  one restoration alert and independently check energy eligibility.
+- Repeat with a hidden Void gate and verify unauthorized players receive
+  neither event nor a list entry. At zero integrity verify the gate remains
+  and resumes operation after 20 undisturbed ticks, reaching full integrity
+  after 40. No other session receives these events.
 
 ## Remaining decisions
 
-Define gate starting energy, capacity,
-regeneration rate and per-class gate charges.
-Confirm whether partial recharge can serve a lighter ship or the gate must
-fully recharge before any transfer. Resolve blocked exit behavior, including
-an exit occupied during transit, spawn safety, trajectory rounding and computed
-targets. Decide when to check moving obstacles
-and how to resolve an occupied origin when a blocked warp returns there.
+Resolve occupied warp origins. Decide spawn safety, trajectory rounding,
+computed targets and when to check moving obstacles.
 No wire changes or gameplay implementation are included in this draft.

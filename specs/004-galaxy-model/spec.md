@@ -58,7 +58,8 @@ the base, even after it joins their side.
   and Void membership explicitly. A blank scan symbol alone cannot determine
   whether a sector is safe. Keep moving ships separate from the layout.
 - **FR-004** Track each gate's position, energy capacity, current energy,
-  regeneration rate, and operating state independently per session. Use X
+  integrity, regeneration rates and operating state independently per session.
+  Use X
   for a visible gate. Derive the gate list and map from the same data.
   See [stargate operation](../008-ship-movement/spec.md#stargate-operation).
 - **FR-005** Represent the Void as a set of sectors of arbitrary shape.
@@ -80,11 +81,16 @@ the base, even after it joins their side.
   for reproducible tournaments. Keep locations private to the server.
   Reserve at least one placement outside the Void so ordinary ships can
   acquire a device. Reject layouts that cannot satisfy the configured count.
-- **FR-010** On successful capture, reveal any unclaimed device to the
-  capturing ship and equip it. A failed capture leaves the device hidden.
+- **FR-010** A ship may carry at most one Acheron device. If an equipped
+  ship captures a planet, leave any unclaimed device hidden there and
+  send no discovery notice. The first successful capture by an unequipped
+  ship claims the device and equips it. Include discovery in the
+  player's private, typed CAPTURE result and display it privately in the
+  CLI. Omit discovery from team reports and global announcements.
+  A failed capture leaves the device hidden.
   Claim it once per game. Recapture cannot generate another device.
-- **FR-011** The Acheron starts each game equipped.
-  Its device is independent of the planetary supply.
+- **FR-011** Every Acheron NPC spawns with its own new cloaking device,
+  including on respawn. These devices are independent of the planetary supply.
 - **FR-012** Without a device, a ship MUST receive no Void artifact data
   through maps, scans, lists, lookups, or command feedback. This includes
   stars, planets, bases, and even previously discovered gates. Apply the
@@ -93,8 +99,10 @@ the base, even after it joins their side.
 - **FR-013** Apply ordinary star behavior, planet capture, fortification,
   and base conversion rules inside the Void. Void membership remains in
   effect after ownership changes and base construction.
-- **FR-014** Destroying a ship permanently destroys its equipped Acheron
-  device for that game. This includes the Acheron's starting device.
+- **FR-014** An equipped device remains installed on that ship until
+  destruction. It cannot be removed, stored or transferred to another
+  ship, including a Flagship. Destroying a ship permanently destroys its Acheron
+  device for that game. This includes every Acheron NPC's device.
   Respawning, reconnecting, and recapturing the source planet MUST NOT
   restore it. Never redistribute a destroyed device or replenish the supply.
   Other unclaimed devices remain available.
@@ -111,6 +119,8 @@ the base, even after it joins their side.
   planets in distinct sectors. Draw the star count uniformly from 100 to
   350 in increments of five. When enabled, draw 10 to 50 black holes
   uniformly in increments of one. Otherwise place none.
+  Initialize every generated planet and starbase at its configured
+  [energy capacity](../009-ship-systems/spec.md#planet-and-starbase-defenses).
 - **FR-018** Sample free sectors without replacement. When a Void is configured,
   reserve one planet and one star inside it and a planet outside it.
   With an empty Void list, skip the Void reservations.
@@ -140,14 +150,20 @@ the base, even after it joins their side.
   Discovery in one game leaves the same gate hidden in another.
 - **SC-005** Recreate a tournament with the same seed and layout. Verify
   identical device locations, the configured count, and an outside placement.
-  Capture and recapture a seeded planet in one game. Only the first capture
-  awards a device and the second game's supply remains unchanged.
+  Have an equipped ship capture a seeded planet. Verify ownership changes
+  without a discovery notice. Have an unequipped opponent recapture it
+  and verify only that player receives the device and notice. Further
+  captures award nothing. The second game's supply remains unchanged.
 - **SC-006** Compare equipped and unequipped views of the same Void sectors.
   Verify Acheron access on spawn and identical build outcomes for equivalent
   planets inside and outside the Void.
-- **SC-007** Destroy an equipped ship, respawn, and reconnect. Verify that
+- **SC-007** Dock an equipped ship with an unequipped Flagship and
+  transfer energy. Verify only the original ship retains the device.
+  Destroy the equipped ship, respawn, and reconnect. Verify that
   Void access and visibility are lost, the source planet remains depleted,
-  and no replacement appears. Repeat with the Acheron's starting device.
+  and the player receives no replacement device. Destroy the Acheron
+  and verify an eligible NPC replacement has a new device and Void
+  access without consuming or replenishing any planetary devices.
   A new game initializes its own supply.
 - **SC-008** Fire a torpedo across an unobstructed Void region from a ship
   without a device. Verify it crosses the same sectors on the same ticks
