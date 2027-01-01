@@ -19,7 +19,7 @@ type CreateOptions struct {
 	PlayerName        string
 	GameMode          string // "regular" or "tournament"
 	TournamentName    string
-	RomulansEnabled   bool
+	AcheronEnabled    bool
 	BlackHolesEnabled bool
 	RespawnWaitTicks  int32
 }
@@ -208,7 +208,7 @@ func buildProtoConfig(opts CreateOptions) *sessionv1.SessionConfig {
 	return &sessionv1.SessionConfig{
 		GameMode:          gm,
 		TournamentName:    opts.TournamentName,
-		RomulansEnabled:   opts.RomulansEnabled,
+		AcheronEnabled:    &opts.AcheronEnabled,
 		BlackHolesEnabled: opts.BlackHolesEnabled,
 		RespawnWaitTicks:  opts.RespawnWaitTicks,
 	}

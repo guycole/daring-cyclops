@@ -13,8 +13,8 @@ The top-level entity representing one independent game instance on the server.
 | `config`           | SessionConfig  | Set once by the first player; immutable after creation |
 | `created_at`       | Timestamp      | Wall-clock time of session creation |
 | `stardate`         | float64        | Current simulation time; advances per tick |
-| `federation_slots` | []ShipSlot     | Fixed 9 slots for Federation ships |
-| `empire_slots`     | []ShipSlot     | Fixed 9 slots for Empire ships |
+| `federation_slots` | []ShipSlot     | Fixed 20 slots for Federation ships |
+| `empire_slots`     | []ShipSlot     | Fixed 20 slots for Empire ships |
 | `kill_queue`       | []KillQueueEntry | Max 10 entries; FIFO |
 
 **Lifecycle constraints**:
@@ -40,7 +40,7 @@ the parent `GameSession`.
 | `game_mode`            | GameMode | REGULAR or TOURNAMENT |
 | `tournament_name`      | string   | Required when game_mode = TOURNAMENT; used to derive seed |
 | `tournament_seed`      | int64    | Derived from tournament_name via FNV-64a hash; 0 for REGULAR |
-| `romulans_enabled`     | bool     | Default: true |
+| `acheron_enabled`     | bool     | Default: true |
 | `black_holes_enabled`  | bool     | Default: false |
 | `respawn_wait_ticks`   | int32    | Simulation ticks before a killed player may re-enter; default: 120 |
 | `balance_threshold`    | int32    | Max allowed side-size difference before forced balance; default: 3 |
@@ -49,14 +49,15 @@ the parent `GameSession`.
 
 ### ShipSlot
 
-One of 18 fixed berths in a session (9 Federation, 9 Empire). A ship slot
+One of 20 ship records per side. Only five can be occupied at once. A ship slot
 holds the per-player state for that berth.
 
 | Field          | Type      | Notes |
 |----------------|-----------|-------|
-| `slot_index`   | int32     | 0–8 within its side |
+| `slot_index`   | int32     | 0–19 within its side |
 | `side`         | Side      | FEDERATION or EMPIRE |
-| `ship_name`    | string    | Canonical ship name (e.g., "Lexington"); fixed per slot |
+| `ship_name`    | string    | Canonical ship name (see Canonical Ship Name Constants); fixed per slot |
+| `ship_type`    | ShipType  | SCOUT, FIGHTER, MINER, or FLAGSHIP; fixed per slot |
 | `player_name`  | string    | Display name of the occupying player; empty if unoccupied |
 | `player_state` | PlayerState | UNOCCUPIED, LOBBY, ACTIVE, KILL_QUEUE |
 | `side_history` | []Side    | Not persisted; tracked in kill queue for respawn routing |
@@ -129,11 +130,62 @@ immediately) to make room.
 ### PlayerState
 
 | Value        | Meaning |
-|--------------|---------|
+|--------------|------|
 | `UNOCCUPIED` | Slot has no player |
 | `LOBBY`      | Player connected and side-selected; has not activated a ship |
 | `ACTIVE`     | Player's ship is live in the game |
 | `KILL_QUEUE` | Player's ship was destroyed; waiting for respawn countdown |
+
+### ShipType
+
+Sourced from the MegaWars Commander's Manual (see `research.md`).
+
+| Value      | Minimum Rank | Normal Range | Max Range | Notes |
+|------------|-------------|-------------:|----------:|-------|
+| `SCOUT`    | Lieutenant  | 14 sectors   | 16        | Heavy shields; recon role |
+| `FIGHTER`  | Cadet       | 6 sectors    | 8         | Standard workhorse; Cadets receive trainer variant (50% firepower, 50% score) |
+| `MINER`    | Captain     | 4 sectors    | 6         | Deploys photon mines; Captain and above only |
+| `FLAGSHIP` | Admiral     | 4 sectors    | 6         | Mobile starbase; can rearm allied ships; Admiral only; max 1 per team |
+
+### PlayerRank
+
+Cumulative score thresholds govern promotion. Rank determines which ship types
+a player may activate. Rank persists across sessions (future feature; stored
+per player identity).
+
+| Value         | Promoted At       | Allowed Ship Types                                              |
+|---------------|-------------------|-----------------------------------------------------------------|
+| `CADET`       | (starting rank)   | FIGHTER only (trainer variant: 50% damage dealt, 50% scoring)  |
+| `LIEUTENANT`  | 10,000 pts        | SCOUT, FIGHTER                                                  |
+| `CAPTAIN`     | 100,000 pts       | SCOUT, FIGHTER, MINER                                           |
+| `ADMIRAL`     | 500,000 pts       | SCOUT, FIGHTER, MINER, FLAGSHIP (max 1 Flagship per team)       |
+
+### Canonical Ship Name Constants
+
+Each team has 20 ships from the manual's Ship Names table. The zero-based
+slot ranges are 0–4 for scouts, 5–9 for fighters, 10–14 for miners, and
+15–19 for flagships. Within each column, slot indices increase down the rows.
+Only five players may occupy ships on each side, with one active flagship.
+
+**Full Federation name registry (Coalition in MegaWars)**:
+
+| Scout  | Fighter  | Miner   | Flagship |
+|--------|----------|---------|----------|
+| Lazor  | Levant   | Lynx    | Lotus    |
+| Nike   | Nimrod   | Napier  | Nemesis  |
+| Rapier | Ronin    | Rigel   | Reliant  |
+| Saber  | Scorpion | Spartan | Shogun   |
+| Vanir  | Viper    | Voyager | Vega     |
+
+**Full Empire name registry (Kryons in MegaWars)**:
+
+| Scout  | Fighter  | Miner   | Flagship |
+|--------|----------|---------|----------|
+| Dirk   | Demon    | Delphos | Dagon    |
+| Griffin| Gargoyle | Gibbet  | Gordon   |
+| Hornet | Hunter   | Hansen  | Hydra    |
+| Talon  | Triton   | Tirade  | Tendril  |
+| Wasp   | Wolf     | Wight   | Welink   |
 
 ---
 
@@ -141,8 +193,8 @@ immediately) to make room.
 
 ```
 GameSession 1 --has--> 1 SessionConfig
-GameSession 1 --has--> 9 ShipSlot (Federation)
-GameSession 1 --has--> 9 ShipSlot (Empire)
+GameSession 1 --has--> 20 ShipSlot (Federation)
+GameSession 1 --has--> 20 ShipSlot (Empire)
 GameSession 1 --has--> 0..10 KillQueueEntry
 ShipSlot 1 --may hold--> 0..1 Player
 KillQueueEntry 0..1 --references--> 1 Player (by player_name + side)
@@ -157,8 +209,8 @@ KillQueueEntry 0..1 --references--> 1 Player (by player_name + side)
   non-empty.
 - `config.tournament_seed` MUST be derived from `tournament_name` server-side;
   it is not accepted directly from the client.
-- Side counts per session MUST NOT exceed 9 active ships (PlayerState == ACTIVE)
-  per side.
+- Each side MUST have at most five players including lobby, active, and
+  queued players. The ten-player total excludes the Acheron.
 - Kill queue length MUST NOT exceed 10; overflow evicts the oldest entry.
 - `player.player_state` may only advance LOBBY → ACTIVE or ACTIVE → KILL_QUEUE
   or KILL_QUEUE → LOBBY; it cannot go directly from LOBBY to KILL_QUEUE.

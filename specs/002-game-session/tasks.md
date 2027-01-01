@@ -32,9 +32,9 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [X] T004 Implement GameSession struct with SessionState (WAITING/ACTIVE/ENDED), one-way transition guards (WAITING→ACTIVE→ENDED only), federation_slots and empire_slots as fixed [9]ShipSlot arrays, kill_queue as []KillQueueEntry, and current_stardate float64 in internal/server/session/session.go
-- [X] T005 Add SessionConfig struct with all fields and apply-defaults function (romulans_enabled=true, black_holes_enabled=false, respawn_wait_ticks=120, balance_threshold=3); add DeriveTournamentSeed(name string) int64 using hash/fnv FNV-64a in internal/server/session/session.go
-- [X] T006 Add ShipSlot struct (slot_index, side, ship_name, player_name, PlayerState) with 9 canonical Federation ship names and 9 canonical Empire ship names as package-level constants; add PlayerState type (UNOCCUPIED/LOBBY/ACTIVE/KILL_QUEUE) in internal/server/session/session.go
+- [X] T004 Implement GameSession struct with SessionState (WAITING/ACTIVE/ENDED), one-way transition guards (WAITING→ACTIVE→ENDED only), federation_slots and empire_slots as fixed [20]ShipSlot arrays, kill_queue as []KillQueueEntry, and current_stardate float64 in internal/server/session/session.go
+- [X] T005 Add SessionConfig struct with all fields and apply-defaults function (acheron_enabled=true, black_holes_enabled=false, respawn_wait_ticks=120, balance_threshold=3); add DeriveTournamentSeed(name string) int64 using hash/fnv FNV-64a in internal/server/session/session.go
+- [X] T006 Add ShipSlot struct (slot_index, side, ship_name, player_name, PlayerState) with 20 canonical Federation ship names and 20 canonical Empire ship names in the typed ship registry; add PlayerState type (UNOCCUPIED/LOBBY/ACTIVE/KILL_QUEUE) in internal/server/session/session.go
 - [X] T007 Add KillQueueEntry struct (player_name, side, ship_name, killed_at_stardate, eligible_at_stardate) and KillQueue methods: Enqueue (enforce max-10 by evicting the oldest entry on overflow), Dequeue (remove by player_name), Lookup (find by player_name), EligiblePlayers (return entries where eligible_at ≤ given stardate) in internal/server/session/session.go
 - [X] T008 Implement Registry type: sync.RWMutex-guarded map[string]*GameSession with Create (generates UUID v4 session ID via crypto/rand), Get, List (optionally include ENDED), and Delete methods in internal/server/session/service.go
 - [X] T009 Implement SessionService struct (embeds Registry, implements sessionv1.SessionServiceServer) and register it with the gRPC server in cmd/cyclopsd/main.go
@@ -48,15 +48,15 @@
 
 **Goal**: A single player can create a session, set game options, and receive a session ID that other players can use to join.
 
-**Independent Test**: Start the server. Run `./cyclops session create --player alice --mode regular --romulans`. Confirm the CLI prints a UUID session ID and the confirmed config. Run `./cyclops session list` and confirm the new session appears in state WAITING.
+**Independent Test**: Start the server. Run `./cyclops session create --player alice --mode regular --acheron`. Confirm the CLI prints a UUID session ID and the confirmed config. Run `./cyclops session list` and confirm the new session appears in state WAITING.
 
 ### Implementation for User Story 1
 
 - [X] T011 [US1] Implement CreateSession RPC handler: validate config (require non-empty tournament_name when game_mode=TOURNAMENT; reject raw tournament_seed from client), call ApplyDefaults, call DeriveTournamentSeed, create session via Registry.Create, return session_id and confirmed config in internal/server/session/service.go
 - [X] T012 [US1] Implement ListSessions RPC handler: call Registry.List(req.IncludeEnded), build SessionSummary for each session (count ACTIVE and LOBBY slots per side), return ListSessionsResponse in internal/server/session/service.go
 - [X] T013 [US1] Implement GetSessionStatus RPC handler: look up session by ID (return gRPC NotFound if absent), marshal all federation_slots and empire_slots, kill_queue, and current_stardate into SessionStatus in internal/server/session/service.go
-- [X] T014 [P] [US1] Implement `session create` and `session list` CLI sub-commands in internal/client/session/run.go: parse flags (--player, --mode, --tournament-name, --romulans, --black-holes), dial gRPC, call CreateSession or ListSessions, pass response to output.go formatters; return non-zero exit code on RPC error
-- [X] T015 [P] [US1] Implement CreateSessionResponse and SessionSummary output formatters in internal/client/session/output.go: print session ID, mode, romulans/black-holes flags for create; print tabular session list (ID, state, Fed active/lobby, Emp active/lobby) for list
+- [X] T014 [P] [US1] Implement `session create` and `session list` CLI sub-commands in internal/client/session/run.go: parse flags (--player, --mode, --tournament-name, --acheron, --black-holes), dial gRPC, call CreateSession or ListSessions, pass response to output.go formatters; return non-zero exit code on RPC error
+- [X] T015 [P] [US1] Implement CreateSessionResponse and SessionSummary output formatters in internal/client/session/output.go: print session ID, mode, acheron/black-holes flags for create; print tabular session list (ID, state, Fed active/lobby, Emp active/lobby) for list
 
 **Checkpoint**: User Story 1 fully functional and independently demonstrable.
 
@@ -66,14 +66,14 @@
 
 **Goal**: A second player can look up the session ID, choose Federation or Empire, and be placed in the lobby state — with balance enforcement and capacity checks.
 
-**Independent Test**: Create a session as alice. Run `./cyclops session join --session <id> --player bob --side federation`. Confirm the CLI shows "Joined session, Side: Federation". Fill Federation to 9 players and attempt a 10th — confirm redirect or capacity error.
+**Independent Test**: Create a session as alice. Run `./cyclops session join --session <id> --player bob --side federation`. Confirm the CLI shows "Joined session, Side: Federation". Reach five Federation and four Empire players and request Federation for the tenth — confirm redirect or capacity error.
 
 ### Implementation for User Story 2
 
-- [X] T016 [US2] Implement JoinSession RPC handler: look up session (NotFound if absent, FailedPrecondition if ENDED), detect returning player via kill queue prior_side, enforce 9-slot cap per side (Unavailable if full and other side also full), apply balance_threshold redirect (force player to smaller side if |fed_count - emp_count| ≥ balance_threshold), place player in LOBBY state (set ShipSlot.player_name + LOBBY for a newly-allocated tracking slot), return assigned_side and redirect metadata in internal/server/session/service.go
+- [X] T016 [US2] Implement JoinSession RPC handler: look up session (NotFound if absent, FailedPrecondition if ENDED), detect returning player via kill queue prior_side, enforce five-player cap per side (ResourceExhausted when both are full), apply balance_threshold redirect (force player to smaller side if |fed_count - emp_count| ≥ balance_threshold), place player in LOBBY state (set ShipSlot.player_name + LOBBY for a newly-allocated tracking slot), return assigned_side and redirect metadata in internal/server/session/service.go
 - [X] T017 [US2] Add Player tracking to GameSession: map[playerName]*PlayerInfo (side, ship_slot_index, prior_side), CountActive(side) and CountLobby(side) helper methods, and LookupPriorSide(playerName) that checks kill queue and player map in internal/server/session/session.go
 - [X] T018 [P] [US2] Implement `session join` CLI sub-command in internal/client/session/run.go: parse flags (--session, --player, --side), dial gRPC, call JoinSession, pass response to output.go; print redirect notice if side_redirected is true
-- [X] T019 [P] [US2] Implement JoinSessionResponse output formatter in internal/client/session/output.go: print assigned side, redirect reason if redirected, romulans/black-holes presence announcement
+- [X] T019 [P] [US2] Implement JoinSessionResponse output formatter in internal/client/session/output.go: print assigned side, redirect reason if redirected, acheron/black-holes presence announcement
 
 **Checkpoint**: User Story 2 fully functional and independently demonstrable.
 
@@ -104,8 +104,8 @@
 
 ### Implementation for User Story 4
 
-- [X] T024 [US4] Implement ActivateShip RPC handler: look up session and player, return FailedPrecondition if player is not LOBBY or session is ENDED, call AssignShip to find and claim a slot, transition session to ACTIVE if this is the first ACTIVE ship (session.state == WAITING), enforce 9-ship active cap per side (return Unavailable with message if full), return ship_name, side, session_state in internal/server/session/service.go
-- [X] T025 [US4] Implement AssignShip(playerName string, side Side, preferred string) method on GameSession: scan the side's 9 ShipSlots for UNOCCUPIED state (prefer the slot matching preferred ship name if non-empty), set slot.player_name = playerName and slot.player_state = ACTIVE, update the player tracking map, return the assigned ship name or error if all 9 slots are already ACTIVE in internal/server/session/session.go
+- [X] T024 [US4] Implement ActivateShip RPC handler: look up session and player, return FailedPrecondition if player is not LOBBY or session is ENDED, call AssignShip to find and claim a slot, transition session to ACTIVE if this is the first ACTIVE ship (session.state == WAITING), keep activation within the five-player team limit, return ship_name, side, session_state in internal/server/session/service.go
+- [X] T025 [US4] Implement AssignShip(playerName string, side Side, preferred string) method on GameSession: scan the side's 20 ShipSlots for UNOCCUPIED state (prefer the slot matching preferred ship name if non-empty), set slot.player_name = playerName and slot.player_state = ACTIVE, update the player tracking map, return the assigned ship name or error if no eligible ship is available in internal/server/session/session.go
 - [X] T026 [P] [US4] Implement `session activate` CLI sub-command in internal/client/session/run.go: parse flags (--session, --player, --ship), dial gRPC, call ActivateShip, pass response to output formatter
 - [X] T027 [P] [US4] Implement ActivateShipResponse output formatter in internal/client/session/output.go: print "Ship assigned: <name> (<side>)" and "Session state: <state>"
 
@@ -145,6 +145,79 @@
 - [X] T036 [P] [US6] Implement session-end output formatting in internal/client/session/output.go: print "Session ended. Winner: <side>" when GetSessionStatusResponse shows ENDED state; handle FailedPrecondition errors from all session sub-commands with message "This session has ended."
 
 **Checkpoint**: User Story 6 fully functional. Full lifecycle (create → join → lobby → activate → die → respawn → victory) is demonstrable end-to-end.
+
+---
+
+## Phase 10: MegaWars Alignment — Expanded Lobby Commands and Ship/Rank Model (FR-012, FR-022–024)
+
+**Source**: Learnings from `dox/megawars_original.md`; see `research.md` MegaWars
+reference section and updated FR-012, FR-022–024 in `spec.md`.
+
+**Purpose**: Expand the lobby command set from 8 commands to the full 14-command
+MegaWars pre-game set, add ship type and player rank enforcement to ACTIVATE,
+and wire canonical ship names into slot initialisation.
+
+### Phase 10a: Expanded Lobby Commands (FR-012)
+
+**Goal**: The server accepts all 14 MegaWars pre-game commands in the lobby:
+ACTIVATE, CHRONICLES, GRIPE, HELP, HISTORY, HONOR ROLL, NEWS, POINTS, QUIT,
+SET, SUMMARY, TIME, TYPE, USERS.
+
+- [ ] T042 Extend `LobbyCommand` enum in `proto/session/v1/session.proto` to
+  add `LOBBY_COMMAND_CHRONICLES`, `LOBBY_COMMAND_HISTORY`,
+  `LOBBY_COMMAND_HONOR_ROLL`, `LOBBY_COMMAND_SET`, `LOBBY_COMMAND_TYPE`;
+  run `make proto` to regenerate stubs.
+- [ ] T043 Add handler methods on `GameSession` in
+  `internal/server/session/session.go`: `LobbyChronicles()` returns a stub
+  "no chronicles yet" message; `LobbyHistory()` returns the background
+  narrative string constant; `LobbyHonorRoll()` returns top-scoring active
+  players per side sorted by points; `LobbySet(param, value string)` updates a
+  per-player settings map (output_format, prompt_style, scan_format,
+  coord_default) and returns confirmation; `LobbyType()` returns current
+  player settings as a formatted string.
+- [ ] T044 Extend the `switch` in `LobbyCommand` RPC handler in
+  `internal/server/session/service.go` to dispatch all five new commands;
+  return `InvalidArgument` for any command not in the 14-command allowed set.
+- [ ] T045 [P] Update `session lobby` CLI sub-command in
+  `internal/client/session/run.go` to accept `chronicles`, `history`,
+  `honor-roll`, `set`, `type` as `--command` values; pass `--arg` through for
+  the SET command (e.g. `--arg "output short"`).
+- [ ] T046 [P] Add output formatters for the five new lobby responses in
+  `internal/client/session/output.go`.
+
+### Phase 10b: Ship Type and Player Rank (FR-022–024)
+
+**Goal**: Each ship slot has a pre-assigned canonical name and ship type.
+ACTIVATE enforces rank-based ship type restrictions. Only one Flagship per team
+may be active at any time.
+
+- [ ] T047 Add the remaining `PlayerRank` enum (CADET, LIEUTENANT, CAPTAIN,
+  ADMIRAL) in `internal/server/session/session.go`. ShipType is defined.
+- [X] T048 Initialize all 20 ship slots per side with canonical names and
+  classes in `NewSession`. Verify all 40 assignments and releases.
+- [ ] T049 Add `rank PlayerRank` to the player tracking map (`PlayerInfo`) in
+  `internal/server/session/session.go`; default rank is `CADET` for new
+  players.
+- [ ] T050 Extend `AssignShip` in `internal/server/session/session.go` to
+  accept a preferred `ShipType`; enforce rank restrictions (reject if player
+  rank is insufficient); enforce the single-Flagship-per-team rule; prefer the
+  requested type but fall back to any open slot of an allowed type if preferred
+  is unavailable.
+- [ ] T051 [P] Update `ActivateShip` RPC handler in
+  `internal/server/session/service.go` to accept a `ship_type` field from the
+  request; pass it through to `AssignShip`; return the resolved `ship_type` in
+  the response.
+- [ ] T052 [P] Update `session activate` CLI sub-command in
+  `internal/client/session/run.go` to accept an optional `--ship-type` flag
+  (scout, fighter, miner, flagship); include it in the `ActivateShip` request.
+- [ ] T053 [P] Add unit tests covering rank enforcement (Cadet blocked from
+  Scout; Captain allowed Miner; Admiral allowed Flagship), Flagship cap
+  (second Admiral on same side blocked), and canonical slot name/type
+  initialisation in `internal/server/session/session_test.go`.
+- [ ] T054 [P] Update `LobbyCommand` unit tests in
+  `internal/server/session/service_test.go` to cover all 14 commands
+  (chronicles, history, honor-roll, set, type) plus rejection of a 15th
+  unknown command.
 
 ---
 

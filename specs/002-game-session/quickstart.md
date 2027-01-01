@@ -33,13 +33,13 @@ The generated Go files appear in `gen/proto/session/v1/`.
 ## 3. Validate: First player creates a session (User Story 1)
 
 ```bash
-# Create a regular game session with Romulans enabled
-./cyclops session create --player alice --mode regular --romulans
+# Create a regular game session with the Acheron enabled
+./cyclops session create --player alice --mode regular --acheron
 
 # Expected output:
 # Session created: <uuid>
 # Mode: Regular
-# Romulans: enabled
+# Acheron: true
 # Black holes: disabled
 ```
 
@@ -51,7 +51,7 @@ To validate tournament mode:
 # Expected output:
 # Session created: <uuid>
 # Mode: Tournament (GrandPrix2026)
-# Romulans: enabled
+# Acheron: true
 # Black holes: disabled
 ```
 
@@ -69,10 +69,10 @@ To validate tournament mode:
 # Expected output:
 # Joined session <uuid>
 # Side: Federation
-# There are Romulans in this game.
+# Acheron: true  Black holes: false
 ```
 
-To test balance enforcement, fill one side to capacity (9 ships) and attempt to
+To test balance enforcement, reach five Federation and four Empire players and attempt to
 join it with a 10th player:
 
 ```bash
@@ -116,16 +116,12 @@ join it with a 10th player:
 ./cyclops session activate --session <uuid> --player bob
 
 # Expected output:
-# Ship assigned: Lexington (Federation)
+# Ship activated: Lazor (Federation side)
 # Session state: Active
 ```
 
-Attempt activation when the side is full (9 ships active):
-
-```bash
-# Expected output:
-# All Federation ships are currently in use. Please wait or try again later.
-```
+With four active teammates, the fifth admitted player can still activate.
+Once both teams have five members, an eleventh join returns ResourceExhausted.
 
 ---
 

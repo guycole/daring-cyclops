@@ -131,14 +131,14 @@ func (s *Service) ListSessions(
 	for _, gs := range sessions {
 		gs.mu.Lock()
 		summary := &sessionv1.SessionSummary{
-			SessionId:         gs.ID,
-			State:             sessionStateToProto(gs.State),
-			Config:            configToProto(gs.Config),
-			FederationActive:  int32(gs.CountActive(SideFederation)),
-			EmpireActive:      int32(gs.CountActive(SideEmpire)),
-			FederationLobby:   int32(gs.CountLobby(SideFederation)),
-			EmpireLobby:       int32(gs.CountLobby(SideEmpire)),
-			CreatedAt:         timestamppb.New(gs.CreatedAt),
+			SessionId:        gs.ID,
+			State:            sessionStateToProto(gs.State),
+			Config:           configToProto(gs.Config),
+			FederationActive: int32(gs.CountActive(SideFederation)),
+			EmpireActive:     int32(gs.CountActive(SideEmpire)),
+			FederationLobby:  int32(gs.CountLobby(SideFederation)),
+			EmpireLobby:      int32(gs.CountLobby(SideEmpire)),
+			CreatedAt:        timestamppb.New(gs.CreatedAt),
 		}
 		gs.mu.Unlock()
 		summaries = append(summaries, summary)
@@ -214,10 +214,10 @@ func (s *Service) JoinSession(
 	}
 
 	return &sessionv1.JoinSessionResponse{
-		AssignedSide:     sideToProto(assignedSide),
-		SideRedirected:   redirected,
-		RedirectReason:   redirectReason,
-		RomulansEnabled:  gs.Config.RomulansEnabled,
+		AssignedSide:      sideToProto(assignedSide),
+		SideRedirected:    redirected,
+		RedirectReason:    redirectReason,
+		AcheronEnabled:    gs.Config.AcheronEnabled,
 		BlackHolesEnabled: gs.Config.BlackHolesEnabled,
 	}, nil
 }
@@ -233,14 +233,14 @@ func (gs *GameSession) chooseSide(preferred Side) (assigned Side, redirected boo
 	preferredCount := gs.CountOccupied(preferred)
 	otherCount := gs.CountOccupied(other)
 
-	// Hard cap: preferred side full (9/9 slots).
-	if preferredCount >= 9 {
+	// Redirect when the preferred team has reached its player limit.
+	if preferredCount >= maxPlayersPerSide {
 		return other, true, fmt.Sprintf("%s is full", preferred)
 	}
 
 	// Balance check: redirect if preferred side has 2+ more players than the other.
 	const balanceThreshold = 2
-	if preferredCount-otherCount >= balanceThreshold && otherCount < 9 {
+	if preferredCount-otherCount >= balanceThreshold && otherCount < maxPlayersPerSide {
 		return other, true, fmt.Sprintf("balance: %s has %d, %s has %d", preferred, preferredCount, other, otherCount)
 	}
 
@@ -317,8 +317,8 @@ func (s *Service) LobbyCommand(
 	}
 
 	return &sessionv1.LobbyCommandResponse{
-		Output:        output,
-		SessionEnded:  sessionEnded,
+		Output:       output,
+		SessionEnded: sessionEnded,
 	}, nil
 }
 
@@ -432,9 +432,7 @@ func checkAndApplyVictory(gs *GameSession) {
 // ---------------------------------------------------------------------------
 
 func protoToConfig(pb *sessionv1.SessionConfig) SessionConfig {
-	if pb == nil {
-		return SessionConfig{}
-	}
+	// Resolve presence here so an explicit false survives defaulting.
 	gm := GameModeRegular
 	switch pb.GetGameMode() {
 	case sessionv1.GameMode_GAME_MODE_TOURNAMENT:
@@ -443,7 +441,7 @@ func protoToConfig(pb *sessionv1.SessionConfig) SessionConfig {
 	return SessionConfig{
 		GameMode:          gm,
 		TournamentName:    pb.GetTournamentName(),
-		RomulansEnabled:   pb.GetRomulansEnabled(),
+		AcheronEnabled:    pb == nil || pb.AcheronEnabled == nil || pb.GetAcheronEnabled(),
 		BlackHolesEnabled: pb.GetBlackHolesEnabled(),
 		RespawnWaitTicks:  pb.GetRespawnWaitTicks(),
 	}
@@ -457,7 +455,7 @@ func configToProto(c SessionConfig) *sessionv1.SessionConfig {
 	return &sessionv1.SessionConfig{
 		GameMode:          gm,
 		TournamentName:    c.TournamentName,
-		RomulansEnabled:   c.RomulansEnabled,
+		AcheronEnabled:    &c.AcheronEnabled,
 		BlackHolesEnabled: c.BlackHolesEnabled,
 		RespawnWaitTicks:  c.RespawnWaitTicks,
 	}
@@ -534,9 +532,9 @@ func killQueueEntryToProto(e KillQueueEntry) *sessionv1.KillQueueEntry {
 }
 
 func buildSessionStatus(gs *GameSession) *sessionv1.SessionStatus {
-	fedSlots := make([]*sessionv1.ShipSlot, 9)
-	empSlots := make([]*sessionv1.ShipSlot, 9)
-	for i := 0; i < 9; i++ {
+	fedSlots := make([]*sessionv1.ShipSlot, shipsPerSide)
+	empSlots := make([]*sessionv1.ShipSlot, shipsPerSide)
+	for i := range gs.FederationSlots {
 		fedSlots[i] = slotToProto(gs.FederationSlots[i])
 		empSlots[i] = slotToProto(gs.EmpireSlots[i])
 	}
@@ -555,5 +553,3 @@ func buildSessionStatus(gs *GameSession) *sessionv1.SessionStatus {
 		WinningSide:     sideToProto(gs.WinningSide),
 	}
 }
-
-

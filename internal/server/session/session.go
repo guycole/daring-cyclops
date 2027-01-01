@@ -3,9 +3,13 @@ package session
 import (
 	"fmt"
 	"hash/fnv"
+	"math/rand/v2"
 	"strings"
 	"sync"
 	"time"
+
+	defaults "github.com/guycole/daring-cyclops/config"
+	"github.com/guycole/daring-cyclops/internal/server/galaxy"
 )
 
 // ---------------------------------------------------------------------------
@@ -75,18 +79,41 @@ const (
 )
 
 // ---------------------------------------------------------------------------
-// Ship name constants
+// Ship registry
 // ---------------------------------------------------------------------------
 
-var FederationShipNames = [9]string{
-	"Lexington", "Intrepid", "Enterprise", "Hornet", "Constitution",
-	"Saratoga", "Ranger", "Yorktown", "Wasp",
+type ShipType int
+
+const (
+	ShipTypeUnspecified ShipType = iota
+	ShipTypeScout
+	ShipTypeFighter
+	ShipTypeMiner
+	ShipTypeFlagship
+)
+
+type shipClass struct {
+	kind               ShipType
+	federation, empire [5]string
 }
 
-var EmpireShipNames = [9]string{
-	"Manta", "Cobra", "Hawk", "Condor", "Dragon",
-	"Scorpion", "Vulture", "Raptor", "Viper",
+// Slot order is class first, then row within the manual's ship table.
+var shipRegistry = [...]shipClass{
+	{ShipTypeScout,
+		[5]string{"Lazor", "Nike", "Rapier", "Saber", "Vanir"},
+		[5]string{"Dirk", "Griffin", "Hornet", "Talon", "Wasp"}},
+	{ShipTypeFighter,
+		[5]string{"Levant", "Nimrod", "Ronin", "Scorpion", "Viper"},
+		[5]string{"Demon", "Gargoyle", "Hunter", "Triton", "Wolf"}},
+	{ShipTypeMiner,
+		[5]string{"Lynx", "Napier", "Rigel", "Spartan", "Voyager"},
+		[5]string{"Delphos", "Gibbet", "Hansen", "Tirade", "Wight"}},
+	{ShipTypeFlagship,
+		[5]string{"Lotus", "Nemesis", "Reliant", "Shogun", "Vega"},
+		[5]string{"Dagon", "Gordon", "Hydra", "Tendril", "Welink"}},
 }
+
+const shipsPerSide = len(shipRegistry) * len(shipRegistry[0].federation)
 
 // ---------------------------------------------------------------------------
 // Session configuration
@@ -97,7 +124,7 @@ type SessionConfig struct {
 	GameMode          GameMode
 	TournamentName    string
 	TournamentSeed    int64
-	RomulansEnabled   bool
+	AcheronEnabled    bool
 	BlackHolesEnabled bool
 	RespawnWaitTicks  int32
 }
@@ -106,9 +133,6 @@ type SessionConfig struct {
 func (c *SessionConfig) ApplyDefaults() {
 	if c.GameMode == GameModeUnspecified {
 		c.GameMode = GameModeRegular
-	}
-	if !c.RomulansEnabled {
-		c.RomulansEnabled = true
 	}
 	if c.RespawnWaitTicks == 0 {
 		c.RespawnWaitTicks = 120
@@ -130,11 +154,12 @@ func DeriveTournamentSeed(name string) int64 {
 // Slot and player types
 // ---------------------------------------------------------------------------
 
-// ShipSlot represents one of 9 ship positions on a side.
+// ShipSlot represents a named ship and its current occupant.
 type ShipSlot struct {
 	SlotIndex   int
 	Side        Side
 	ShipName    string
+	ShipType    ShipType
 	PlayerName  string
 	PlayerState PlayerState
 }
@@ -148,11 +173,11 @@ type playerInfo struct {
 
 // KillQueueEntry records a destroyed player waiting to respawn.
 type KillQueueEntry struct {
-	PlayerName          string
-	Side                Side
-	ShipName            string
-	KilledAtStardate    float64
-	EligibleAtStardate  float64
+	PlayerName         string
+	Side               Side
+	ShipName           string
+	KilledAtStardate   float64
+	EligibleAtStardate float64
 }
 
 // ---------------------------------------------------------------------------
@@ -162,7 +187,8 @@ type KillQueueEntry struct {
 // GameSession is the mutable state of one running game.
 // Methods on GameSession are NOT goroutine-safe; callers must hold mu.
 type GameSession struct {
-	mu sync.Mutex // guards all fields below
+	Galaxy *galaxy.Map
+	mu     sync.Mutex // guards all fields below
 
 	ID              string
 	State           SessionState
@@ -170,42 +196,48 @@ type GameSession struct {
 	CreatedAt       time.Time
 	CurrentStardate float64
 	WinningSide     Side
-	FederationSlots [9]ShipSlot
-	EmpireSlots     [9]ShipSlot
+	FederationSlots [shipsPerSide]ShipSlot
+	EmpireSlots     [shipsPerSide]ShipSlot
 	KillQueue       []KillQueueEntry
 	Gripes          []string
 
 	players map[string]*playerInfo // player_name → internal info
 }
 
+var standardLayout = func() *galaxy.Layout {
+	layout, err := galaxy.Parse(defaults.GalaxyYAML)
+	if err != nil {
+		panic(fmt.Errorf("embedded galaxy.yaml: %w", err))
+	}
+	return layout
+}()
+
 // NewSession creates a session in WAITING state with slots pre-populated.
 func NewSession(id string, config SessionConfig) *GameSession {
+	seed := uint64(config.TournamentSeed)
+	if config.GameMode != GameModeTournament {
+		seed = rand.Uint64()
+	}
 	gs := &GameSession{
+		Galaxy:    standardLayout.Generate(seed, config.BlackHolesEnabled),
 		ID:        id,
 		State:     SessionStateWaiting,
 		Config:    config,
 		CreatedAt: time.Now(),
 		players:   make(map[string]*playerInfo),
 	}
-	for i := 0; i < 9; i++ {
-		gs.FederationSlots[i] = ShipSlot{
-			SlotIndex:   i,
-			Side:        SideFederation,
-			ShipName:    FederationShipNames[i],
-			PlayerState: PlayerStateUnoccupied,
-		}
-		gs.EmpireSlots[i] = ShipSlot{
-			SlotIndex:   i,
-			Side:        SideEmpire,
-			ShipName:    EmpireShipNames[i],
-			PlayerState: PlayerStateUnoccupied,
+	for classIndex, class := range shipRegistry {
+		for row, name := range class.federation {
+			i := classIndex*len(class.federation) + row
+			gs.FederationSlots[i] = ShipSlot{SlotIndex: i, Side: SideFederation, ShipName: name, ShipType: class.kind, PlayerState: PlayerStateUnoccupied}
+			gs.EmpireSlots[i] = ShipSlot{SlotIndex: i, Side: SideEmpire, ShipName: class.empire[row], ShipType: class.kind, PlayerState: PlayerStateUnoccupied}
 		}
 	}
 	return gs
 }
 
 // slots returns a pointer to the slot array for the given side.
-func (gs *GameSession) slots(side Side) *[9]ShipSlot {
+func (gs *GameSession) slots(side Side) *[shipsPerSide]ShipSlot {
 	if side == SideEmpire {
 		return &gs.EmpireSlots
 	}
@@ -234,6 +266,9 @@ func (gs *GameSession) CountLobby(side Side) int {
 	return n
 }
 
+// Team membership includes lobby, active and queued players, independent of ship inventory.
+const maxPlayersPerSide = 5
+
 // CountOccupied returns the number of slots not in UNOCCUPIED state on a side.
 func (gs *GameSession) CountOccupied(side Side) int {
 	n := 0
@@ -259,6 +294,9 @@ func (gs *GameSession) AddPlayerToLobby(playerName string, side Side) error {
 	if _, exists := gs.players[playerName]; exists {
 		return fmt.Errorf("player %q is already in this session", playerName)
 	}
+	if gs.CountOccupied(side) >= maxPlayersPerSide {
+		return fmt.Errorf("side %s is full (%d players)", side, maxPlayersPerSide)
+	}
 	ss := gs.slots(side)
 	for i := range ss {
 		if ss[i].PlayerState == PlayerStateUnoccupied {
@@ -272,7 +310,7 @@ func (gs *GameSession) AddPlayerToLobby(playerName string, side Side) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("side %s is full (9/9 slots occupied)", side)
+	return fmt.Errorf("no free ship slot on side %s", side)
 }
 
 // RemovePlayer transitions the player's slot back to UNOCCUPIED and removes
@@ -280,12 +318,7 @@ func (gs *GameSession) AddPlayerToLobby(playerName string, side Side) error {
 func (gs *GameSession) RemovePlayer(playerName string) {
 	if info, ok := gs.players[playerName]; ok {
 		ss := gs.slots(info.side)
-		ss[info.shipSlotIndex] = ShipSlot{
-			SlotIndex:   info.shipSlotIndex,
-			Side:        info.side,
-			ShipName:    gs.shipNameForSide(info.side, info.shipSlotIndex),
-			PlayerState: PlayerStateUnoccupied,
-		}
+		ss[info.shipSlotIndex].clearOccupant()
 		delete(gs.players, playerName)
 	}
 	// Remove kill-queue entry if present.
@@ -297,11 +330,9 @@ func (gs *GameSession) RemovePlayer(playerName string) {
 	}
 }
 
-func (gs *GameSession) shipNameForSide(side Side, index int) string {
-	if side == SideEmpire {
-		return EmpireShipNames[index]
-	}
-	return FederationShipNames[index]
+func (slot *ShipSlot) clearOccupant() {
+	slot.PlayerName = ""
+	slot.PlayerState = PlayerStateUnoccupied
 }
 
 // AssignShip transitions the player from LOBBY to ACTIVE.  If preferredName is
@@ -317,29 +348,27 @@ func (gs *GameSession) AssignShip(playerName, preferredName string) (string, err
 		return "", fmt.Errorf("player %q is not in lobby state", playerName)
 	}
 
-	// If a preferred ship was requested and is available, move the player.
+	target := info.shipSlotIndex
 	if preferredName != "" {
 		for i := range ss {
-			if strings.EqualFold(ss[i].ShipName, preferredName) &&
-				(ss[i].PlayerState == PlayerStateUnoccupied ||
-					(ss[i].PlayerName == playerName && ss[i].PlayerState == PlayerStateLobby)) {
-				if i != info.shipSlotIndex {
-					// Vacate current slot.
-					ss[info.shipSlotIndex] = ShipSlot{
-						SlotIndex:   info.shipSlotIndex,
-						Side:        info.side,
-						ShipName:    gs.shipNameForSide(info.side, info.shipSlotIndex),
-						PlayerState: PlayerStateUnoccupied,
-					}
-					info.shipSlotIndex = i
-					ss[i].PlayerName = playerName
-					ss[i].PlayerState = PlayerStateLobby
-				}
+			if ss[i].PlayerState == PlayerStateUnoccupied && strings.EqualFold(ss[i].ShipName, preferredName) {
+				target = i
 				break
 			}
 		}
 	}
-
+	if ss[target].ShipType == ShipTypeFlagship {
+		for _, slot := range ss {
+			if slot.ShipType == ShipTypeFlagship && slot.PlayerState == PlayerStateActive {
+				return "", fmt.Errorf("%s already has an active flagship", info.side)
+			}
+		}
+	}
+	if target != info.shipSlotIndex {
+		ss[info.shipSlotIndex].clearOccupant()
+		info.shipSlotIndex = target
+		ss[target].PlayerName = playerName
+	}
 	ss[info.shipSlotIndex].PlayerState = PlayerStateActive
 	return ss[info.shipSlotIndex].ShipName, nil
 }
@@ -506,7 +535,7 @@ func (gs *GameSession) LobbySummary() string {
 	if gs.Config.GameMode == GameModeTournament {
 		sb.WriteString(fmt.Sprintf("Tournament: %s\n", gs.Config.TournamentName))
 	}
-	sb.WriteString(fmt.Sprintf("Romulans: %v  Black holes: %v\n", gs.Config.RomulansEnabled, gs.Config.BlackHolesEnabled))
+	sb.WriteString(fmt.Sprintf("Acheron: %v  Black holes: %v\n", gs.Config.AcheronEnabled, gs.Config.BlackHolesEnabled))
 	sb.WriteString(fmt.Sprintf("Respawn wait: %d ticks\n", gs.Config.RespawnWaitTicks))
 	return sb.String()
 }

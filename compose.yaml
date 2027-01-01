@@ -1,0 +1,12 @@
+services:
+  cyclopsd:
+    build: .
+    image: ${CYCLOPS_IMAGE:-ghcr.io/guycole/daring-cyclops:local}
+    ports:
+      - "${CYCLOPS_BIND:-127.0.0.1}:${CYCLOPS_PORT:-50051}:50051"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

@@ -125,7 +125,7 @@ func runSessionCreate(args []string, stdout, stderr io.Writer) int {
 	player := fs.String("player", "", "player name (required)")
 	mode := fs.String("mode", "regular", "game mode: regular or tournament")
 	tournament := fs.String("tournament", "", "tournament name (required for tournament mode)")
-	romulans := fs.Bool("romulans", true, "enable Romulan NPC")
+	acheron := fs.Bool("acheron", true, "enable Acheron NPC")
 	blackholes := fs.Bool("blackholes", false, "enable black holes")
 	respawn := fs.Int("respawn", 120, "respawn wait ticks")
 
@@ -141,7 +141,7 @@ func runSessionCreate(args []string, stdout, stderr io.Writer) int {
 		PlayerName:        *player,
 		GameMode:          *mode,
 		TournamentName:    *tournament,
-		RomulansEnabled:   *romulans,
+		AcheronEnabled:    *acheron,
 		BlackHolesEnabled: *blackholes,
 		RespawnWaitTicks:  int32(*respawn),
 	})

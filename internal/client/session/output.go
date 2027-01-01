@@ -19,7 +19,7 @@ func FormatCreate(resp *sessionv1.CreateSessionResponse) string {
 	if cfg.GetGameMode() == sessionv1.GameMode_GAME_MODE_TOURNAMENT {
 		sb.WriteString(fmt.Sprintf("Tournament: %s\n", cfg.GetTournamentName()))
 	}
-	sb.WriteString(fmt.Sprintf("Romulans: %v  Black holes: %v\n", cfg.GetRomulansEnabled(), cfg.GetBlackHolesEnabled()))
+	sb.WriteString(fmt.Sprintf("Acheron: %v  Black holes: %v\n", cfg.GetAcheronEnabled(), cfg.GetBlackHolesEnabled()))
 	sb.WriteString(fmt.Sprintf("Respawn wait: %d ticks\n", cfg.GetRespawnWaitTicks()))
 	return sb.String()
 }
@@ -60,7 +60,7 @@ func FormatJoin(resp *sessionv1.JoinSessionResponse) string {
 	if resp.GetSideRedirected() {
 		sb.WriteString(fmt.Sprintf("Note: you were redirected — %s\n", resp.GetRedirectReason()))
 	}
-	sb.WriteString(fmt.Sprintf("Romulans: %v  Black holes: %v\n", resp.GetRomulansEnabled(), resp.GetBlackHolesEnabled()))
+	sb.WriteString(fmt.Sprintf("Acheron: %v  Black holes: %v\n", resp.GetAcheronEnabled(), resp.GetBlackHolesEnabled()))
 	return sb.String()
 }
 

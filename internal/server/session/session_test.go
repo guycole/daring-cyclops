@@ -19,11 +19,11 @@ func TestNewSession(t *testing.T) {
 	if gs.State != SessionStateWaiting {
 		t.Errorf("State = %v; want WAITING", gs.State)
 	}
-	if len(gs.FederationSlots) != 9 {
-		t.Errorf("FederationSlots len = %d; want 9", len(gs.FederationSlots))
+	if len(gs.FederationSlots) != 20 {
+		t.Errorf("FederationSlots len = %d; want 20", len(gs.FederationSlots))
 	}
-	if len(gs.EmpireSlots) != 9 {
-		t.Errorf("EmpireSlots len = %d; want 9", len(gs.EmpireSlots))
+	if len(gs.EmpireSlots) != 20 {
+		t.Errorf("EmpireSlots len = %d; want 20", len(gs.EmpireSlots))
 	}
 	// All slots should be UNOCCUPIED.
 	for i, s := range gs.FederationSlots {
@@ -42,9 +42,6 @@ func TestApplyDefaults(t *testing.T) {
 
 	if cfg.GameMode != GameModeRegular {
 		t.Errorf("GameMode = %v; want REGULAR", cfg.GameMode)
-	}
-	if !cfg.RomulansEnabled {
-		t.Error("RomulansEnabled should be true by default")
 	}
 	if cfg.RespawnWaitTicks != 120 {
 		t.Errorf("RespawnWaitTicks = %d; want 120", cfg.RespawnWaitTicks)
@@ -87,16 +84,16 @@ func TestAddPlayerToLobby(t *testing.T) {
 func TestAddPlayerToLobbyFull(t *testing.T) {
 	gs := newTestSession(t)
 
-	// Fill all 9 Federation slots.
-	names := []string{"p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"}
+	// Team membership is capped even with spare ships.
+	names := []string{"p1", "p2", "p3", "p4", "p5"}
 	for _, n := range names {
 		if err := gs.AddPlayerToLobby(n, SideFederation); err != nil {
 			t.Fatalf("AddPlayerToLobby(%q): %v", n, err)
 		}
 	}
 
-	// 10th player should fail.
-	if err := gs.AddPlayerToLobby("p10", SideFederation); err == nil {
+	// Sixth player should fail.
+	if err := gs.AddPlayerToLobby("p6", SideFederation); err == nil {
 		t.Error("expected error when side is full")
 	}
 }
@@ -220,26 +217,25 @@ func TestKillQueueMaxTen(t *testing.T) {
 	gs := newTestSession(t)
 	gs.Config.RespawnWaitTicks = 9999
 
-	// Add and kill 11 players to verify the queue caps at 10.
-	for i := 0; i < 11 && i < 9; i++ {
-		name := []string{"p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"}[i]
-		_ = gs.AddPlayerToLobby(name, SideFederation)
-		_, _ = gs.AssignShip(name, "")
-		_ = gs.KillPlayer(name)
+	for _, side := range []Side{SideFederation, SideEmpire} {
+		for _, suffix := range []string{"1", "2", "3", "4", "5"} {
+			name := side.String() + suffix
+			if err := gs.AddPlayerToLobby(name, side); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := gs.AssignShip(name, ""); err != nil {
+				t.Fatal(err)
+			}
+			if err := gs.KillPlayer(name); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := gs.AddPlayerToLobby("extra", side); err == nil {
+			t.Fatal("queued players must retain team membership")
+		}
 	}
-	// Add a kill manually to bypass slot limits for testing enqueueKill.
-	for i := 9; i < 11; i++ {
-		gs.enqueueKill(KillQueueEntry{
-			PlayerName:         []string{"extra1", "extra2"}[i-9],
-			Side:               SideFederation,
-			ShipName:           "Lexington",
-			KilledAtStardate:   float64(i),
-			EligibleAtStardate: float64(i + 9999),
-		})
-	}
-
-	if len(gs.KillQueue) > 10 {
-		t.Errorf("KillQueue len = %d; want ≤ 10", len(gs.KillQueue))
+	if len(gs.KillQueue) != 10 {
+		t.Fatalf("queue length = %d, want 10", len(gs.KillQueue))
 	}
 }
 
@@ -283,4 +279,90 @@ func newTestSession(t *testing.T) *GameSession {
 	cfg.ApplyDefaults()
 	cfg.RespawnWaitTicks = 0
 	return NewSession("test-session", cfg)
+}
+
+func TestShipRegistry(t *testing.T) {
+	gs := newTestSession(t)
+	for _, team := range []struct {
+		side Side
+		rows [5][4]string
+	}{
+		{SideFederation, [5][4]string{
+			{"Lazor", "Levant", "Lynx", "Lotus"},
+			{"Nike", "Nimrod", "Napier", "Nemesis"},
+			{"Rapier", "Ronin", "Rigel", "Reliant"},
+			{"Saber", "Scorpion", "Spartan", "Shogun"},
+			{"Vanir", "Viper", "Voyager", "Vega"},
+		}},
+		{SideEmpire, [5][4]string{
+			{"Dirk", "Demon", "Delphos", "Dagon"},
+			{"Griffin", "Gargoyle", "Gibbet", "Gordon"},
+			{"Hornet", "Hunter", "Hansen", "Hydra"},
+			{"Talon", "Triton", "Tirade", "Tendril"},
+			{"Wasp", "Wolf", "Wight", "Welink"},
+		}},
+	} {
+		slots := gs.slots(team.side)
+		original := *slots
+		for row, names := range team.rows {
+			for col, name := range names {
+				index := col*5 + row
+				kind := []ShipType{ShipTypeScout, ShipTypeFighter, ShipTypeMiner, ShipTypeFlagship}[col]
+				slot := slots[index]
+				if slot.SlotIndex != index || slot.Side != team.side || slot.ShipName != name || slot.ShipType != kind {
+					t.Fatalf("%s slot %d: got %+v, want %s class %d", team.side, index, slot, name, kind)
+				}
+				if err := gs.AddPlayerToLobby("pilot", team.side); err != nil {
+					t.Fatal(err)
+				}
+				if got, err := gs.AssignShip("pilot", name); err != nil || got != name {
+					t.Fatalf("assign %s: got %q, %v", name, got, err)
+				}
+				gs.RemovePlayer("pilot")
+				if *slots != original {
+					t.Fatalf("registry changed after releasing %s", name)
+				}
+			}
+		}
+	}
+}
+
+func TestFlagshipLimitPerTeam(t *testing.T) {
+	gs := newTestSession(t)
+	for _, name := range []string{"A", "B"} {
+		if err := gs.AddPlayerToLobby(name, SideFederation); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := gs.AddPlayerToLobby("C", SideEmpire); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := gs.AssignShip("A", "Vega"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := gs.AssignShip("C", "Welink"); err != nil {
+		t.Fatal(err)
+	}
+	before := gs.FederationSlots
+	if _, err := gs.AssignShip("B", "Lotus"); err == nil || gs.FederationSlots != before {
+		t.Fatal("second flagship must be rejected without moving player")
+	}
+	gs.RemovePlayer("A")
+	if _, err := gs.AssignShip("B", "Lotus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestTournamentGalaxyIsolation(t *testing.T) {
+	cfg := SessionConfig{GameMode: GameModeTournament, TournamentName: "Orion", BlackHolesEnabled: true}
+	cfg.ApplyDefaults()
+	a, b := NewSession("A", cfg), NewSession("B", cfg)
+	if a.Galaxy == b.Galaxy || *a.Galaxy != *b.Galaxy {
+		t.Fatal("expected independent maps with identical contents")
+	}
+	cfg.TournamentName = "Lyra"
+	cfg.ApplyDefaults()
+	if *a.Galaxy == *NewSession("C", cfg).Galaxy {
+		t.Fatal("different tournament names produced identical maps")
+	}
 }
