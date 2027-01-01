@@ -1,28 +1,49 @@
 # Proposed cyclopsd defaults. Configuration loading is pending implementation.
 server:
   listen: "127.0.0.1:50051"
+  # Planned shutdown uses real seconds. Allow another 30 seconds for cleanup.
+  shutdown_countdown_seconds: 60
+
+# Host directory mounted at /data for persistent records.
+persistence:
+  players_file: /data/players.json
+  chronicles_file: /data/chronicles.jsonl
+
+leaderboard:
+  entries_per_team: 10
+
+session:
+  # Simulation ticks since the last player command. Zero disables expiry.
+  inactivity_timeout_ticks: 600
+  # Retain an empty ACTIVE game for this many simulation ticks.
+  empty_game_grace_ticks: 600
 
 simulation:
   # Duration per tick. For example, 250ms gives four ticks per second.
   tick_interval: "1s"
-  # Session creation may override this wait in simulation ticks.
+  # Wait after destruction or active QUIT. Session creation may override it.
   respawn_wait_ticks: 120
 
 acheron:
   hull_capacity: 2500
   shield_capacity: 2500
   max_move_sectors: 4
+  move_interval_ticks: 4
   attack_range: 10
   attack_interval_ticks: 2
   phaser_energy: 200
   phaser_selection_percent: 50
   torpedo_burst_size: 3
   shield_regeneration_per_tick: 10
+  initial_spawn_delay_ticks: 15
   spawn_warning_radius: 10
   respawn_ticks_per_player: 30
   respawn_retry_ticks: 5
   respawn_probability_percent: 80
   tell_relocation_percent: 25
+
+alerts:
+  red_alert_ticks: 15
 
 cloaking:
   recloak_cooldown_ticks: 3
@@ -226,6 +247,22 @@ construction:
   maximum_starbases_per_team: 10
 
 scoring:
+  # Signed tenths of a point per unit of actual damage.
+  damage_tenths_per_unit:
+    enemy_ship: 1
+    enemy_starbase: 1
+    acheron: 1
+    friendly_ship: -1
+    friendly_starbase: -1
+  # Signed whole points, in addition to damage credit.
+  destruction_points:
+    enemy_ship: 500
+    enemy_starbase: 1000
+    acheron: 500
+    friendly_ship: -500
+    friendly_starbase: -1000
+    star: -50
+    planet: -100
   planet_capture: 100
   build_points: [50, 100, 150, 200, 500]
   trainer_score_percent: 50

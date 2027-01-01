@@ -5,6 +5,9 @@
 Phaser discharge and torpedo launch [break cloak](../009-ship-systems/spec.md#acheron-cloaking).
 Laying a mine preserves cloak.
 
+Preserve [scoring attribution](../016-scoring/spec.md#attribution-and-totals)
+on delayed weapon impacts, mines and nova chains.
+
 ## Phaser targeting
 
 - **FR-001** Phasers cannot lock onto friendly ships, bases or planets.

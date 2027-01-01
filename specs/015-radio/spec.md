@@ -89,8 +89,9 @@ RA UNGAG Hunter
 
 ## Message delivery on reconnect
 
-- **FR-011** Deliver TELL and DISTRESS only to recipients connected at
-  delivery time. Do not queue messages for disconnected players. On
+- **FR-011** Deliver TELL and DISTRESS only when a receiver is available
+  at delivery time. A retained player slot does not establish a live
+  receiver. Do not queue messages for absent players. On
   reconnect, omit both missed and previously delivered messages from
   state snapshots and event streams. A command retry within the retry
   window returns the original result without delivering messages again.

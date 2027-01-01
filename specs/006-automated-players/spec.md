@@ -23,12 +23,13 @@ activate a ship. Repeat with all display strings changed. Decisions and
 outcomes must remain identical. A denied activation must identify the
 reason programmatically.
 
-### 2. Share a connection safely (P1)
+### 2. Share a connection (P1)
 
 Run two players through one MCP connection. Give only one ship an Acheron
-device. Compare their scans, gate lists, and action errors. The other player
-cannot infer hidden artifacts or issue orders as the equipped player by
-changing a name. Repeat with identical display names in different sessions.
+device. Compare their scans, gate lists and action errors. Requests naming
+the unequipped player must omit hidden artifacts. Switching the supplied
+username selects the other player without a challenge. Repeat with the
+same username in different sessions and verify each uses its own ship.
 
 ### 3. Recover from a missed response (P1)
 
@@ -43,11 +44,11 @@ must never advance the simulation.
   decision. Keep display text optional for decision making. Free-form player
   content such as a GRIPE may remain text. Use enums for finite choices,
   structured coordinates for sectors, and explicit units for tick counts.
-- **FR-002** Distinguish the acting player from the transport connection and
-  display name. Bind player actions and private reads to a server-verified
-  player and session. Support multiple actors on a single channel. Keep
-  identity verification pluggable. Public ping and session discovery need
-  no player context.
+- **FR-002** Follow the [session identity rules](../002-game-session/spec.md#assumptions).
+  Trust the client-supplied username for each request. Scope actions,
+  private reads and retries to the selected session and named player,
+  independently of the transport connection. Support multiple players on
+  one channel. Public ping and session discovery need no player context.
 - **FR-003** Count automated and human players equally for the five-player
   team limit, ten-player game limit, and three-player Acheron respawn
   threshold. Count players independently of connection count. Enforce the same capacity, rank, balance, action timing, and
@@ -99,6 +100,11 @@ must never advance the simulation.
   session-scoped event ID and tick. Preserve zero energy and distinguish
   an inactive life-support countdown from a reported tick count.
 
+- **FR-012** Automated clients declare their controller type when creating
+  or joining a game. Trust this declaration under the username model.
+  Preserve it on [Honor Roll records](../016-scoring/spec.md#honor-roll-and-chronicles)
+  and expose it as typed data. Never infer automation from usernames.
+
 ## v1 contract review
 
 | Existing surface | Proposed follow-up |
@@ -107,7 +113,7 @@ must never advance the simulation.
 | CreateSession and JoinSession | Return actor context and typed assignment details, including a redirect reason code. |
 | LobbyCommand | Preserve output for existing clients. Add typed results for TIME, USERS, HELP, and other commands, plus typed settings arguments. |
 | ActivateShip | Preserve assigned ship and side. Specify retry identity and typed rejection reasons. |
-| GetKillQueueStatus | Keep tick fields. Bind the read to the authorized player. |
+| GetKillQueueStatus | Keep tick fields. Scope the read to the named session member. |
 | GetSessionStatus | Audit the full roster and queue for public visibility. Keep hidden state out of this session-ID-only response. Provide a separate player view for private data. |
 
 ## Success criteria
@@ -122,6 +128,6 @@ must never advance the simulation.
 
 ## Decisions for protocol review
 
-Choose how players establish and resume identity and whether automated
-players must declare their controller type. Define the retry window and polling limits
+Review controller type encoding and handling of older clients that omit it.
+Define the retry window and polling limits
 before implementation. A push stream is optional future work.

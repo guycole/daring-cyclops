@@ -100,9 +100,11 @@ the base, even after it joins their side.
   and base conversion rules inside the Void. Void membership remains in
   effect after ownership changes and base construction.
 - **FR-014** An equipped device remains installed on that ship until
-  destruction. It cannot be removed, stored or transferred to another
-  ship, including a Flagship. Destroying a ship permanently destroys its Acheron
-  device for that game. This includes every Acheron NPC's device.
+  destruction or removal. It cannot be removed separately, stored or
+  transferred to another ship, including a Flagship. Ship destruction,
+  [active QUIT or inactivity release](../002-game-session/spec.md#voluntary-departure)
+  permanently destroys the installed device for that game. This includes
+  the device aboard each destroyed Acheron NPC.
   Respawning, reconnecting, and recapturing the source planet MUST NOT
   restore it. Never redistribute a destroyed device or replenish the supply.
   Other unclaimed devices remain available.

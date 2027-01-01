@@ -144,7 +144,11 @@
 - [X] T035 [P] [US6] Add ENDED-state guard to JoinSession, LobbyCommand, and ActivateShip RPC handlers in internal/server/session/service.go: check session.state == ENDED before any processing; return gRPC FailedPrecondition with message "session <id> has ended" for all three
 - [X] T036 [P] [US6] Implement session-end output formatting in internal/client/session/output.go: print "Session ended. Winner: <side>" when GetSessionStatusResponse shows ENDED state; handle FailedPrecondition errors from all session sub-commands with message "This session has ended."
 
-**Checkpoint**: User Story 6 fully functional. Full lifecycle (create → join → lobby → activate → die → respawn → victory) is demonstrable end-to-end.
+**Conquest follow-up** The earlier roster checks do not implement revised FR-020 and FR-025.
+
+- [ ] Cover same-tick draws, unequal scores, final scoring and next-tick cancellation. Review how clients distinguish a draw, abandonment and shutdown interruption before protocol changes.
+- [ ] Evaluate conquest from surviving ships and current holdings after tick events. Replace the roster-only victory test and cover solo sessions.
+- [ ] Preserve replacement status through lobby return and reconnect. Test loss and recapture of the final holding before and after countdown expiry.
 
 ---
 
@@ -168,10 +172,10 @@ SET, SUMMARY, TIME, TYPE, USERS.
   `LOBBY_COMMAND_HONOR_ROLL`, `LOBBY_COMMAND_SET`, `LOBBY_COMMAND_TYPE`;
   run `make proto` to regenerate stubs.
 - [ ] T043 Add handler methods on `GameSession` in
-  `internal/server/session/session.go`: `LobbyChronicles()` returns a stub
-  "no chronicles yet" message; `LobbyHistory()` returns the background
-  narrative string constant; `LobbyHonorRoll()` returns top-scoring active
-  players per side sorted by points; `LobbySet(param, value string)` updates a
+  `internal/server/session/session.go`: `LobbyChronicles()` reads completed games
+  newest first from the records interface; `LobbyHistory()` returns the background
+  narrative string constant; `LobbyHonorRoll()` ranks historical personal
+  bests per side and marks automated entries; `LobbySet(param, value string)` updates a
   per-player settings map (output_format, prompt_style, scan_format,
   coord_default) and returns confirmation; `LobbyType()` returns current
   player settings as a formatted string.

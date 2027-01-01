@@ -123,7 +123,8 @@ commands.
 6. **Given** a player is in the lobby, **When** they run HISTORY, **Then** the
    server returns the background narrative for the current conflict.
 7. **Given** a player is in the lobby, **When** they run HONOR ROLL, **Then**
-   the server returns the top-10 scorers per side for the current session.
+   the server returns the [historical top ten per side](../016-scoring/spec.md#honor-roll-and-chronicles)
+   by default, with automated players marked alongside human players.
 8. **Given** a player is in the lobby, **When** they run SET with a valid
    parameter, **Then** the server updates the player's output preferences and
    confirms the change.
@@ -187,7 +188,8 @@ then ACTIVATE again) once the timer expires.
    **Then** the server shows the current countdown to respawn eligibility.
 3. **Given** a player's kill queue countdown has expired, **When** the player
    attempts to re-enter, **Then** the server allows them to return to the
-   pre-game lobby and eventually activate a new ship.
+   pre-game lobby. A replacement ACTIVATE requires a friendly planet or
+   starbase at execution time.
 4. **Given** all ten players are queued, **When** a new player attempts
    to join, **Then** the session remains full and all deadlines are preserved.
 5. **Given** a player is killed and re-enters via the lobby, **When** they
@@ -205,15 +207,15 @@ outcome is reported so that the session can be closed and results recorded.
 necessary for correctness but depends on all prior lifecycle stages being
 functional.
 
-**Independent Test**: Reach a state where one side has no active ships and no
-eligible players in the kill queue. Confirm the server transitions the session
+**Independent Test**: Remove one side's last planet, starbase and surviving
+ship while the opposing side still holds a base. Confirm the server transitions the session
 to the ended state, notifies all connected players, and prevents new gameplay
 actions from being processed.
 
 **Acceptance Scenarios**:
 
-1. **Given** all ships on one side are destroyed and no players remain eligible
-   to respawn, **When** the session evaluates victory conditions, **Then** the
+1. **Given** one side has no surviving ships, starbases, controlled planets
+   or eligible respawns and the other side survives, **When** the session evaluates victory conditions, **Then** the
    server transitions the session to the ended state and declares the
    surviving side the winner.
 2. **Given** the session has ended, **When** any player attempts to issue a
@@ -221,24 +223,41 @@ actions from being processed.
    player the session is over.
 3. **Given** the session has ended, **When** a player disconnects, **Then**
    the server handles the disconnection cleanly without error.
+4. Start a solo game. Verify the unstaffed opposing side's bases keep
+   the game active. Destroy its last base while it owns no planets or
+   ships. Verify conquest even with neutral planets and a living Acheron.
+5. Remove the last friendly base while a friendly planet remains. Verify
+   a replacement can activate after the wait. Lose the planet while one
+   friendly ship survives. Verify the game continues, another expired
+   wait restores lobby access, and replacement activation is blocked.
+   Capture a planet with the survivor and verify activation succeeds
+   without another wait.
+6. Destroy the last surviving ship of a side with no holdings. Verify an
+   outstanding countdown cannot prevent defeat. Repeat with a zero-energy
+   survivor and verify the game continues until it is destroyed.
+7. Give the sides unequal scores and no holdings. Destroy their last
+   ships with two independent impacts in the same tick. Verify one draw
+   notification per connected player, no winning side and both final
+   scoring adjustments. Reverse impact order and verify another draw.
+   Move the second impact to the next tick and verify the surviving
+   side wins before that impact can occur.
 
 ---
 
 ### Edge Cases
 
-- A player disconnects mid-side-selection; the server must release any
-  reserved slot and not leave the session in an inconsistent state.
-- A player in the lobby disconnects; the server must remove them from the
-  session cleanly.
+- If side selection fails before admission, release any temporary
+  reservation. A lost response after admission leaves membership intact.
+- Closing a client in the lobby does not issue QUIT. Resume using the
+  session ID and username. A second join cannot allocate a second slot.
 - When two players compete for the last place, admit exactly one.
   A living Acheron can coexist with ten players.
 - A player attempts to connect to a session that has already ended; the server
   must reject the connection with a clear status message.
 - The server is hosting multiple concurrent sessions; a player's actions in
   one session must not affect any other session.
-- The first player disconnects before setting game options; the server must
-  either assign defaults or offer the next connecting player the opportunity
-  to set options.
+- Apply creation defaults for omitted options. Closing a connection does
+  not change committed session options.
 - Tournament mode is requested without supplying a seed; the server must
   require the seed before accepting the configuration.
 
@@ -293,9 +312,14 @@ actions from being processed.
   and enforced exclusively by the server.
 - **FR-019**: Gameplay time progression within a session MUST be governed by
   simulation time (stardates), not wall-clock time.
-- **FR-020**: A session MUST transition to the ended state when one side
-  achieves victory or all ships and eligible respawns for one side are
-  exhausted.
+- **FR-020**: Evaluate conquest after all due events in each ACTIVE tick.
+  A side is defeated only when it has no surviving ships, no starbases,
+  no controlled planets and no eligible respawns. If exactly one side is
+  defeated, declare the other side victorious and transition to ENDED.
+  Count all owned holdings, including those in the Void. A lobby seat or
+  unsupported kill queue entry cannot prevent defeat. Ignore neutral
+  planets, the Acheron and its replacement events. Solo games follow the
+  same rules even when the opposing team has never fielded a player.
 - **FR-021**: A [disabled ship](../009-ship-systems/spec.md#dead-in-space-and-rescue)
   remains ACTIVE and retains its team place. Zero energy alone cannot
   trigger the kill queue, release a Flagship slot, or cause defeat by
@@ -308,10 +332,161 @@ actions from being processed.
   ship type restrictions: Cadets may only activate a FIGHTER (trainer variant);
   Lieutenants may activate SCOUT or FIGHTER; Captains may activate SCOUT,
   FIGHTER, or MINER; Admirals may activate any type. Only one FLAGSHIP per
-  team may be active at any time.
+  team may be active at any time. [Promotions](../016-scoring/spec.md#promotions)
+  take effect immediately and cannot be lost through scoring penalties.
+  Changing ships requires a new ACTIVATE.
 - **FR-024**: Each of the 20 ship slots per side MUST have a canonical ship
   name and ship type pre-assigned at session creation, sourced from the
   MegaWars Commander's Manual ship name registry (see `data-model.md`).
+
+- **FR-025**: A destroyed player may ACTIVATE a replacement only after
+  the countdown expires and while their side controls at least one
+  planet or starbase. The timer runs independently of ownership. Return
+  the player to the lobby on expiry and check ownership at ACTIVATE.
+  A surviving ship can restore eligibility by capturing a planet. Preserve
+  any remaining wait and never restart an expired wait. Reconnecting
+  cannot bypass this requirement. Initial activation is unchanged.
+
+- **FR-026**: If both sides meet FR-020 defeat conditions at the end of
+  the same tick, transition to ENDED once and report a draw with no
+  winning side. Preserve all [scoring adjustments](../016-scoring/spec.md)
+  through that tick. Neither event order nor score breaks the tie.
+
+### Inactivity and returning players
+
+- **FR-027** Track participation by session ID and exact username for
+  humans and automated players. Do not monitor connections or require
+  heartbeats. Closing an RPC or losing a client leaves the ship in play
+  with its current defenses, ordinary vulnerability and queued commands.
+  Resume the existing membership using the same identifiers. Do not
+  allocate a new ship or require another JOIN while the slot is held.
+- **FR-028** Set the activity tick on admission and on receipt of each
+  new lobby or gameplay command accepted for processing. Count queued
+  commands at submission. Transport activity, retries, background polling
+  and later execution of queued work do not refresh the timer. Use
+  `session.inactivity_timeout_ticks` (default 600, nonnegative integer,
+  zero disables). Only ACTIVE session ticks advance inactivity.
+- **FR-029** After due events and before conquest evaluation, release
+  lobby or active players whose elapsed inactivity reaches the limit.
+  While a ship is under [Red Alert](../009-ship-systems/spec.md#red-alert),
+  defer release without resetting the inactivity clock. Recheck after
+  combat events each tick. Release at expiry only if still inactive.
+  Free the team and ship slots, remove any abandoned ship and cancel its
+  outstanding commands and reservations. Award no kill or destruction
+  points. Preserve earned score, prior side and attribution for launched
+  weapons and deployed mines. A later JOIN requires available capacity
+  and lobby entry. Replacing an abandoned ship requires FR-025 support.
+- **FR-030** Ship destruction follows the normal kill queue even while
+  the client is absent. Preserve the full countdown and prior side.
+  Suspend inactivity expiry in the kill queue and start a fresh interval
+  on automatic lobby return. Only an explicit ACTIVATE can commission
+  another ship. No separate RESPAWN command is required.
+
+**Acceptance checks**
+
+1. Submit MOVE at tick 20, close the connection and verify normal arrival.
+   Resume from another client with the same session ID and username.
+   Verify the same ship, defenses and queue, with no duplicate slot.
+2. With no further commands, verify the slot remains at tick 619 and
+   expires at 620 even if status is polled. Repeat with a command at
+   619 and verify expiry moves to 1219. Zero disables release.
+3. Destroy an absent player's ship before expiry. With a wait longer
+   than the inactivity limit, verify the full wait, automatic lobby
+   return and no replacement until a permitted ACTIVATE. Repeat with
+   an automated player and verify an identically named player in a
+   different game is unaffected.
+4. With inactivity due at tick 620, take a phaser hit at 620 and nova
+   damage at 635. Verify no release until 650. Repeat with a new command
+   at 640 and verify the ship remains in play at 650.
+
+### Voluntary departure
+
+- **FR-031** Reject an active ship's QUIT while under Red Alert. Check
+  alert state when QUIT reaches the head of the [command queue](../003-simulation-engine/spec.md).
+  Return a private, typed Red Alert rejection to the acting player.
+  Keep the ship in play and continue processing later commands. Never
+  defer the rejected QUIT until the alert clears. Lobby QUIT is unchanged.
+  Closing the client follows FR-027.
+- **FR-032** When an active ship's QUIT executes outside Red Alert,
+  immediately remove the ship, cancel its remaining commands and release
+  its reservations and player slot. Preserve earned scores, prior side
+  and attribution for launched weapons and deployed mines. Award no kill.
+  Apply ordinary conquest checks at the end of the tick.
+- **FR-033** For a successful active QUIT at tick T, reject rejoining
+  that session under the same username before T + W. Use the session's
+  effective respawn wait W (default 120 ticks). Report remaining ticks
+  without restarting the wait. Reserve no slot or kill queue entry.
+  On expiry, allow a normal JOIN on the prior side subject to capacity.
+  Require lobby entry, explicit ACTIVATE and FR-025 replacement support.
+  Lobby QUIT and rejected QUIT create no return delay.
+- **FR-034** When active QUIT or inactivity release removes a ship,
+  permanently discard all remaining ship and shield energy, torpedoes,
+  onboard mines and Flagship fleet reserves. Destroy any installed
+  [Acheron device](../004-galaxy-model/spec.md) for the rest of the game.
+  Nothing is refunded, salvaged or carried into a later activation.
+  Deployed mines and torpedoes already in flight retain their normal
+  behavior and scoring attribution.
+
+**Acceptance check** Queue QUIT behind a torpedo burst. If Red Alert is
+active when reload completes, verify rejection even if the ship was clear
+at submission. Clearing the alert later must not release the ship. Repeat
+with the alert cleared before execution and verify QUIT is permitted.
+Repeat with an automated player and verify the same result.
+
+**Return delay check** Quit an active ship at tick 50 with another
+friendly ship and base still in play. Verify the freed slot is available
+immediately, points are retained and no kill queue entry is created.
+At 169 reject the same username with one tick remaining. At 170 permit
+JOIN if space remains and verify no ship appears before ACTIVATE. Verify
+another session is unaffected. Repeat with W = 8 and permit return at 58.
+
+**Resource loss check** Remove an equipped Flagship with partially filled
+reserves by active QUIT, then repeat by inactivity release. Verify no
+installation or teammate receives the stores, the source planet remains
+depleted and reusing the slot grants only ordinary starting equipment.
+Verify a deployed mine remains armed. A rejected QUIT or closing the
+client alone must leave onboard resources intact.
+
+### Empty game grace period
+
+- **FR-035** When the last player leaves an ACTIVE session at tick T,
+  keep the game running until T + `session.empty_game_grace_ticks`
+  (default 600, positive integer). Count human and automated players in
+  the lobby, in ships and in the kill queue. Exclude the Acheron and
+  former players waiting to rejoin after QUIT. Connection closure alone
+  does not start the timer. WAITING sessions stay at tick zero.
+- **FR-036** A successful JOIN before expiry cancels the deadline.
+  Failed attempts and status reads leave it unchanged. Enforce the usual
+  return delay. If the game empties again, start a fresh grace period.
+- **FR-037** Continue simulation and normal conquest checks during the
+  grace period. If the game is still empty at expiry and conquest has
+  not ended it, transition to ENDED as abandoned. Preserve earned scores
+  and record no win, loss or draw. Reject later joins.
+
+**Acceptance checks** With both teams still holding bases, have the last
+player QUIT at tick 100. Verify the session remains ACTIVE at 699 and
+ends as abandoned at 700. Repeat with a failed return at 219 and a
+successful return at 220. Leave again at 250 and verify expiry at 850.
+Verify a lone automated player or queued player keeps the game populated,
+while a lone Acheron does not.
+
+### Game duration and server shutdown
+
+- **FR-038** Regular and tournament games have no time limit. Continue
+  until conquest (including simultaneous defeat under FR-026) or
+  abandonment. Neither elapsed time nor a score lead ends a game.
+- **FR-039** Server shutdown interrupts all remaining sessions. At the end
+  of the [administrative countdown](../017-server-shutdown/spec.md),
+  stop accepting commands, finish any tick in progress
+  and preserve outcomes already decided. Mark any still-active games
+  interrupted without awarding a win, loss or draw. Discard waiting
+  lobbies and pending work. Live sessions do not resume after restart.
+
+**Acceptance check** Advance populated regular and tournament games
+beyond the empty-game grace period with both sides holding bases. Verify
+both continue regardless of score. Stop the server gracefully and verify
+that earned points and ranks survive, neither game changes win, loss or
+draw totals and a restart restores no live session.
 
 ### Key Entities
 
@@ -366,9 +541,14 @@ actions from being processed.
 
 ## Assumptions
 
-- Player authentication and persistent identity are out of scope for this
-  initial feature. Current v1 requests use session IDs and player names.
-  A name alone does not establish authority to act as that player.
+- Authentication is out of scope for now. Trust the nonempty username
+  supplied in v1 `player_name` by human and automated clients. Match it
+  exactly, including case. Use the session ID and username together for
+  gameplay. Reject a duplicate join while that name occupies a slot in
+  the same session. Keep membership, rank, command and visibility checks.
+- Anyone can claim another player's username and act as that player.
+  Use this mode among trusted participants. Keep identity resolution
+  pluggable so later authentication can replace this trust assumption.
 - Detailed ship capabilities, combat mechanics, Acheron NPC behavior, and
   black hole effects are gameplay details addressed in future specifications;
   this feature defines the lifecycle framework those systems will operate within.
@@ -385,7 +565,7 @@ actions from being processed.
 - Each player action targets one game session. Clients serving multiple
   players must keep their session and player contexts separate.
 - The POINTS and SUMMARY lobby commands report session-scoped statistics;
-  cross-session leaderboards and historical records are out of scope.
+  HONOR ROLL and CHRONICLES use persistent historical records.
 
 ## Design Considerations
 

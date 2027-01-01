@@ -102,3 +102,43 @@ func TestInvalidLayout(t *testing.T) {
 		}
 	}
 }
+
+func TestVoidCoordinateBoundaries(t *testing.T) {
+	layout, err := Parse(strings.Replace(config.GalaxyYAML, "void: []", "void: [{y: 0, x_min: 73, x_max: 74}, {y: 74, x_min: 0, x_max: 1}]", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := layout.Generate(42, true)
+	for x := range Size {
+		for y := range Size {
+			want := (y == 0 && x >= 73) || (y == 74 && x <= 1)
+			if m[x][y].Void != want {
+				t.Fatalf("Void at (%d,%d) = %t, want %t", x, y, m[x][y].Void, want)
+			}
+		}
+	}
+}
+
+func TestRejectInvalidGalaxySettings(t *testing.T) {
+	for _, tc := range []struct{ name, from, to string }{
+		{"overlapping spans", "void: []", "void: [{y: 1, x_min: 2, x_max: 4}, {y: 1, x_min: 4, x_max: 6}]"},
+		{"reversed span", "void: []", "void: [{y: 1, x_min: 4, x_max: 2}]"},
+		{"outside galaxy", "void: []", "void: [{y: 75, x_min: 2, x_max: 4}]"},
+		{"insufficient void space", "void: []", "void: [{y: 11, x_min: 11, x_max: 12}]"},
+		{"zero step", "step: 5", "step: 0"},
+		{"unreachable maximum", "step: 5", "step: 3"},
+		{"insufficient space", "bases_per_side: 10", "bases_per_side: 2800"},
+		{"unknown key", "width: 75", "width: 75\nwidht: 75"},
+		{"duplicate key", "width: 75", "width: 75\nwidth: 75"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			data := strings.Replace(config.GalaxyYAML, tc.from, tc.to, 1)
+			if data == config.GalaxyYAML {
+				t.Fatalf("missing test fixture key %q", tc.from)
+			}
+			if _, err := Parse(data); err == nil {
+				t.Fatal("accepted invalid layout")
+			}
+		})
+	}
+}

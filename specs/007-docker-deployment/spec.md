@@ -33,8 +33,16 @@ connect using the same endpoint.
 - **FR-004** Check health with a bounded, read-only ping. Expose process
   logs through Docker and restart the service unless manually stopped.
 - **FR-005** Document restart data loss and rebuild procedures in the
-  [deployment guide](../../README.md#deploy-with-docker-compose). No
-  external database is required while sessions are in memory.
+  [deployment guide](../../README.md#deploy-with-docker-compose).
+- **FR-006** When [player records](../016-scoring/spec.md#persistent-player-records)
+  are implemented, bind-mount a writable host directory for flat files.
+  Keep the root filesystem read-only and use no database. Verify that a
+  replacement container using the same directory retains profiles and
+  completed-game statistics. Live sessions still end on restart.
+- **FR-007** On a graceful container stop, follow the
+  [administrative countdown](../017-server-shutdown/spec.md) before applying [session shutdown rules](../002-game-session/spec.md#game-duration-and-server-shutdown)
+  and flush pending profile and game-history writes before exit. After
+  abrupt termination, rely on the last successfully saved records.
+  Do not infer a game outcome from missing live state.
 
-Cloud infrastructure, durable storage, and public ingress are outside this
-deployment. Do not expose the current plaintext endpoint to the internet.
+Cloud infrastructure and public ingress are outside this deployment. Do not expose the current plaintext endpoint to the internet.

@@ -24,6 +24,28 @@ Combined energy is descriptive only. An engine cannot draw shield energy
 without a transfer. The [Acheron NPC](../005-acheron-npc/spec.md) has
 unlimited ship energy. Acquiring its cloaking device does not grant that supply.
 
+## Red Alert
+
+- **FR-065** Start or refresh Red Alert on the firing ship at each actual
+  phaser discharge or photon torpedo launch, including every round in a
+  burst. Trigger it on a ship hit by either weapon, even when shields
+  absorb the hit. Mine and nova damage to shields, hull or subsystems
+  also triggers it. Rejected shots, misses against the target and
+  exposure without mine or nova damage do not alert the target.
+- **FR-066** For a qualifying event at tick T, set the ship's expiry to
+  T + `alerts.red_alert_ticks` (default 15). Red Alert is active immediately
+  and clears at the expiry tick unless refreshed. Replace the deadline
+  on each event. Never stack durations or let an old deadline clear a
+  newer alert. Track yellow alert independently. Apply the [QUIT and
+  inactivity restrictions](../002-game-session/spec.md#inactivity-and-returning-players).
+
+**Acceptance checks** Fire a burst at ticks 10, 11 and 12. Verify the
+shooter stays on Red Alert through tick 26 and clears at 27. A target
+missed by every round remains clear. A fully shielded phaser hit at 20,
+mine damage at 30 and nova damage at 40 keep the recipient on alert
+through 54. Override the duration to 5 and verify a lone hit at 20
+clears at 25.
+
 ## Acheron cloaking
 
 - **FR-058** Apply the same cloak rules to human ships, automated ships

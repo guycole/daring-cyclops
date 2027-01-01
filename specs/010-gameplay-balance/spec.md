@@ -47,10 +47,13 @@ arrival. IMPULSE and GATE still take two ticks.
 | Topic | Defaults currently documented | Still to decide |
 | --- | --- | --- |
 | [Acheron attacks](../005-acheron-npc/spec.md#attack-cadence-and-weapon-selection) | Under `acheron`, require positive integers for `attack_range` (10 sectors), `attack_interval_ticks` (2 ticks) and `torpedo_burst_size` (3 rounds). Require whole `phaser_energy` (200 units) within shared phaser limits and integer `phaser_selection_percent` (50) from 0 through 100. | — |
-| [Acheron durability and movement](../005-acheron-npc/spec.md#combat-resources) | Under `acheron`, require positive integers for `hull_capacity` (2,500 damage points), `shield_capacity` (2,500 energy units), `shield_regeneration_per_tick` (10 energy units per tick) and `max_move_sectors` (4 sectors per move). | Movement timing |
+| [Acheron durability and movement](../005-acheron-npc/spec.md#combat-resources) | Under `acheron`, require positive integers for `hull_capacity` (2,500 damage points), `shield_capacity` (2,500 energy units), `shield_regeneration_per_tick` (10 energy units per tick) and `max_move_sectors` (4 sectors per move). | — |
+| [Acheron movement timing](../005-acheron-npc/spec.md#movement-timing) | `acheron.move_interval_ticks` requires a positive integer (default 4 ticks between MOVE or IMPULSE starts). Travel durations use the shared movement settings. | — |
+| [Initial Acheron spawn](../005-acheron-npc/spec.md#functional-requirements) | `acheron.initial_spawn_delay_ticks` requires a positive integer (default 15 simulation ticks from first activation). Independent of respawn timing. | — |
 | [Acheron spawn warning](../005-acheron-npc/spec.md#spawn-placement-and-warning) | `acheron.spawn_warning_radius` defaults to 10 sectors. Require a positive integer. | — |
 | [Acheron respawn](../005-acheron-npc/spec.md#respawn-timing) | Under `acheron`, require positive integers for `respawn_ticks_per_player` (30) and `respawn_retry_ticks` (5). Require an integer from 0 through 100 for `respawn_probability_percent` (80). | — |
 | [Acheron contact](../005-acheron-npc/spec.md#acheron-contact) | `acheron.tell_relocation_percent` defaults to 25. Require an integer from 0 through 100. | — |
+| [Red Alert](../009-ship-systems/spec.md#red-alert) | `alerts.red_alert_ticks` requires a positive integer. Default 15 simulation ticks from the latest qualifying event. | — |
 | [Cloaking](../009-ship-systems/spec.md#acheron-cloaking) | `cloaking.recloak_cooldown_ticks` defaults to 3 simulation ticks after the last shot. Require a positive integer. | — |
 | Movement | Command durations, one-tick engine stall, class warp ranges, [damage-based range limits](../008-ship-movement/spec.md#damaged-warp-range) and towing multiplier | Propulsion costs |
 | Energy, shields and hull | Per-profile energy and hull capacities, alert percentage, shield activation cost | Transfer losses and docking amounts |
@@ -74,7 +77,7 @@ arrival. IMPULSE and GATE still take two ticks.
 | Life support | Five reserve ticks, checked after repairs | — |
 | [CAPTURE and BUILD](../012-planet-capture/spec.md) | Capture takes 5 ticks plus 1 tick and 50 energy per BUILD. Construction takes 5 ticks at zero energy. Converted bases retain planetary energy and start with full shields | — |
 | [Sensors](../013-scan/spec.md#sensor-damage-and-passive-warnings) | Maximum radius 10 sectors, short range 7 sectors, passive check every tick, scanning permitted at zero energy | — |
-| Scoring | Trainer percentage, promotion points, capture and BUILD awards | Other event awards |
+| [Scoring](../016-scoring/spec.md) | Damage rates, destruction awards and penalties, Cadet percentage, promotion points, capture and BUILD awards | — |
 
 [Installation reserves](../009-ship-systems/spec.md#planet-and-starbase-defenses)
 use positive integer capacities and nonnegative integer regeneration rates.
@@ -190,7 +193,12 @@ capture switches. Disabling the final shot leaves scheduled defenses
 unchanged. Disabling BUILD removal preserves the captured fortifications.
 Use nonnegative integer base points for `scoring.planet_capture` and each
 entry of `scoring.build_points`. Require one entry per fortification level
-plus a final entry for conversion.
+plus a final entry for conversion. Require integer values for
+`scoring.damage_tenths_per_unit` and `scoring.destruction_points` using the
+[scoring table](../016-scoring/spec.md#awards-and-penalties). Enemy and
+Acheron values must be nonnegative. Friendly, star and planet values must
+be nonpositive. Zero disables that adjustment. Require an integer from
+0 through 100 for `scoring.trainer_score_percent`, applied only to awards.
 
 Pending settings are design topics. Add their YAML keys when the owning
 feature defines their semantics and defaults. Keep spatial layout and

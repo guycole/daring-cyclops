@@ -72,9 +72,10 @@ four ticks. Neither session changes the other's settings.
   under the [session overflow rule](../002-game-session/data-model.md). Notify
   the affected player and invalidate the old event. If that player activates
   and dies again, the original deadline cannot release them a second time.
-- A pending valid respawn prevents defeat by exhaustion. An explicit victory
-  still closes the game and prevents later respawns. An opposing side that
-  has never joined must not cause an automatic win on the first tick.
+- Apply [session FR-020 and FR-025](../002-game-session/spec.md) even in
+  solo games. An unstaffed side with holdings survives. A queued player
+  without a friendly planet or base cannot prevent defeat. An explicit
+  end prevents later respawns.
 - A status request racing a tick sees either the complete prior state or the
   complete new state. It cannot see a queued player with an expired countdown.
 
@@ -98,7 +99,12 @@ four ticks. Neither session changes the other's settings.
   Assign each accepted event a unique increasing sequence within its session.
 - **FR-005** Process commands and ticks in order within each session. Start
   eligible commands, advance one tick, execute due events in
-  ascending sequence, evaluate exhaustion, then publish the result. Commands
+  ascending sequence, apply [inactivity expiry](../002-game-session/spec.md#inactivity-and-returning-players),
+  then evaluate both sides together under
+  [session FR-020 and FR-026](../002-game-session/spec.md). Publish the
+  outcome with all scoring effects from that tick. Evaluate any due
+  [empty game deadline](../002-game-session/spec.md#empty-game-grace-period)
+  after conquest and before publishing the snapshot. Commands
   arriving during the tick wait until publication. An explicit end stops
   further dispatch immediately. Stale or cancelled events have no effect.
 - **FR-006** A death at tick T MUST schedule one return at T + W. Use the YAML
@@ -106,7 +112,8 @@ four ticks. Neither session changes the other's settings.
   negative waits. Report max(0, T + W − current tick) while queued.
 - **FR-007** On expiry or overflow release, remove the matching queue entry
   and restore lobby access on the prior side atomically. Only ACTIVATE may
-  put the player back in a ship. Reconnection MUST preserve outstanding waits.
+  put the player back in a ship. Check friendly planet or starbase ownership
+  at replacement activation. Reconnection MUST preserve outstanding waits.
 - **FR-008** TIME, session status, and kill queue status MUST read committed
   session state without causing progression. Ping continues to report server
   wall time. Clients receive no clock controls.

@@ -20,7 +20,10 @@ The top-level entity representing one independent game instance on the server.
 **Lifecycle constraints**:
 - A session is created in `WAITING` state when the first player calls `CreateSession`.
 - It transitions to `ACTIVE` when the first `ActivateShip` call succeeds.
-- It transitions to `ENDED` when victory conditions are met or manually closed.
+- It transitions to `ENDED` on conquest, a draw, abandonment or graceful server shutdown.
+- Track an optional empty-game deadline in session ticks. Clear it on
+  successful admission or session end. Abandonment has no winning side.
+- A draw and a shutdown interruption have no winning side. Record each outcome separately.
 - No new `JoinSession` or `ActivateShip` calls are accepted in `ENDED` state.
 
 **State machine**:
@@ -70,8 +73,7 @@ slot on their previous side.
 
 ### Player (session-scoped)
 
-A transient entity representing a connected player within a session. Not
-persisted beyond the session lifetime.
+Session membership outlives individual RPC connections and ends on release.
 
 | Field          | Type        | Notes |
 |----------------|-------------|-------|
@@ -79,9 +81,17 @@ persisted beyond the session lifetime.
 | `side`         | Side        | UNKNOWN until side selection; FEDERATION or EMPIRE after |
 | `player_state` | PlayerState | LOBBY, ACTIVE, or KILL_QUEUE |
 | `ship_name`    | string      | Assigned at ActivateShip; empty while in lobby |
-| `prior_side`   | Side        | Remembered across deaths; used to auto-reassign on respawn |
+| `prior_side`   | Side        | Retain by username for the session, including after inactivity release |
+| `last_activity_tick` | integer | Session tick used for inactivity expiry under FR-028 through FR-030 |
 
 ---
+
+### Voluntary departure
+
+Keep the return deadline, prior side and replacement status by exact
+username in the session after an active QUIT. The deadline survives
+slot reuse and client reconnects. It neither counts toward population
+nor schedules automatic lobby return. Discard it when the game ends.
 
 ### KillQueueEntry
 
@@ -95,6 +105,11 @@ managed list on the parent `GameSession`; max 10 entries.
 | `ship_name`     | string    | The ship that was destroyed |
 | `killed_at`     | float64   | Simulation stardate at time of death |
 | `eligible_at`   | float64   | `killed_at + config.respawn_wait_ticks`; player may re-enter after this stardate |
+
+Track whether a player is awaiting a replacement ship across lobby return
+and reconnect. Clear that status on successful replacement ACTIVATE.
+Derive respawn support from current team holdings under
+[session FR-025](spec.md). Queue expiry restores lobby access only.
 
 **Overflow rule**: If the kill queue already has 10 entries when a new player
 dies, the oldest entry is evicted (the longest-waiting player becomes eligible
@@ -149,13 +164,15 @@ Sourced from the MegaWars Commander's Manual (see `research.md`).
 
 ### PlayerRank
 
-Cumulative score thresholds govern promotion. Rank determines which ship types
+Track the highest rank earned independently of current cumulative points.
+[Promotion](../016-scoring/spec.md#promotions) is immediate and permanent.
+Rank determines which ship types
 a player may activate. Rank persists across sessions (future feature; stored
 per player identity).
 
 | Value         | Promoted At       | Allowed Ship Types                                              |
 |---------------|-------------------|-----------------------------------------------------------------|
-| `CADET`       | (starting rank)   | FIGHTER only (trainer variant: 50% damage dealt, 50% scoring)  |
+| `CADET`       | (starting rank)   | FIGHTER only (trainer variant: 50% damage dealt, Cadet awards at 50%)  |
 | `LIEUTENANT`  | 10,000 pts        | SCOUT, FIGHTER                                                  |
 | `CAPTAIN`     | 100,000 pts       | SCOUT, FIGHTER, MINER                                           |
 | `ADMIRAL`     | 500,000 pts       | SCOUT, FIGHTER, MINER, FLAGSHIP (max 1 Flagship per team)       |

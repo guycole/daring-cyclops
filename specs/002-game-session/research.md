@@ -180,8 +180,8 @@ MegaWars.
   scores per side, ship counts, top scorer).
 - **HISTORY**: displays background narrative on the conflict (Coalition-Kryon in
   MegaWars; Federation-Empire in Daring Cyclops).
-- **HONOR ROLL**: displays the current top-10 players per side by score within
-  the current game.
+- **HONOR ROLL**: displays the ten highest historical scores per side,
+  with one personal best per username on each side.
 - **SET**: configures output format, prompt style, scan format, and coordinate
   defaults; settings are player-scoped and persist for the session.
 - **TYPE**: lists the current output and option settings (read-only counterpart

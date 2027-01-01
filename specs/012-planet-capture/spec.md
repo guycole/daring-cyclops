@@ -61,7 +61,7 @@ configuration](../../config/cyclops.example.yaml).
 - **FR-009** Convert atomically at the same coordinates with full starbase
   shields. Preserve location knowledge and Void membership. Remove the
   planet from the planetary registry and award the completing builder
-  500 base points. Apply existing scoring modifiers to all awards.
+  500 base points. Apply [scoring modifiers](../016-scoring/spec.md#attribution-and-totals) to all awards.
 - **FR-010** At conversion, carry the planet's remaining operational energy
   into the starbase, capped at its configured capacity. Conversion adds
   no operating energy. Full shields are independent of that balance.
