@@ -235,3 +235,16 @@ uses vertical then horizontal arguments, limits default display width
 by terminal size and records planets and enemy bases for the team
 throughout maximum range even on a smaller scan. Cyclops uses
 x first to match movement and galaxy coordinates.
+
+## Runtime coverage
+
+The additive v1 [Scan RPC](../002-game-session/contracts/session.proto)
+accepts the session and acting player. The server resolves the origin.
+A successful result contains every cell in north-to-south row order,
+including blanks. Each retry is a new queued observation. A client timeout
+can leave the original scan queued. Existing clients require no migration.
+Clients using Scan against an older server receive UNIMPLEMENTED.
+
+The CLI chooses LONG by default and SHORT with `-short` per invocation.
+Team discoveries stay in session memory pending LIST. Torpedo observations use live flight state. Mine detection reads the deployed mine map. Acheron contacts come from the live NPC when it is visible. The
+combat feed carries private incoming warnings during long commands.

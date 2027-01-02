@@ -3,10 +3,15 @@ package session
 import (
 	"context"
 	"crypto/rand"
+	"errors"
 	"fmt"
+	"log"
 	"sync"
+	"time"
 
 	sessionv1 "github.com/guycole/daring-cyclops/gen/proto/session/v1"
+	"github.com/guycole/daring-cyclops/internal/server/records"
+	"github.com/guycole/daring-cyclops/internal/server/settings"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -18,22 +23,75 @@ import (
 
 // Registry is a thread-safe store of GameSession objects.
 type Registry struct {
-	mu       sync.RWMutex
-	sessions map[string]*GameSession
+	shutdownDeadline time.Time
+	mu               sync.RWMutex
+	sessions         map[string]*GameSession
+	rules            *settings.Settings
+	records          records.Storage
+	draining         bool
+	closed           bool
 }
 
 // NewRegistry creates an empty Registry ready for use.
 func NewRegistry() *Registry {
-	return &Registry{sessions: make(map[string]*GameSession)}
+	return NewRegistryWithSettings(standardSettings)
+}
+
+func NewRegistryWithSettings(rules *settings.Settings) *Registry {
+	return NewRegistryWithRecords(rules, records.Memory())
+}
+
+func NewRegistryWithRecords(rules *settings.Settings, store records.Storage) *Registry {
+	return &Registry{sessions: make(map[string]*GameSession), rules: rules, records: store}
+}
+
+// Close is suitable for fixture cleanup. The production server handles the error.
+func (r *Registry) Close() {
+	if err := r.Shutdown(); err != nil {
+		log.Printf("finalize records: %v", err)
+	}
+}
+
+func (r *Registry) Shutdown() error {
+	r.mu.Lock()
+	r.draining, r.closed = true, true
+	r.mu.Unlock()
+	var pending []*records.Game
+	for _, gs := range r.list() {
+		gs.mu.Lock()
+		if gs.State == SessionStateActive {
+			gs.finishGame(records.Interrupted, SideUnspecified)
+		} else {
+			gs.stopClock()
+		}
+		if gs.finalGame != nil {
+			pending = append(pending, gs.finalGame)
+		}
+		gs.mu.Unlock()
+	}
+	var errs []error
+	for _, game := range pending {
+		if err := r.records.Finalize(*game); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	if err := r.records.Flush(); err != nil {
+		errs = append(errs, err)
+	}
+	return errors.Join(errs...)
 }
 
 // create adds a new session and returns it. The caller must NOT hold mu.
 func (r *Registry) create(config SessionConfig) *GameSession {
 	id := generateUUID()
-	gs := NewSession(id, config)
 	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.draining {
+		return nil
+	}
+	gs := newSession(id, config, r.rules)
+	gs.records = r.records
 	r.sessions[id] = gs
-	r.mu.Unlock()
 	return gs
 }
 
@@ -45,15 +103,12 @@ func (r *Registry) get(id string) (*GameSession, bool) {
 	return gs, ok
 }
 
-// list returns all sessions, optionally including ENDED ones.
-func (r *Registry) list(includeEnded bool) []*GameSession {
+// list snapshots the registry. Read session fields under their own locks.
+func (r *Registry) list() []*GameSession {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	result := make([]*GameSession, 0, len(r.sessions))
 	for _, gs := range r.sessions {
-		if !includeEnded && gs.State == SessionStateEnded {
-			continue
-		}
 		result = append(result, gs)
 	}
 	return result
@@ -104,20 +159,35 @@ func (s *Service) CreateSession(
 	if config.GameMode == GameModeTournament && config.TournamentName == "" {
 		return nil, status.Error(codes.InvalidArgument, "tournament_name is required for TOURNAMENT mode")
 	}
+	if config.RespawnWaitTicks < 0 {
+		return nil, status.Error(codes.InvalidArgument, "respawn_wait_ticks cannot be negative")
+	}
+	if config.RespawnWaitTicks == 0 {
+		config.RespawnWaitTicks = s.registry.rules.Simulation.Respawn
+	}
 	config.ApplyDefaults()
 
+	if !validController(req.ControllerType) {
+		return nil, status.Error(codes.InvalidArgument, "invalid controller type")
+	}
 	gs := s.registry.create(config)
-
+	if gs == nil {
+		return nil, status.Error(codes.Unavailable, "server is shutting down")
+	}
 	gs.mu.Lock()
 	defer gs.mu.Unlock()
 
-	if err := gs.AddPlayerToLobby(req.GetPlayerName(), SideFederation); err != nil {
-		return nil, status.Errorf(codes.Internal, "add player to lobby: %v", err)
+	if err := gs.addPlayerToLobby(req.GetPlayerName(), SideFederation, req.ControllerType == sessionv1.ControllerType_CONTROLLER_TYPE_AUTOMATED); err != nil {
+		s.registry.mu.Lock()
+		delete(s.registry.sessions, gs.ID)
+		s.registry.mu.Unlock()
+		return nil, err
 	}
 
 	return &sessionv1.CreateSessionResponse{
-		SessionId: gs.ID,
-		Config:    configToProto(gs.Config),
+		SessionId:    gs.ID,
+		Config:       configToProto(gs.Config),
+		RecordHolder: s.registry.recordHolder(),
 	}, nil
 }
 
@@ -126,10 +196,14 @@ func (s *Service) ListSessions(
 	_ context.Context,
 	req *sessionv1.ListSessionsRequest,
 ) (*sessionv1.ListSessionsResponse, error) {
-	sessions := s.registry.list(req.GetIncludeEnded())
+	sessions := s.registry.list()
 	summaries := make([]*sessionv1.SessionSummary, 0, len(sessions))
 	for _, gs := range sessions {
 		gs.mu.Lock()
+		if !req.GetIncludeEnded() && gs.State == SessionStateEnded {
+			gs.mu.Unlock()
+			continue
+		}
 		summary := &sessionv1.SessionSummary{
 			SessionId:        gs.ID,
 			State:            sessionStateToProto(gs.State),
@@ -202,14 +276,21 @@ func (s *Service) JoinSession(
 		preferredSide = SideFederation
 	}
 
-	// Check if returning player has a prior side preference.
-	if prior, found := gs.LookupPriorSide(req.GetPlayerName()); found {
-		preferredSide = prior
+	if remaining := gs.departures[req.PlayerName].rejoinAt - int64(gs.CurrentStardate); remaining > 0 {
+		return nil, status.Errorf(codes.FailedPrecondition, "return blocked for %d ticks", remaining)
+	}
+	assignedSide, redirected, redirectReason := gs.chooseSide(preferredSide)
+	if prior, found := gs.LookupPriorSide(req.PlayerName); found {
+		assignedSide, redirected, redirectReason = prior, false, ""
 	}
 
-	assignedSide, redirected, redirectReason := gs.chooseSide(preferredSide)
-
-	if err := gs.AddPlayerToLobby(req.GetPlayerName(), assignedSide); err != nil {
+	if !validController(req.ControllerType) {
+		return nil, status.Error(codes.InvalidArgument, "invalid controller type")
+	}
+	if err := gs.addPlayerToLobby(req.GetPlayerName(), assignedSide, req.ControllerType == sessionv1.ControllerType_CONTROLLER_TYPE_AUTOMATED); err != nil {
+		if status.Code(err) == codes.Unavailable {
+			return nil, err
+		}
 		return nil, status.Errorf(codes.ResourceExhausted, "join failed: %v", err)
 	}
 
@@ -219,6 +300,7 @@ func (s *Service) JoinSession(
 		RedirectReason:    redirectReason,
 		AcheronEnabled:    gs.Config.AcheronEnabled,
 		BlackHolesEnabled: gs.Config.BlackHolesEnabled,
+		RecordHolder:      s.registry.recordHolder(),
 	}, nil
 }
 
@@ -253,7 +335,7 @@ func (gs *GameSession) chooseSide(preferred Side) (assigned Side, redirected boo
 
 // LobbyCommand executes a lobby sub-command for a player in LOBBY state.
 func (s *Service) LobbyCommand(
-	_ context.Context,
+	ctx context.Context,
 	req *sessionv1.LobbyCommandRequest,
 ) (*sessionv1.LobbyCommandResponse, error) {
 	if req.GetSessionId() == "" {
@@ -272,7 +354,12 @@ func (s *Service) LobbyCommand(
 	}
 
 	gs.mu.Lock()
-	defer gs.mu.Unlock()
+	locked := true
+	defer func() {
+		if locked {
+			gs.mu.Unlock()
+		}
+	}()
 
 	if gs.State == SessionStateEnded {
 		return nil, status.Errorf(codes.FailedPrecondition, "session %q has ended", req.GetSessionId())
@@ -284,10 +371,37 @@ func (s *Service) LobbyCommand(
 		return nil, status.Errorf(codes.NotFound, "player %q not in session", req.GetPlayerName())
 	}
 	ss := gs.slots(info.side)
-	if ss[info.shipSlotIndex].PlayerState != PlayerStateLobby &&
-		req.GetCommand() != sessionv1.LobbyCommand_LOBBY_COMMAND_QUIT {
+	state := ss[info.shipSlotIndex].PlayerState
+	if state != PlayerStateLobby && !(state == PlayerStateActive && req.GetCommand() == sessionv1.LobbyCommand_LOBBY_COMMAND_QUIT) {
 		return nil, status.Errorf(codes.FailedPrecondition,
 			"player %q is not in lobby state", req.GetPlayerName())
+	}
+
+	if state == PlayerStateActive {
+		ship := gs.ships[req.GetPlayerName()]
+		if ship == nil || gs.clock.stopped {
+			return nil, status.Error(codes.FailedPrecondition, "ship is unavailable")
+		}
+		if len(ship.queue) >= queueLimit {
+			return nil, status.Error(codes.ResourceExhausted, "ship command queue full")
+		}
+		order := &order{quitPlayer: req.GetPlayerName(), done: make(chan struct{})}
+		ship.queue = append(ship.queue, order)
+		info.lastActivity = int64(gs.CurrentStardate)
+		if len(ship.queue) == 1 {
+			gs.startNext(ship)
+		}
+		gs.mu.Unlock()
+		locked = false
+		select {
+		case <-ctx.Done():
+			return nil, status.FromContextError(ctx.Err()).Err()
+		case <-order.done:
+			if order.err != nil {
+				return nil, order.err
+			}
+			return &sessionv1.LobbyCommandResponse{Output: fmt.Sprintf("Player %q has left the session.", req.GetPlayerName()), SessionEnded: true}, nil
+		}
 	}
 
 	var output string
@@ -316,6 +430,7 @@ func (s *Service) LobbyCommand(
 		return nil, status.Errorf(codes.InvalidArgument, "unknown command: %v", req.GetCommand())
 	}
 
+	info.lastActivity = int64(gs.CurrentStardate)
 	return &sessionv1.LobbyCommandResponse{
 		Output:       output,
 		SessionEnded: sessionEnded,
@@ -353,17 +468,23 @@ func (s *Service) ActivateShip(
 
 	shipName, err := gs.AssignShip(req.GetPlayerName(), req.GetPreferredShipName())
 	if err != nil {
+		if status.Code(err) == codes.FailedPrecondition {
+			return nil, err
+		}
 		return nil, status.Errorf(codes.FailedPrecondition, "activate ship: %v", err)
 	}
 
 	// First activation transitions session from WAITING → ACTIVE.
 	if gs.State == SessionStateWaiting {
 		gs.State = SessionStateActive
+		gs.startedAt = time.Now().UTC()
+		gs.startClock()
 	}
 
 	info := gs.players[req.GetPlayerName()]
 	return &sessionv1.ActivateShipResponse{
 		ShipName:     shipName,
+		Position:     gs.ships[req.PlayerName].pos.proto(),
 		Side:         sideToProto(info.side),
 		SessionState: sessionStateToProto(gs.State),
 	}, nil
@@ -422,8 +543,11 @@ func (s *Service) GetKillQueueStatus(
 // is met, transitions the session to ENDED.  Must be called with gs.mu held.
 func checkAndApplyVictory(gs *GameSession) {
 	if won, side := gs.CheckVictory(); won {
-		gs.State = SessionStateEnded
-		gs.WinningSide = side
+		outcome := records.Conquest
+		if side == SideUnspecified {
+			outcome = records.Draw
+		}
+		gs.finishGame(outcome, side)
 	}
 }
 

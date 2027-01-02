@@ -13,7 +13,9 @@ import (
 
 func newTestService(t *testing.T) *Service {
 	t.Helper()
-	return NewService(NewRegistry())
+	registry := NewRegistry()
+	t.Cleanup(registry.Close)
+	return NewService(registry)
 }
 
 func TestCreateSession_Regular(t *testing.T) {

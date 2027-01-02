@@ -307,6 +307,1706 @@ func (LobbyCommand) EnumDescriptor() ([]byte, []int) {
 	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{4}
 }
 
+type MovementMode int32
+
+const (
+	MovementMode_MOVEMENT_MODE_UNSPECIFIED MovementMode = 0
+	MovementMode_MOVEMENT_MODE_MOVE        MovementMode = 1
+	MovementMode_MOVEMENT_MODE_IMPULSE     MovementMode = 2
+	MovementMode_MOVEMENT_MODE_GATE        MovementMode = 3
+)
+
+// Enum value maps for MovementMode.
+var (
+	MovementMode_name = map[int32]string{
+		0: "MOVEMENT_MODE_UNSPECIFIED",
+		1: "MOVEMENT_MODE_MOVE",
+		2: "MOVEMENT_MODE_IMPULSE",
+		3: "MOVEMENT_MODE_GATE",
+	}
+	MovementMode_value = map[string]int32{
+		"MOVEMENT_MODE_UNSPECIFIED": 0,
+		"MOVEMENT_MODE_MOVE":        1,
+		"MOVEMENT_MODE_IMPULSE":     2,
+		"MOVEMENT_MODE_GATE":        3,
+	}
+)
+
+func (x MovementMode) Enum() *MovementMode {
+	p := new(MovementMode)
+	*p = x
+	return p
+}
+
+func (x MovementMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MovementMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[5].Descriptor()
+}
+
+func (MovementMode) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[5]
+}
+
+func (x MovementMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MovementMode.Descriptor instead.
+func (MovementMode) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{5}
+}
+
+type Heading int32
+
+const (
+	Heading_HEADING_UNSPECIFIED Heading = 0
+	Heading_EAST                Heading = 1
+	Heading_NORTHEAST           Heading = 2
+	Heading_NORTH               Heading = 3
+	Heading_NORTHWEST           Heading = 4
+	Heading_WEST                Heading = 5
+	Heading_SOUTHWEST           Heading = 6
+	Heading_SOUTH               Heading = 7
+	Heading_SOUTHEAST           Heading = 8
+)
+
+// Enum value maps for Heading.
+var (
+	Heading_name = map[int32]string{
+		0: "HEADING_UNSPECIFIED",
+		1: "EAST",
+		2: "NORTHEAST",
+		3: "NORTH",
+		4: "NORTHWEST",
+		5: "WEST",
+		6: "SOUTHWEST",
+		7: "SOUTH",
+		8: "SOUTHEAST",
+	}
+	Heading_value = map[string]int32{
+		"HEADING_UNSPECIFIED": 0,
+		"EAST":                1,
+		"NORTHEAST":           2,
+		"NORTH":               3,
+		"NORTHWEST":           4,
+		"WEST":                5,
+		"SOUTHWEST":           6,
+		"SOUTH":               7,
+		"SOUTHEAST":           8,
+	}
+)
+
+func (x Heading) Enum() *Heading {
+	p := new(Heading)
+	*p = x
+	return p
+}
+
+func (x Heading) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Heading) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[6].Descriptor()
+}
+
+func (Heading) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[6]
+}
+
+func (x Heading) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Heading.Descriptor instead.
+func (Heading) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{6}
+}
+
+type ControllerType int32
+
+const (
+	ControllerType_CONTROLLER_TYPE_UNSPECIFIED ControllerType = 0
+	ControllerType_CONTROLLER_TYPE_HUMAN       ControllerType = 1
+	ControllerType_CONTROLLER_TYPE_AUTOMATED   ControllerType = 2
+)
+
+// Enum value maps for ControllerType.
+var (
+	ControllerType_name = map[int32]string{
+		0: "CONTROLLER_TYPE_UNSPECIFIED",
+		1: "CONTROLLER_TYPE_HUMAN",
+		2: "CONTROLLER_TYPE_AUTOMATED",
+	}
+	ControllerType_value = map[string]int32{
+		"CONTROLLER_TYPE_UNSPECIFIED": 0,
+		"CONTROLLER_TYPE_HUMAN":       1,
+		"CONTROLLER_TYPE_AUTOMATED":   2,
+	}
+)
+
+func (x ControllerType) Enum() *ControllerType {
+	p := new(ControllerType)
+	*p = x
+	return p
+}
+
+func (x ControllerType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ControllerType) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[7].Descriptor()
+}
+
+func (ControllerType) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[7]
+}
+
+func (x ControllerType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ControllerType.Descriptor instead.
+func (ControllerType) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{7}
+}
+
+type MovementFailure_Reason int32
+
+const (
+	MovementFailure_UNSPECIFIED       MovementFailure_Reason = 0
+	MovementFailure_NOT_ACTIVE        MovementFailure_Reason = 1
+	MovementFailure_OFF_MAP           MovementFailure_Reason = 2
+	MovementFailure_OUT_OF_RANGE      MovementFailure_Reason = 3
+	MovementFailure_NO_ENERGY         MovementFailure_Reason = 4
+	MovementFailure_ENGINE_STALL      MovementFailure_Reason = 5
+	MovementFailure_GATE_UNAVAILABLE  MovementFailure_Reason = 6
+	MovementFailure_GATE_REGENERATING MovementFailure_Reason = 7
+	MovementFailure_SHIELDS_RAISED    MovementFailure_Reason = 8
+	MovementFailure_CANCELLED         MovementFailure_Reason = 9
+	MovementFailure_TOW_ACTIVE        MovementFailure_Reason = 10
+	MovementFailure_TOW_PARTNER_BUSY  MovementFailure_Reason = 11
+)
+
+// Enum value maps for MovementFailure_Reason.
+var (
+	MovementFailure_Reason_name = map[int32]string{
+		0:  "UNSPECIFIED",
+		1:  "NOT_ACTIVE",
+		2:  "OFF_MAP",
+		3:  "OUT_OF_RANGE",
+		4:  "NO_ENERGY",
+		5:  "ENGINE_STALL",
+		6:  "GATE_UNAVAILABLE",
+		7:  "GATE_REGENERATING",
+		8:  "SHIELDS_RAISED",
+		9:  "CANCELLED",
+		10: "TOW_ACTIVE",
+		11: "TOW_PARTNER_BUSY",
+	}
+	MovementFailure_Reason_value = map[string]int32{
+		"UNSPECIFIED":       0,
+		"NOT_ACTIVE":        1,
+		"OFF_MAP":           2,
+		"OUT_OF_RANGE":      3,
+		"NO_ENERGY":         4,
+		"ENGINE_STALL":      5,
+		"GATE_UNAVAILABLE":  6,
+		"GATE_REGENERATING": 7,
+		"SHIELDS_RAISED":    8,
+		"CANCELLED":         9,
+		"TOW_ACTIVE":        10,
+		"TOW_PARTNER_BUSY":  11,
+	}
+)
+
+func (x MovementFailure_Reason) Enum() *MovementFailure_Reason {
+	p := new(MovementFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x MovementFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MovementFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[8].Descriptor()
+}
+
+func (MovementFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[8]
+}
+
+func (x MovementFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MovementFailure_Reason.Descriptor instead.
+func (MovementFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{23, 0}
+}
+
+type ScanRequest_Direction int32
+
+const (
+	ScanRequest_ALL    ScanRequest_Direction = 0
+	ScanRequest_UP     ScanRequest_Direction = 1
+	ScanRequest_DOWN   ScanRequest_Direction = 2
+	ScanRequest_LEFT   ScanRequest_Direction = 3
+	ScanRequest_RIGHT  ScanRequest_Direction = 4
+	ScanRequest_CORNER ScanRequest_Direction = 5
+)
+
+// Enum value maps for ScanRequest_Direction.
+var (
+	ScanRequest_Direction_name = map[int32]string{
+		0: "ALL",
+		1: "UP",
+		2: "DOWN",
+		3: "LEFT",
+		4: "RIGHT",
+		5: "CORNER",
+	}
+	ScanRequest_Direction_value = map[string]int32{
+		"ALL":    0,
+		"UP":     1,
+		"DOWN":   2,
+		"LEFT":   3,
+		"RIGHT":  4,
+		"CORNER": 5,
+	}
+)
+
+func (x ScanRequest_Direction) Enum() *ScanRequest_Direction {
+	p := new(ScanRequest_Direction)
+	*p = x
+	return p
+}
+
+func (x ScanRequest_Direction) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ScanRequest_Direction) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[9].Descriptor()
+}
+
+func (ScanRequest_Direction) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[9]
+}
+
+func (x ScanRequest_Direction) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ScanRequest_Direction.Descriptor instead.
+func (ScanRequest_Direction) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{24, 0}
+}
+
+type ScanCell_Kind int32
+
+const (
+	ScanCell_EMPTY   ScanCell_Kind = 0
+	ScanCell_BLANK   ScanCell_Kind = 1 // Black hole or unrevealed Void.
+	ScanCell_STAR    ScanCell_Kind = 2
+	ScanCell_PLANET  ScanCell_Kind = 3
+	ScanCell_BASE    ScanCell_Kind = 4
+	ScanCell_GATE    ScanCell_Kind = 5
+	ScanCell_SHIP    ScanCell_Kind = 6
+	ScanCell_ACHERON ScanCell_Kind = 7
+	ScanCell_MINE    ScanCell_Kind = 8
+)
+
+// Enum value maps for ScanCell_Kind.
+var (
+	ScanCell_Kind_name = map[int32]string{
+		0: "EMPTY",
+		1: "BLANK",
+		2: "STAR",
+		3: "PLANET",
+		4: "BASE",
+		5: "GATE",
+		6: "SHIP",
+		7: "ACHERON",
+		8: "MINE",
+	}
+	ScanCell_Kind_value = map[string]int32{
+		"EMPTY":   0,
+		"BLANK":   1,
+		"STAR":    2,
+		"PLANET":  3,
+		"BASE":    4,
+		"GATE":    5,
+		"SHIP":    6,
+		"ACHERON": 7,
+		"MINE":    8,
+	}
+)
+
+func (x ScanCell_Kind) Enum() *ScanCell_Kind {
+	p := new(ScanCell_Kind)
+	*p = x
+	return p
+}
+
+func (x ScanCell_Kind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ScanCell_Kind) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[10].Descriptor()
+}
+
+func (ScanCell_Kind) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[10]
+}
+
+func (x ScanCell_Kind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ScanCell_Kind.Descriptor instead.
+func (ScanCell_Kind) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{25, 0}
+}
+
+type ScanFailure_Reason int32
+
+const (
+	ScanFailure_UNKNOWN          ScanFailure_Reason = 0
+	ScanFailure_SYNTAX           ScanFailure_Reason = 1
+	ScanFailure_NOT_ACTIVE       ScanFailure_Reason = 2
+	ScanFailure_SENSORS_DISABLED ScanFailure_Reason = 3
+	ScanFailure_QUEUE_FULL       ScanFailure_Reason = 4
+	ScanFailure_CANCELLED        ScanFailure_Reason = 5
+)
+
+// Enum value maps for ScanFailure_Reason.
+var (
+	ScanFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "SYNTAX",
+		2: "NOT_ACTIVE",
+		3: "SENSORS_DISABLED",
+		4: "QUEUE_FULL",
+		5: "CANCELLED",
+	}
+	ScanFailure_Reason_value = map[string]int32{
+		"UNKNOWN":          0,
+		"SYNTAX":           1,
+		"NOT_ACTIVE":       2,
+		"SENSORS_DISABLED": 3,
+		"QUEUE_FULL":       4,
+		"CANCELLED":        5,
+	}
+)
+
+func (x ScanFailure_Reason) Enum() *ScanFailure_Reason {
+	p := new(ScanFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x ScanFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ScanFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[11].Descriptor()
+}
+
+func (ScanFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[11]
+}
+
+func (x ScanFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ScanFailure_Reason.Descriptor instead.
+func (ScanFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{27, 0}
+}
+
+type ShipStatusFailure_Reason int32
+
+const (
+	ShipStatusFailure_UNKNOWN           ShipStatusFailure_Reason = 0
+	ShipStatusFailure_INVALID_REQUEST   ShipStatusFailure_Reason = 1
+	ShipStatusFailure_NOT_ACTIVE        ShipStatusFailure_Reason = 2
+	ShipStatusFailure_QUEUE_FULL        ShipStatusFailure_Reason = 3
+	ShipStatusFailure_CANCELLED         ShipStatusFailure_Reason = 4
+	ShipStatusFailure_SESSION_NOT_FOUND ShipStatusFailure_Reason = 5
+)
+
+// Enum value maps for ShipStatusFailure_Reason.
+var (
+	ShipStatusFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "INVALID_REQUEST",
+		2: "NOT_ACTIVE",
+		3: "QUEUE_FULL",
+		4: "CANCELLED",
+		5: "SESSION_NOT_FOUND",
+	}
+	ShipStatusFailure_Reason_value = map[string]int32{
+		"UNKNOWN":           0,
+		"INVALID_REQUEST":   1,
+		"NOT_ACTIVE":        2,
+		"QUEUE_FULL":        3,
+		"CANCELLED":         4,
+		"SESSION_NOT_FOUND": 5,
+	}
+)
+
+func (x ShipStatusFailure_Reason) Enum() *ShipStatusFailure_Reason {
+	p := new(ShipStatusFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x ShipStatusFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ShipStatusFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[12].Descriptor()
+}
+
+func (ShipStatusFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[12]
+}
+
+func (x ShipStatusFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ShipStatusFailure_Reason.Descriptor instead.
+func (ShipStatusFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{29, 0}
+}
+
+type SubsystemReport_Device int32
+
+const (
+	SubsystemReport_UNSPECIFIED       SubsystemReport_Device = 0
+	SubsystemReport_WARP_ENGINES      SubsystemReport_Device = 1
+	SubsystemReport_IMPULSE_ENGINES   SubsystemReport_Device = 2
+	SubsystemReport_TORPEDO_TUBES     SubsystemReport_Device = 3
+	SubsystemReport_PHASER_CONTROL    SubsystemReport_Device = 4
+	SubsystemReport_DEFLECTOR_SHIELDS SubsystemReport_Device = 5
+	SubsystemReport_COMPUTER          SubsystemReport_Device = 6
+	SubsystemReport_LIFE_SUPPORT      SubsystemReport_Device = 7
+	SubsystemReport_SUBSPACE_RADIO    SubsystemReport_Device = 8
+	SubsystemReport_TRACTOR_BEAM      SubsystemReport_Device = 9
+	SubsystemReport_SENSORS           SubsystemReport_Device = 10
+)
+
+// Enum value maps for SubsystemReport_Device.
+var (
+	SubsystemReport_Device_name = map[int32]string{
+		0:  "UNSPECIFIED",
+		1:  "WARP_ENGINES",
+		2:  "IMPULSE_ENGINES",
+		3:  "TORPEDO_TUBES",
+		4:  "PHASER_CONTROL",
+		5:  "DEFLECTOR_SHIELDS",
+		6:  "COMPUTER",
+		7:  "LIFE_SUPPORT",
+		8:  "SUBSPACE_RADIO",
+		9:  "TRACTOR_BEAM",
+		10: "SENSORS",
+	}
+	SubsystemReport_Device_value = map[string]int32{
+		"UNSPECIFIED":       0,
+		"WARP_ENGINES":      1,
+		"IMPULSE_ENGINES":   2,
+		"TORPEDO_TUBES":     3,
+		"PHASER_CONTROL":    4,
+		"DEFLECTOR_SHIELDS": 5,
+		"COMPUTER":          6,
+		"LIFE_SUPPORT":      7,
+		"SUBSPACE_RADIO":    8,
+		"TRACTOR_BEAM":      9,
+		"SENSORS":           10,
+	}
+)
+
+func (x SubsystemReport_Device) Enum() *SubsystemReport_Device {
+	p := new(SubsystemReport_Device)
+	*p = x
+	return p
+}
+
+func (x SubsystemReport_Device) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SubsystemReport_Device) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[13].Descriptor()
+}
+
+func (SubsystemReport_Device) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[13]
+}
+
+func (x SubsystemReport_Device) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SubsystemReport_Device.Descriptor instead.
+func (SubsystemReport_Device) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{30, 0}
+}
+
+type SubsystemReport_Condition int32
+
+const (
+	SubsystemReport_UNKNOWN     SubsystemReport_Condition = 0
+	SubsystemReport_OPERATIONAL SubsystemReport_Condition = 1
+	SubsystemReport_DEGRADED    SubsystemReport_Condition = 2
+	SubsystemReport_INOPERATIVE SubsystemReport_Condition = 3
+)
+
+// Enum value maps for SubsystemReport_Condition.
+var (
+	SubsystemReport_Condition_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "OPERATIONAL",
+		2: "DEGRADED",
+		3: "INOPERATIVE",
+	}
+	SubsystemReport_Condition_value = map[string]int32{
+		"UNKNOWN":     0,
+		"OPERATIONAL": 1,
+		"DEGRADED":    2,
+		"INOPERATIVE": 3,
+	}
+)
+
+func (x SubsystemReport_Condition) Enum() *SubsystemReport_Condition {
+	p := new(SubsystemReport_Condition)
+	*p = x
+	return p
+}
+
+func (x SubsystemReport_Condition) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SubsystemReport_Condition) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[14].Descriptor()
+}
+
+func (SubsystemReport_Condition) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[14]
+}
+
+func (x SubsystemReport_Condition) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SubsystemReport_Condition.Descriptor instead.
+func (SubsystemReport_Condition) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{30, 1}
+}
+
+type GetShipStatusResponse_Profile int32
+
+const (
+	GetShipStatusResponse_UNSPECIFIED GetShipStatusResponse_Profile = 0
+	GetShipStatusResponse_SCOUT       GetShipStatusResponse_Profile = 1
+	GetShipStatusResponse_FIGHTER     GetShipStatusResponse_Profile = 2
+	GetShipStatusResponse_TRAINER     GetShipStatusResponse_Profile = 3
+	GetShipStatusResponse_MINER       GetShipStatusResponse_Profile = 4
+	GetShipStatusResponse_FLAGSHIP    GetShipStatusResponse_Profile = 5
+)
+
+// Enum value maps for GetShipStatusResponse_Profile.
+var (
+	GetShipStatusResponse_Profile_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "SCOUT",
+		2: "FIGHTER",
+		3: "TRAINER",
+		4: "MINER",
+		5: "FLAGSHIP",
+	}
+	GetShipStatusResponse_Profile_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"SCOUT":       1,
+		"FIGHTER":     2,
+		"TRAINER":     3,
+		"MINER":       4,
+		"FLAGSHIP":    5,
+	}
+)
+
+func (x GetShipStatusResponse_Profile) Enum() *GetShipStatusResponse_Profile {
+	p := new(GetShipStatusResponse_Profile)
+	*p = x
+	return p
+}
+
+func (x GetShipStatusResponse_Profile) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GetShipStatusResponse_Profile) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[15].Descriptor()
+}
+
+func (GetShipStatusResponse_Profile) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[15]
+}
+
+func (x GetShipStatusResponse_Profile) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GetShipStatusResponse_Profile.Descriptor instead.
+func (GetShipStatusResponse_Profile) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{32, 0}
+}
+
+type DockFailure_Reason int32
+
+const (
+	DockFailure_UNKNOWN         DockFailure_Reason = 0
+	DockFailure_INVALID_REQUEST DockFailure_Reason = 1
+	DockFailure_NOT_ACTIVE      DockFailure_Reason = 2
+	DockFailure_QUEUE_FULL      DockFailure_Reason = 3
+	DockFailure_CANCELLED       DockFailure_Reason = 4
+	DockFailure_UNAVAILABLE     DockFailure_Reason = 5
+	DockFailure_CLOAKED         DockFailure_Reason = 6
+)
+
+// Enum value maps for DockFailure_Reason.
+var (
+	DockFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "INVALID_REQUEST",
+		2: "NOT_ACTIVE",
+		3: "QUEUE_FULL",
+		4: "CANCELLED",
+		5: "UNAVAILABLE",
+		6: "CLOAKED",
+	}
+	DockFailure_Reason_value = map[string]int32{
+		"UNKNOWN":         0,
+		"INVALID_REQUEST": 1,
+		"NOT_ACTIVE":      2,
+		"QUEUE_FULL":      3,
+		"CANCELLED":       4,
+		"UNAVAILABLE":     5,
+		"CLOAKED":         6,
+	}
+)
+
+func (x DockFailure_Reason) Enum() *DockFailure_Reason {
+	p := new(DockFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x DockFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DockFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[16].Descriptor()
+}
+
+func (DockFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[16]
+}
+
+func (x DockFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DockFailure_Reason.Descriptor instead.
+func (DockFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{35, 0}
+}
+
+type TransferEnergyFailure_Reason int32
+
+const (
+	TransferEnergyFailure_UNKNOWN         TransferEnergyFailure_Reason = 0
+	TransferEnergyFailure_INVALID_REQUEST TransferEnergyFailure_Reason = 1
+	TransferEnergyFailure_NOT_ACTIVE      TransferEnergyFailure_Reason = 2
+	TransferEnergyFailure_QUEUE_FULL      TransferEnergyFailure_Reason = 3
+	TransferEnergyFailure_CANCELLED       TransferEnergyFailure_Reason = 4
+	TransferEnergyFailure_UNAVAILABLE     TransferEnergyFailure_Reason = 5
+	TransferEnergyFailure_NO_DELIVERY     TransferEnergyFailure_Reason = 6
+)
+
+// Enum value maps for TransferEnergyFailure_Reason.
+var (
+	TransferEnergyFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "INVALID_REQUEST",
+		2: "NOT_ACTIVE",
+		3: "QUEUE_FULL",
+		4: "CANCELLED",
+		5: "UNAVAILABLE",
+		6: "NO_DELIVERY",
+	}
+	TransferEnergyFailure_Reason_value = map[string]int32{
+		"UNKNOWN":         0,
+		"INVALID_REQUEST": 1,
+		"NOT_ACTIVE":      2,
+		"QUEUE_FULL":      3,
+		"CANCELLED":       4,
+		"UNAVAILABLE":     5,
+		"NO_DELIVERY":     6,
+	}
+)
+
+func (x TransferEnergyFailure_Reason) Enum() *TransferEnergyFailure_Reason {
+	p := new(TransferEnergyFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x TransferEnergyFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TransferEnergyFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[17].Descriptor()
+}
+
+func (TransferEnergyFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[17]
+}
+
+func (x TransferEnergyFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TransferEnergyFailure_Reason.Descriptor instead.
+func (TransferEnergyFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{38, 0}
+}
+
+type PhaserFailure_Reason int32
+
+const (
+	PhaserFailure_UNKNOWN          PhaserFailure_Reason = 0
+	PhaserFailure_INVALID_REQUEST  PhaserFailure_Reason = 1
+	PhaserFailure_NOT_ACTIVE       PhaserFailure_Reason = 2
+	PhaserFailure_QUEUE_FULL       PhaserFailure_Reason = 3
+	PhaserFailure_CANCELLED        PhaserFailure_Reason = 4
+	PhaserFailure_UNAVAILABLE      PhaserFailure_Reason = 5
+	PhaserFailure_FRIENDLY         PhaserFailure_Reason = 6
+	PhaserFailure_INVALID_POWER    PhaserFailure_Reason = 7
+	PhaserFailure_NO_ENERGY        PhaserFailure_Reason = 8
+	PhaserFailure_CONTROL_DISABLED PhaserFailure_Reason = 9
+)
+
+// Enum value maps for PhaserFailure_Reason.
+var (
+	PhaserFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "INVALID_REQUEST",
+		2: "NOT_ACTIVE",
+		3: "QUEUE_FULL",
+		4: "CANCELLED",
+		5: "UNAVAILABLE",
+		6: "FRIENDLY",
+		7: "INVALID_POWER",
+		8: "NO_ENERGY",
+		9: "CONTROL_DISABLED",
+	}
+	PhaserFailure_Reason_value = map[string]int32{
+		"UNKNOWN":          0,
+		"INVALID_REQUEST":  1,
+		"NOT_ACTIVE":       2,
+		"QUEUE_FULL":       3,
+		"CANCELLED":        4,
+		"UNAVAILABLE":      5,
+		"FRIENDLY":         6,
+		"INVALID_POWER":    7,
+		"NO_ENERGY":        8,
+		"CONTROL_DISABLED": 9,
+	}
+)
+
+func (x PhaserFailure_Reason) Enum() *PhaserFailure_Reason {
+	p := new(PhaserFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x PhaserFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PhaserFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[18].Descriptor()
+}
+
+func (PhaserFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[18]
+}
+
+func (x PhaserFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PhaserFailure_Reason.Descriptor instead.
+func (PhaserFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{41, 0}
+}
+
+type CombatEvent_Weapon int32
+
+const (
+	CombatEvent_UNSPECIFIED         CombatEvent_Weapon = 0
+	CombatEvent_PHASER              CombatEvent_Weapon = 1
+	CombatEvent_TORPEDO             CombatEvent_Weapon = 2
+	CombatEvent_NOVA                CombatEvent_Weapon = 3
+	CombatEvent_MINE                CombatEvent_Weapon = 4
+	CombatEvent_INSTALLATION_PHASER CombatEvent_Weapon = 5
+)
+
+// Enum value maps for CombatEvent_Weapon.
+var (
+	CombatEvent_Weapon_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "PHASER",
+		2: "TORPEDO",
+		3: "NOVA",
+		4: "MINE",
+		5: "INSTALLATION_PHASER",
+	}
+	CombatEvent_Weapon_value = map[string]int32{
+		"UNSPECIFIED":         0,
+		"PHASER":              1,
+		"TORPEDO":             2,
+		"NOVA":                3,
+		"MINE":                4,
+		"INSTALLATION_PHASER": 5,
+	}
+)
+
+func (x CombatEvent_Weapon) Enum() *CombatEvent_Weapon {
+	p := new(CombatEvent_Weapon)
+	*p = x
+	return p
+}
+
+func (x CombatEvent_Weapon) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CombatEvent_Weapon) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[19].Descriptor()
+}
+
+func (CombatEvent_Weapon) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[19]
+}
+
+func (x CombatEvent_Weapon) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CombatEvent_Weapon.Descriptor instead.
+func (CombatEvent_Weapon) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{43, 0}
+}
+
+type CombatEvent_Outcome int32
+
+const (
+	CombatEvent_UNSPECIFIED_OUTCOME CombatEvent_Outcome = 0
+	CombatEvent_IMPACT              CombatEvent_Outcome = 1
+	CombatEvent_DEFLECTED           CombatEvent_Outcome = 2
+	CombatEvent_ABSORBED            CombatEvent_Outcome = 3
+	CombatEvent_MISSED              CombatEvent_Outcome = 4
+	CombatEvent_INCOMING            CombatEvent_Outcome = 5
+	CombatEvent_GATE_DISABLED       CombatEvent_Outcome = 6
+	CombatEvent_GATE_RESTORED       CombatEvent_Outcome = 7
+	CombatEvent_ACHERON_ACTIVITY    CombatEvent_Outcome = 8
+	CombatEvent_SERVER_SHUTDOWN     CombatEvent_Outcome = 9
+)
+
+// Enum value maps for CombatEvent_Outcome.
+var (
+	CombatEvent_Outcome_name = map[int32]string{
+		0: "UNSPECIFIED_OUTCOME",
+		1: "IMPACT",
+		2: "DEFLECTED",
+		3: "ABSORBED",
+		4: "MISSED",
+		5: "INCOMING",
+		6: "GATE_DISABLED",
+		7: "GATE_RESTORED",
+		8: "ACHERON_ACTIVITY",
+		9: "SERVER_SHUTDOWN",
+	}
+	CombatEvent_Outcome_value = map[string]int32{
+		"UNSPECIFIED_OUTCOME": 0,
+		"IMPACT":              1,
+		"DEFLECTED":           2,
+		"ABSORBED":            3,
+		"MISSED":              4,
+		"INCOMING":            5,
+		"GATE_DISABLED":       6,
+		"GATE_RESTORED":       7,
+		"ACHERON_ACTIVITY":    8,
+		"SERVER_SHUTDOWN":     9,
+	}
+)
+
+func (x CombatEvent_Outcome) Enum() *CombatEvent_Outcome {
+	p := new(CombatEvent_Outcome)
+	*p = x
+	return p
+}
+
+func (x CombatEvent_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CombatEvent_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[20].Descriptor()
+}
+
+func (CombatEvent_Outcome) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[20]
+}
+
+func (x CombatEvent_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CombatEvent_Outcome.Descriptor instead.
+func (CombatEvent_Outcome) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{43, 1}
+}
+
+type QuitFailure_Reason int32
+
+const (
+	QuitFailure_UNKNOWN   QuitFailure_Reason = 0
+	QuitFailure_RED_ALERT QuitFailure_Reason = 1
+)
+
+// Enum value maps for QuitFailure_Reason.
+var (
+	QuitFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "RED_ALERT",
+	}
+	QuitFailure_Reason_value = map[string]int32{
+		"UNKNOWN":   0,
+		"RED_ALERT": 1,
+	}
+)
+
+func (x QuitFailure_Reason) Enum() *QuitFailure_Reason {
+	p := new(QuitFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x QuitFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (QuitFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[21].Descriptor()
+}
+
+func (QuitFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[21]
+}
+
+func (x QuitFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use QuitFailure_Reason.Descriptor instead.
+func (QuitFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{46, 0}
+}
+
+type ShieldRequest_Action int32
+
+const (
+	ShieldRequest_UNSPECIFIED ShieldRequest_Action = 0
+	ShieldRequest_UP          ShieldRequest_Action = 1
+	ShieldRequest_DOWN        ShieldRequest_Action = 2
+	ShieldRequest_TRANSFER    ShieldRequest_Action = 3
+)
+
+// Enum value maps for ShieldRequest_Action.
+var (
+	ShieldRequest_Action_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "UP",
+		2: "DOWN",
+		3: "TRANSFER",
+	}
+	ShieldRequest_Action_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"UP":          1,
+		"DOWN":        2,
+		"TRANSFER":    3,
+	}
+)
+
+func (x ShieldRequest_Action) Enum() *ShieldRequest_Action {
+	p := new(ShieldRequest_Action)
+	*p = x
+	return p
+}
+
+func (x ShieldRequest_Action) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ShieldRequest_Action) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[22].Descriptor()
+}
+
+func (ShieldRequest_Action) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[22]
+}
+
+func (x ShieldRequest_Action) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ShieldRequest_Action.Descriptor instead.
+func (ShieldRequest_Action) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{47, 0}
+}
+
+type WeaponOrderFailure_Reason int32
+
+const (
+	WeaponOrderFailure_UNKNOWN         WeaponOrderFailure_Reason = 0
+	WeaponOrderFailure_INVALID_REQUEST WeaponOrderFailure_Reason = 1
+	WeaponOrderFailure_NOT_ACTIVE      WeaponOrderFailure_Reason = 2
+	WeaponOrderFailure_QUEUE_FULL      WeaponOrderFailure_Reason = 3
+	WeaponOrderFailure_CANCELLED       WeaponOrderFailure_Reason = 4
+	WeaponOrderFailure_UNAVAILABLE     WeaponOrderFailure_Reason = 5
+	WeaponOrderFailure_NO_ENERGY       WeaponOrderFailure_Reason = 6
+	WeaponOrderFailure_DEVICE_DISABLED WeaponOrderFailure_Reason = 7
+	WeaponOrderFailure_NO_AMMUNITION   WeaponOrderFailure_Reason = 8
+	WeaponOrderFailure_NOT_MINER       WeaponOrderFailure_Reason = 9
+	WeaponOrderFailure_CLOAKED         WeaponOrderFailure_Reason = 10
+	WeaponOrderFailure_BASE_LIMIT      WeaponOrderFailure_Reason = 11
+	WeaponOrderFailure_TARGET_CHANGED  WeaponOrderFailure_Reason = 12
+)
+
+// Enum value maps for WeaponOrderFailure_Reason.
+var (
+	WeaponOrderFailure_Reason_name = map[int32]string{
+		0:  "UNKNOWN",
+		1:  "INVALID_REQUEST",
+		2:  "NOT_ACTIVE",
+		3:  "QUEUE_FULL",
+		4:  "CANCELLED",
+		5:  "UNAVAILABLE",
+		6:  "NO_ENERGY",
+		7:  "DEVICE_DISABLED",
+		8:  "NO_AMMUNITION",
+		9:  "NOT_MINER",
+		10: "CLOAKED",
+		11: "BASE_LIMIT",
+		12: "TARGET_CHANGED",
+	}
+	WeaponOrderFailure_Reason_value = map[string]int32{
+		"UNKNOWN":         0,
+		"INVALID_REQUEST": 1,
+		"NOT_ACTIVE":      2,
+		"QUEUE_FULL":      3,
+		"CANCELLED":       4,
+		"UNAVAILABLE":     5,
+		"NO_ENERGY":       6,
+		"DEVICE_DISABLED": 7,
+		"NO_AMMUNITION":   8,
+		"NOT_MINER":       9,
+		"CLOAKED":         10,
+		"BASE_LIMIT":      11,
+		"TARGET_CHANGED":  12,
+	}
+)
+
+func (x WeaponOrderFailure_Reason) Enum() *WeaponOrderFailure_Reason {
+	p := new(WeaponOrderFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x WeaponOrderFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WeaponOrderFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[23].Descriptor()
+}
+
+func (WeaponOrderFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[23]
+}
+
+func (x WeaponOrderFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WeaponOrderFailure_Reason.Descriptor instead.
+func (WeaponOrderFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{51, 0}
+}
+
+type GetCombatScoresResponse_Rank int32
+
+const (
+	GetCombatScoresResponse_UNKNOWN    GetCombatScoresResponse_Rank = 0
+	GetCombatScoresResponse_CADET      GetCombatScoresResponse_Rank = 1
+	GetCombatScoresResponse_LIEUTENANT GetCombatScoresResponse_Rank = 2
+	GetCombatScoresResponse_CAPTAIN    GetCombatScoresResponse_Rank = 3
+	GetCombatScoresResponse_ADMIRAL    GetCombatScoresResponse_Rank = 4
+)
+
+// Enum value maps for GetCombatScoresResponse_Rank.
+var (
+	GetCombatScoresResponse_Rank_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "CADET",
+		2: "LIEUTENANT",
+		3: "CAPTAIN",
+		4: "ADMIRAL",
+	}
+	GetCombatScoresResponse_Rank_value = map[string]int32{
+		"UNKNOWN":    0,
+		"CADET":      1,
+		"LIEUTENANT": 2,
+		"CAPTAIN":    3,
+		"ADMIRAL":    4,
+	}
+)
+
+func (x GetCombatScoresResponse_Rank) Enum() *GetCombatScoresResponse_Rank {
+	p := new(GetCombatScoresResponse_Rank)
+	*p = x
+	return p
+}
+
+func (x GetCombatScoresResponse_Rank) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GetCombatScoresResponse_Rank) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[24].Descriptor()
+}
+
+func (GetCombatScoresResponse_Rank) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[24]
+}
+
+func (x GetCombatScoresResponse_Rank) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GetCombatScoresResponse_Rank.Descriptor instead.
+func (GetCombatScoresResponse_Rank) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{55, 0}
+}
+
+type PlanetActionRequest_Action int32
+
+const (
+	PlanetActionRequest_UNSPECIFIED PlanetActionRequest_Action = 0
+	PlanetActionRequest_CAPTURE     PlanetActionRequest_Action = 1
+	PlanetActionRequest_BUILD       PlanetActionRequest_Action = 2
+)
+
+// Enum value maps for PlanetActionRequest_Action.
+var (
+	PlanetActionRequest_Action_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "CAPTURE",
+		2: "BUILD",
+	}
+	PlanetActionRequest_Action_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"CAPTURE":     1,
+		"BUILD":       2,
+	}
+)
+
+func (x PlanetActionRequest_Action) Enum() *PlanetActionRequest_Action {
+	p := new(PlanetActionRequest_Action)
+	*p = x
+	return p
+}
+
+func (x PlanetActionRequest_Action) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PlanetActionRequest_Action) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[25].Descriptor()
+}
+
+func (PlanetActionRequest_Action) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[25]
+}
+
+func (x PlanetActionRequest_Action) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PlanetActionRequest_Action.Descriptor instead.
+func (PlanetActionRequest_Action) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{56, 0}
+}
+
+type RadioRequest_Action int32
+
+const (
+	RadioRequest_UNSPECIFIED RadioRequest_Action = 0
+	RadioRequest_ON          RadioRequest_Action = 1
+	RadioRequest_OFF         RadioRequest_Action = 2
+	RadioRequest_GAG         RadioRequest_Action = 3
+	RadioRequest_UNGAG       RadioRequest_Action = 4
+	RadioRequest_TELL        RadioRequest_Action = 5
+	RadioRequest_DISTRESS    RadioRequest_Action = 6
+)
+
+// Enum value maps for RadioRequest_Action.
+var (
+	RadioRequest_Action_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "ON",
+		2: "OFF",
+		3: "GAG",
+		4: "UNGAG",
+		5: "TELL",
+		6: "DISTRESS",
+	}
+	RadioRequest_Action_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"ON":          1,
+		"OFF":         2,
+		"GAG":         3,
+		"UNGAG":       4,
+		"TELL":        5,
+		"DISTRESS":    6,
+	}
+)
+
+func (x RadioRequest_Action) Enum() *RadioRequest_Action {
+	p := new(RadioRequest_Action)
+	*p = x
+	return p
+}
+
+func (x RadioRequest_Action) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RadioRequest_Action) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[26].Descriptor()
+}
+
+func (RadioRequest_Action) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[26]
+}
+
+func (x RadioRequest_Action) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RadioRequest_Action.Descriptor instead.
+func (RadioRequest_Action) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{59, 0}
+}
+
+type RadioResponse_Result int32
+
+const (
+	RadioResponse_UNSPECIFIED         RadioResponse_Result = 0
+	RadioResponse_SETTINGS_UPDATED    RadioResponse_Result = 1
+	RadioResponse_TRANSMITTED         RadioResponse_Result = 2
+	RadioResponse_TRANSMISSION_FAILED RadioResponse_Result = 3
+	RadioResponse_ACHERON_UNAVAILABLE RadioResponse_Result = 4
+)
+
+// Enum value maps for RadioResponse_Result.
+var (
+	RadioResponse_Result_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "SETTINGS_UPDATED",
+		2: "TRANSMITTED",
+		3: "TRANSMISSION_FAILED",
+		4: "ACHERON_UNAVAILABLE",
+	}
+	RadioResponse_Result_value = map[string]int32{
+		"UNSPECIFIED":         0,
+		"SETTINGS_UPDATED":    1,
+		"TRANSMITTED":         2,
+		"TRANSMISSION_FAILED": 3,
+		"ACHERON_UNAVAILABLE": 4,
+	}
+)
+
+func (x RadioResponse_Result) Enum() *RadioResponse_Result {
+	p := new(RadioResponse_Result)
+	*p = x
+	return p
+}
+
+func (x RadioResponse_Result) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RadioResponse_Result) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[27].Descriptor()
+}
+
+func (RadioResponse_Result) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[27]
+}
+
+func (x RadioResponse_Result) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RadioResponse_Result.Descriptor instead.
+func (RadioResponse_Result) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{60, 0}
+}
+
+type RadioEvent_Kind int32
+
+const (
+	RadioEvent_UNKNOWN  RadioEvent_Kind = 0
+	RadioEvent_READY    RadioEvent_Kind = 1
+	RadioEvent_MESSAGE  RadioEvent_Kind = 2
+	RadioEvent_DISTRESS RadioEvent_Kind = 3
+)
+
+// Enum value maps for RadioEvent_Kind.
+var (
+	RadioEvent_Kind_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "READY",
+		2: "MESSAGE",
+		3: "DISTRESS",
+	}
+	RadioEvent_Kind_value = map[string]int32{
+		"UNKNOWN":  0,
+		"READY":    1,
+		"MESSAGE":  2,
+		"DISTRESS": 3,
+	}
+)
+
+func (x RadioEvent_Kind) Enum() *RadioEvent_Kind {
+	p := new(RadioEvent_Kind)
+	*p = x
+	return p
+}
+
+func (x RadioEvent_Kind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RadioEvent_Kind) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[28].Descriptor()
+}
+
+func (RadioEvent_Kind) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[28]
+}
+
+func (x RadioEvent_Kind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RadioEvent_Kind.Descriptor instead.
+func (RadioEvent_Kind) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{63, 0}
+}
+
+type TeamIntelligenceRequest_Section int32
+
+const (
+	TeamIntelligenceRequest_UNSPECIFIED    TeamIntelligenceRequest_Section = 0
+	TeamIntelligenceRequest_PLANETS        TeamIntelligenceRequest_Section = 1
+	TeamIntelligenceRequest_STARBASES      TeamIntelligenceRequest_Section = 2
+	TeamIntelligenceRequest_FRIENDLY_SHIPS TeamIntelligenceRequest_Section = 3
+	TeamIntelligenceRequest_SUMMARY        TeamIntelligenceRequest_Section = 4
+)
+
+// Enum value maps for TeamIntelligenceRequest_Section.
+var (
+	TeamIntelligenceRequest_Section_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "PLANETS",
+		2: "STARBASES",
+		3: "FRIENDLY_SHIPS",
+		4: "SUMMARY",
+	}
+	TeamIntelligenceRequest_Section_value = map[string]int32{
+		"UNSPECIFIED":    0,
+		"PLANETS":        1,
+		"STARBASES":      2,
+		"FRIENDLY_SHIPS": 3,
+		"SUMMARY":        4,
+	}
+)
+
+func (x TeamIntelligenceRequest_Section) Enum() *TeamIntelligenceRequest_Section {
+	p := new(TeamIntelligenceRequest_Section)
+	*p = x
+	return p
+}
+
+func (x TeamIntelligenceRequest_Section) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TeamIntelligenceRequest_Section) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[29].Descriptor()
+}
+
+func (TeamIntelligenceRequest_Section) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[29]
+}
+
+func (x TeamIntelligenceRequest_Section) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TeamIntelligenceRequest_Section.Descriptor instead.
+func (TeamIntelligenceRequest_Section) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{64, 0}
+}
+
+type TeamInstallation_Kind int32
+
+const (
+	TeamInstallation_UNSPECIFIED TeamInstallation_Kind = 0
+	TeamInstallation_PLANET      TeamInstallation_Kind = 1
+	TeamInstallation_STARBASE    TeamInstallation_Kind = 2
+)
+
+// Enum value maps for TeamInstallation_Kind.
+var (
+	TeamInstallation_Kind_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "PLANET",
+		2: "STARBASE",
+	}
+	TeamInstallation_Kind_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"PLANET":      1,
+		"STARBASE":    2,
+	}
+)
+
+func (x TeamInstallation_Kind) Enum() *TeamInstallation_Kind {
+	p := new(TeamInstallation_Kind)
+	*p = x
+	return p
+}
+
+func (x TeamInstallation_Kind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TeamInstallation_Kind) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[30].Descriptor()
+}
+
+func (TeamInstallation_Kind) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[30]
+}
+
+func (x TeamInstallation_Kind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TeamInstallation_Kind.Descriptor instead.
+func (TeamInstallation_Kind) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{65, 0}
+}
+
+type FriendlyShipReport_Source int32
+
+const (
+	FriendlyShipReport_UNAVAILABLE   FriendlyShipReport_Source = 0
+	FriendlyShipReport_LOCAL_SENSORS FriendlyShipReport_Source = 1
+	FriendlyShipReport_RADIO         FriendlyShipReport_Source = 2
+)
+
+// Enum value maps for FriendlyShipReport_Source.
+var (
+	FriendlyShipReport_Source_name = map[int32]string{
+		0: "UNAVAILABLE",
+		1: "LOCAL_SENSORS",
+		2: "RADIO",
+	}
+	FriendlyShipReport_Source_value = map[string]int32{
+		"UNAVAILABLE":   0,
+		"LOCAL_SENSORS": 1,
+		"RADIO":         2,
+	}
+)
+
+func (x FriendlyShipReport_Source) Enum() *FriendlyShipReport_Source {
+	p := new(FriendlyShipReport_Source)
+	*p = x
+	return p
+}
+
+func (x FriendlyShipReport_Source) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FriendlyShipReport_Source) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[31].Descriptor()
+}
+
+func (FriendlyShipReport_Source) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[31]
+}
+
+func (x FriendlyShipReport_Source) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FriendlyShipReport_Source.Descriptor instead.
+func (FriendlyShipReport_Source) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{66, 0}
+}
+
+type TeamIntelligenceFailure_Reason int32
+
+const (
+	TeamIntelligenceFailure_UNKNOWN         TeamIntelligenceFailure_Reason = 0
+	TeamIntelligenceFailure_INVALID_REQUEST TeamIntelligenceFailure_Reason = 1
+	TeamIntelligenceFailure_NOT_ACTIVE      TeamIntelligenceFailure_Reason = 2
+	TeamIntelligenceFailure_QUEUE_FULL      TeamIntelligenceFailure_Reason = 3
+	TeamIntelligenceFailure_CANCELLED       TeamIntelligenceFailure_Reason = 4
+)
+
+// Enum value maps for TeamIntelligenceFailure_Reason.
+var (
+	TeamIntelligenceFailure_Reason_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "INVALID_REQUEST",
+		2: "NOT_ACTIVE",
+		3: "QUEUE_FULL",
+		4: "CANCELLED",
+	}
+	TeamIntelligenceFailure_Reason_value = map[string]int32{
+		"UNKNOWN":         0,
+		"INVALID_REQUEST": 1,
+		"NOT_ACTIVE":      2,
+		"QUEUE_FULL":      3,
+		"CANCELLED":       4,
+	}
+)
+
+func (x TeamIntelligenceFailure_Reason) Enum() *TeamIntelligenceFailure_Reason {
+	p := new(TeamIntelligenceFailure_Reason)
+	*p = x
+	return p
+}
+
+func (x TeamIntelligenceFailure_Reason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TeamIntelligenceFailure_Reason) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[32].Descriptor()
+}
+
+func (TeamIntelligenceFailure_Reason) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[32]
+}
+
+func (x TeamIntelligenceFailure_Reason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TeamIntelligenceFailure_Reason.Descriptor instead.
+func (TeamIntelligenceFailure_Reason) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{68, 0}
+}
+
+type ChronicleGame_Outcome int32
+
+const (
+	ChronicleGame_UNKNOWN     ChronicleGame_Outcome = 0
+	ChronicleGame_CONQUEST    ChronicleGame_Outcome = 1
+	ChronicleGame_DRAW        ChronicleGame_Outcome = 2
+	ChronicleGame_ABANDONED   ChronicleGame_Outcome = 3
+	ChronicleGame_INTERRUPTED ChronicleGame_Outcome = 4
+)
+
+// Enum value maps for ChronicleGame_Outcome.
+var (
+	ChronicleGame_Outcome_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "CONQUEST",
+		2: "DRAW",
+		3: "ABANDONED",
+		4: "INTERRUPTED",
+	}
+	ChronicleGame_Outcome_value = map[string]int32{
+		"UNKNOWN":     0,
+		"CONQUEST":    1,
+		"DRAW":        2,
+		"ABANDONED":   3,
+		"INTERRUPTED": 4,
+	}
+)
+
+func (x ChronicleGame_Outcome) Enum() *ChronicleGame_Outcome {
+	p := new(ChronicleGame_Outcome)
+	*p = x
+	return p
+}
+
+func (x ChronicleGame_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ChronicleGame_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_session_v1_session_proto_enumTypes[33].Descriptor()
+}
+
+func (ChronicleGame_Outcome) Type() protoreflect.EnumType {
+	return &file_proto_session_v1_session_proto_enumTypes[33]
+}
+
+func (x ChronicleGame_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ChronicleGame_Outcome.Descriptor instead.
+func (ChronicleGame_Outcome) EnumDescriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{75, 0}
+}
+
 // Game options set once by the first player. Immutable after creation.
 type SessionConfig struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
@@ -750,7 +2450,8 @@ func (x *SessionStatus) GetWinningSide() Side {
 }
 
 type CreateSessionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ControllerType ControllerType         `protobuf:"varint,3,opt,name=controller_type,json=controllerType,proto3,enum=cyclops.session.v1.ControllerType" json:"controller_type,omitempty"`
 	// Name of the creating player.
 	PlayerName string `protobuf:"bytes,1,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
 	// Game options chosen by the first player.
@@ -789,6 +2490,13 @@ func (*CreateSessionRequest) Descriptor() ([]byte, []int) {
 	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{5}
 }
 
+func (x *CreateSessionRequest) GetControllerType() ControllerType {
+	if x != nil {
+		return x.ControllerType
+	}
+	return ControllerType_CONTROLLER_TYPE_UNSPECIFIED
+}
+
 func (x *CreateSessionRequest) GetPlayerName() string {
 	if x != nil {
 		return x.PlayerName
@@ -804,7 +2512,8 @@ func (x *CreateSessionRequest) GetConfig() *SessionConfig {
 }
 
 type CreateSessionResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	RecordHolder *HonorEntry            `protobuf:"bytes,3,opt,name=record_holder,json=recordHolder,proto3" json:"record_holder,omitempty"`
 	// Server-generated UUID for the new session.
 	SessionId string `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
 	// Confirmed configuration (server may apply defaults for zero-value fields).
@@ -841,6 +2550,13 @@ func (x *CreateSessionResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateSessionResponse.ProtoReflect.Descriptor instead.
 func (*CreateSessionResponse) Descriptor() ([]byte, []int) {
 	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CreateSessionResponse) GetRecordHolder() *HonorEntry {
+	if x != nil {
+		return x.RecordHolder
+	}
+	return nil
 }
 
 func (x *CreateSessionResponse) GetSessionId() string {
@@ -952,9 +2668,10 @@ type JoinSessionRequest struct {
 	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
 	// Preferred side. The server may redirect to the other side if the
 	// requested side is full or the teams are too unbalanced.
-	PreferredSide Side `protobuf:"varint,3,opt,name=preferred_side,json=preferredSide,proto3,enum=cyclops.session.v1.Side" json:"preferred_side,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PreferredSide  Side           `protobuf:"varint,3,opt,name=preferred_side,json=preferredSide,proto3,enum=cyclops.session.v1.Side" json:"preferred_side,omitempty"`
+	ControllerType ControllerType `protobuf:"varint,4,opt,name=controller_type,json=controllerType,proto3,enum=cyclops.session.v1.ControllerType" json:"controller_type,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *JoinSessionRequest) Reset() {
@@ -1008,6 +2725,13 @@ func (x *JoinSessionRequest) GetPreferredSide() Side {
 	return Side_SIDE_UNSPECIFIED
 }
 
+func (x *JoinSessionRequest) GetControllerType() ControllerType {
+	if x != nil {
+		return x.ControllerType
+	}
+	return ControllerType_CONTROLLER_TYPE_UNSPECIFIED
+}
+
 type JoinSessionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The side the server actually assigned (may differ from preferred_side).
@@ -1017,8 +2741,9 @@ type JoinSessionResponse struct {
 	// Human-readable explanation when side_redirected is true.
 	RedirectReason string `protobuf:"bytes,3,opt,name=redirect_reason,json=redirectReason,proto3" json:"redirect_reason,omitempty"`
 	// Whether the session enables the Acheron and black holes, for lobby display.
-	AcheronEnabled    bool `protobuf:"varint,4,opt,name=acheron_enabled,json=acheronEnabled,proto3" json:"acheron_enabled,omitempty"`
-	BlackHolesEnabled bool `protobuf:"varint,5,opt,name=black_holes_enabled,json=blackHolesEnabled,proto3" json:"black_holes_enabled,omitempty"`
+	AcheronEnabled    bool        `protobuf:"varint,4,opt,name=acheron_enabled,json=acheronEnabled,proto3" json:"acheron_enabled,omitempty"`
+	BlackHolesEnabled bool        `protobuf:"varint,5,opt,name=black_holes_enabled,json=blackHolesEnabled,proto3" json:"black_holes_enabled,omitempty"`
+	RecordHolder      *HonorEntry `protobuf:"bytes,6,opt,name=record_holder,json=recordHolder,proto3" json:"record_holder,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -1086,6 +2811,13 @@ func (x *JoinSessionResponse) GetBlackHolesEnabled() bool {
 		return x.BlackHolesEnabled
 	}
 	return false
+}
+
+func (x *JoinSessionResponse) GetRecordHolder() *HonorEntry {
+	if x != nil {
+		return x.RecordHolder
+	}
+	return nil
 }
 
 type LobbyCommandRequest struct {
@@ -1280,6 +3012,7 @@ type ActivateShipResponse struct {
 	Side     Side   `protobuf:"varint,2,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
 	// The session transitions to ACTIVE on the first successful ActivateShip.
 	SessionState  SessionState `protobuf:"varint,3,opt,name=session_state,json=sessionState,proto3,enum=cyclops.session.v1.SessionState" json:"session_state,omitempty"`
+	Position      *Position    `protobuf:"bytes,4,opt,name=position,proto3" json:"position,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1333,6 +3066,13 @@ func (x *ActivateShipResponse) GetSessionState() SessionState {
 		return x.SessionState
 	}
 	return SessionState_SESSION_STATE_UNSPECIFIED
+}
+
+func (x *ActivateShipResponse) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
 }
 
 type GetKillQueueStatusRequest struct {
@@ -1544,6 +3284,4969 @@ func (x *GetSessionStatusResponse) GetStatus() *SessionStatus {
 	return nil
 }
 
+type Position struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	X             int32                  `protobuf:"varint,1,opt,name=x,proto3" json:"x,omitempty"`
+	Y             int32                  `protobuf:"varint,2,opt,name=y,proto3" json:"y,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Position) Reset() {
+	*x = Position{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Position) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Position) ProtoMessage() {}
+
+func (x *Position) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Position.ProtoReflect.Descriptor instead.
+func (*Position) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *Position) GetX() int32 {
+	if x != nil {
+		return x.X
+	}
+	return 0
+}
+
+func (x *Position) GetY() int32 {
+	if x != nil {
+		return x.Y
+	}
+	return 0
+}
+
+type MoveShipRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId     string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Mode          MovementMode           `protobuf:"varint,4,opt,name=mode,proto3,enum=cyclops.session.v1.MovementMode" json:"mode,omitempty"`
+	Destination   *Position              `protobuf:"bytes,5,opt,name=destination,proto3" json:"destination,omitempty"`
+	Relative      bool                   `protobuf:"varint,6,opt,name=relative,proto3" json:"relative,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveShipRequest) Reset() {
+	*x = MoveShipRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveShipRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveShipRequest) ProtoMessage() {}
+
+func (x *MoveShipRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveShipRequest.ProtoReflect.Descriptor instead.
+func (*MoveShipRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *MoveShipRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *MoveShipRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *MoveShipRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *MoveShipRequest) GetMode() MovementMode {
+	if x != nil {
+		return x.Mode
+	}
+	return MovementMode_MOVEMENT_MODE_UNSPECIFIED
+}
+
+func (x *MoveShipRequest) GetDestination() *Position {
+	if x != nil {
+		return x.Destination
+	}
+	return nil
+}
+
+func (x *MoveShipRequest) GetRelative() bool {
+	if x != nil {
+		return x.Relative
+	}
+	return false
+}
+
+type MoveShipResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Position      *Position              `protobuf:"bytes,1,opt,name=position,proto3" json:"position,omitempty"`
+	CompletedTick int64                  `protobuf:"varint,2,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Obstructed    bool                   `protobuf:"varint,3,opt,name=obstructed,proto3" json:"obstructed,omitempty"`
+	Destroyed     bool                   `protobuf:"varint,4,opt,name=destroyed,proto3" json:"destroyed,omitempty"`
+	ShipEnergy    int64                  `protobuf:"varint,5,opt,name=ship_energy,json=shipEnergy,proto3" json:"ship_energy,omitempty"`
+	Follower      *TowArrival            `protobuf:"bytes,6,opt,name=follower,proto3" json:"follower,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveShipResponse) Reset() {
+	*x = MoveShipResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveShipResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveShipResponse) ProtoMessage() {}
+
+func (x *MoveShipResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveShipResponse.ProtoReflect.Descriptor instead.
+func (*MoveShipResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *MoveShipResponse) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *MoveShipResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *MoveShipResponse) GetObstructed() bool {
+	if x != nil {
+		return x.Obstructed
+	}
+	return false
+}
+
+func (x *MoveShipResponse) GetDestroyed() bool {
+	if x != nil {
+		return x.Destroyed
+	}
+	return false
+}
+
+func (x *MoveShipResponse) GetShipEnergy() int64 {
+	if x != nil {
+		return x.ShipEnergy
+	}
+	return 0
+}
+
+func (x *MoveShipResponse) GetFollower() *TowArrival {
+	if x != nil {
+		return x.Follower
+	}
+	return nil
+}
+
+type TowArrival struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShipName      string                 `protobuf:"bytes,1,opt,name=ship_name,json=shipName,proto3" json:"ship_name,omitempty"`
+	Position      *Position              `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
+	Destroyed     bool                   `protobuf:"varint,3,opt,name=destroyed,proto3" json:"destroyed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowArrival) Reset() {
+	*x = TowArrival{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowArrival) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowArrival) ProtoMessage() {}
+
+func (x *TowArrival) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowArrival.ProtoReflect.Descriptor instead.
+func (*TowArrival) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *TowArrival) GetShipName() string {
+	if x != nil {
+		return x.ShipName
+	}
+	return ""
+}
+
+func (x *TowArrival) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *TowArrival) GetDestroyed() bool {
+	if x != nil {
+		return x.Destroyed
+	}
+	return false
+}
+
+// Returned in gRPC status details. Hidden gate failures share a generic reason.
+type MovementFailure struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Reason          MovementFailure_Reason `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.MovementFailure_Reason" json:"reason,omitempty"`
+	RetryAfterTicks int64                  `protobuf:"varint,2,opt,name=retry_after_ticks,json=retryAfterTicks,proto3" json:"retry_after_ticks,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *MovementFailure) Reset() {
+	*x = MovementFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MovementFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MovementFailure) ProtoMessage() {}
+
+func (x *MovementFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MovementFailure.ProtoReflect.Descriptor instead.
+func (*MovementFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *MovementFailure) GetReason() MovementFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return MovementFailure_UNSPECIFIED
+}
+
+func (x *MovementFailure) GetRetryAfterTicks() int64 {
+	if x != nil {
+		return x.RetryAfterTicks
+	}
+	return 0
+}
+
+type ScanRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	ShortRange bool                   `protobuf:"varint,3,opt,name=short_range,json=shortRange,proto3" json:"short_range,omitempty"`
+	Direction  ScanRequest_Direction  `protobuf:"varint,4,opt,name=direction,proto3,enum=cyclops.session.v1.ScanRequest_Direction" json:"direction,omitempty"`
+	// Radii, or signed offsets for CORNER. A single radius applies to both axes.
+	X             *int32 `protobuf:"varint,5,opt,name=x,proto3,oneof" json:"x,omitempty"`
+	Y             *int32 `protobuf:"varint,6,opt,name=y,proto3,oneof" json:"y,omitempty"`
+	Warning       bool   `protobuf:"varint,7,opt,name=warning,proto3" json:"warning,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScanRequest) Reset() {
+	*x = ScanRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanRequest) ProtoMessage() {}
+
+func (x *ScanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanRequest.ProtoReflect.Descriptor instead.
+func (*ScanRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ScanRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ScanRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *ScanRequest) GetShortRange() bool {
+	if x != nil {
+		return x.ShortRange
+	}
+	return false
+}
+
+func (x *ScanRequest) GetDirection() ScanRequest_Direction {
+	if x != nil {
+		return x.Direction
+	}
+	return ScanRequest_ALL
+}
+
+func (x *ScanRequest) GetX() int32 {
+	if x != nil && x.X != nil {
+		return *x.X
+	}
+	return 0
+}
+
+func (x *ScanRequest) GetY() int32 {
+	if x != nil && x.Y != nil {
+		return *x.Y
+	}
+	return 0
+}
+
+func (x *ScanRequest) GetWarning() bool {
+	if x != nil {
+		return x.Warning
+	}
+	return false
+}
+
+type ScanCell struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Position      *Position              `protobuf:"bytes,1,opt,name=position,proto3" json:"position,omitempty"`
+	Kind          ScanCell_Kind          `protobuf:"varint,2,opt,name=kind,proto3,enum=cyclops.session.v1.ScanCell_Kind" json:"kind,omitempty"`
+	Side          Side                   `protobuf:"varint,3,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	ShipName      string                 `protobuf:"bytes,4,opt,name=ship_name,json=shipName,proto3" json:"ship_name,omitempty"`
+	Warning       bool                   `protobuf:"varint,5,opt,name=warning,proto3" json:"warning,omitempty"`
+	Torpedoes     []Heading              `protobuf:"varint,6,rep,packed,name=torpedoes,proto3,enum=cyclops.session.v1.Heading" json:"torpedoes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScanCell) Reset() {
+	*x = ScanCell{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScanCell) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanCell) ProtoMessage() {}
+
+func (x *ScanCell) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanCell.ProtoReflect.Descriptor instead.
+func (*ScanCell) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ScanCell) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *ScanCell) GetKind() ScanCell_Kind {
+	if x != nil {
+		return x.Kind
+	}
+	return ScanCell_EMPTY
+}
+
+func (x *ScanCell) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *ScanCell) GetShipName() string {
+	if x != nil {
+		return x.ShipName
+	}
+	return ""
+}
+
+func (x *ScanCell) GetWarning() bool {
+	if x != nil {
+		return x.Warning
+	}
+	return false
+}
+
+func (x *ScanCell) GetTorpedoes() []Heading {
+	if x != nil {
+		return x.Torpedoes
+	}
+	return nil
+}
+
+type ScanResponse struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Tick       int64                  `protobuf:"varint,1,opt,name=tick,proto3" json:"tick,omitempty"`
+	Origin     *Position              `protobuf:"bytes,2,opt,name=origin,proto3" json:"origin,omitempty"`
+	LowerLeft  *Position              `protobuf:"bytes,3,opt,name=lower_left,json=lowerLeft,proto3" json:"lower_left,omitempty"`
+	UpperRight *Position              `protobuf:"bytes,4,opt,name=upper_right,json=upperRight,proto3" json:"upper_right,omitempty"`
+	ViewerSide Side                   `protobuf:"varint,5,opt,name=viewer_side,json=viewerSide,proto3,enum=cyclops.session.v1.Side" json:"viewer_side,omitempty"`
+	// Inclusive rectangle, north to south and west to east.
+	Cells         []*ScanCell `protobuf:"bytes,6,rep,name=cells,proto3" json:"cells,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScanResponse) Reset() {
+	*x = ScanResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanResponse) ProtoMessage() {}
+
+func (x *ScanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanResponse.ProtoReflect.Descriptor instead.
+func (*ScanResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ScanResponse) GetTick() int64 {
+	if x != nil {
+		return x.Tick
+	}
+	return 0
+}
+
+func (x *ScanResponse) GetOrigin() *Position {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *ScanResponse) GetLowerLeft() *Position {
+	if x != nil {
+		return x.LowerLeft
+	}
+	return nil
+}
+
+func (x *ScanResponse) GetUpperRight() *Position {
+	if x != nil {
+		return x.UpperRight
+	}
+	return nil
+}
+
+func (x *ScanResponse) GetViewerSide() Side {
+	if x != nil {
+		return x.ViewerSide
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *ScanResponse) GetCells() []*ScanCell {
+	if x != nil {
+		return x.Cells
+	}
+	return nil
+}
+
+type ScanFailure struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        ScanFailure_Reason     `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.ScanFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScanFailure) Reset() {
+	*x = ScanFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScanFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanFailure) ProtoMessage() {}
+
+func (x *ScanFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanFailure.ProtoReflect.Descriptor instead.
+func (*ScanFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ScanFailure) GetReason() ScanFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return ScanFailure_UNKNOWN
+}
+
+type GetShipStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetShipStatusRequest) Reset() {
+	*x = GetShipStatusRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetShipStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetShipStatusRequest) ProtoMessage() {}
+
+func (x *GetShipStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetShipStatusRequest.ProtoReflect.Descriptor instead.
+func (*GetShipStatusRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *GetShipStatusRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *GetShipStatusRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+type ShipStatusFailure struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Reason        ShipStatusFailure_Reason `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.ShipStatusFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipStatusFailure) Reset() {
+	*x = ShipStatusFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipStatusFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipStatusFailure) ProtoMessage() {}
+
+func (x *ShipStatusFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipStatusFailure.ProtoReflect.Descriptor instead.
+func (*ShipStatusFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ShipStatusFailure) GetReason() ShipStatusFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return ShipStatusFailure_UNKNOWN
+}
+
+type SubsystemReport struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Device        SubsystemReport_Device    `protobuf:"varint,1,opt,name=device,proto3,enum=cyclops.session.v1.SubsystemReport_Device" json:"device,omitempty"`
+	Condition     SubsystemReport_Condition `protobuf:"varint,2,opt,name=condition,proto3,enum=cyclops.session.v1.SubsystemReport_Condition" json:"condition,omitempty"`
+	Damage        int64                     `protobuf:"varint,3,opt,name=damage,proto3" json:"damage,omitempty"`
+	Reliability   float64                   `protobuf:"fixed64,4,opt,name=reliability,proto3" json:"reliability,omitempty"` // 0 through 1.
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubsystemReport) Reset() {
+	*x = SubsystemReport{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubsystemReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubsystemReport) ProtoMessage() {}
+
+func (x *SubsystemReport) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubsystemReport.ProtoReflect.Descriptor instead.
+func (*SubsystemReport) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SubsystemReport) GetDevice() SubsystemReport_Device {
+	if x != nil {
+		return x.Device
+	}
+	return SubsystemReport_UNSPECIFIED
+}
+
+func (x *SubsystemReport) GetCondition() SubsystemReport_Condition {
+	if x != nil {
+		return x.Condition
+	}
+	return SubsystemReport_UNKNOWN
+}
+
+func (x *SubsystemReport) GetDamage() int64 {
+	if x != nil {
+		return x.Damage
+	}
+	return 0
+}
+
+func (x *SubsystemReport) GetReliability() float64 {
+	if x != nil {
+		return x.Reliability
+	}
+	return 0
+}
+
+type ShipStore struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Current       int64                  `protobuf:"varint,1,opt,name=current,proto3" json:"current,omitempty"`
+	Capacity      int64                  `protobuf:"varint,2,opt,name=capacity,proto3" json:"capacity,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShipStore) Reset() {
+	*x = ShipStore{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShipStore) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShipStore) ProtoMessage() {}
+
+func (x *ShipStore) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShipStore.ProtoReflect.Descriptor instead.
+func (*ShipStore) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ShipStore) GetCurrent() int64 {
+	if x != nil {
+		return x.Current
+	}
+	return 0
+}
+
+func (x *ShipStore) GetCapacity() int64 {
+	if x != nil {
+		return x.Capacity
+	}
+	return 0
+}
+
+type GetShipStatusResponse struct {
+	state                   protoimpl.MessageState        `protogen:"open.v1"`
+	Tick                    int64                         `protobuf:"varint,1,opt,name=tick,proto3" json:"tick,omitempty"`
+	ShipName                string                        `protobuf:"bytes,2,opt,name=ship_name,json=shipName,proto3" json:"ship_name,omitempty"`
+	Side                    Side                          `protobuf:"varint,3,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	Profile                 GetShipStatusResponse_Profile `protobuf:"varint,4,opt,name=profile,proto3,enum=cyclops.session.v1.GetShipStatusResponse_Profile" json:"profile,omitempty"`
+	Position                *Position                     `protobuf:"bytes,5,opt,name=position,proto3" json:"position,omitempty"`
+	Energy                  *ShipStore                    `protobuf:"bytes,6,opt,name=energy,proto3" json:"energy,omitempty"`
+	Shields                 *ShipStore                    `protobuf:"bytes,7,opt,name=shields,proto3" json:"shields,omitempty"`
+	ShieldsRaised           bool                          `protobuf:"varint,8,opt,name=shields_raised,json=shieldsRaised,proto3" json:"shields_raised,omitempty"`
+	EffectiveShieldFraction float64                       `protobuf:"fixed64,9,opt,name=effective_shield_fraction,json=effectiveShieldFraction,proto3" json:"effective_shield_fraction,omitempty"` // Zero when lowered.
+	HullDamage              int64                         `protobuf:"varint,10,opt,name=hull_damage,json=hullDamage,proto3" json:"hull_damage,omitempty"`
+	HullCapacity            int64                         `protobuf:"varint,11,opt,name=hull_capacity,json=hullCapacity,proto3" json:"hull_capacity,omitempty"`
+	Disabled                bool                          `protobuf:"varint,12,opt,name=disabled,proto3" json:"disabled,omitempty"`
+	YellowAlert             bool                          `protobuf:"varint,13,opt,name=yellow_alert,json=yellowAlert,proto3" json:"yellow_alert,omitempty"`
+	RedAlert                bool                          `protobuf:"varint,14,opt,name=red_alert,json=redAlert,proto3" json:"red_alert,omitempty"`
+	Docked                  bool                          `protobuf:"varint,15,opt,name=docked,proto3" json:"docked,omitempty"`
+	RadioEnabled            bool                          `protobuf:"varint,16,opt,name=radio_enabled,json=radioEnabled,proto3" json:"radio_enabled,omitempty"`
+	AcheronDevice           bool                          `protobuf:"varint,17,opt,name=acheron_device,json=acheronDevice,proto3" json:"acheron_device,omitempty"`
+	Cloaked                 bool                          `protobuf:"varint,18,opt,name=cloaked,proto3" json:"cloaked,omitempty"`
+	Torpedoes               *ShipStore                    `protobuf:"bytes,19,opt,name=torpedoes,proto3" json:"torpedoes,omitempty"`
+	Mines                   *ShipStore                    `protobuf:"bytes,20,opt,name=mines,proto3" json:"mines,omitempty"`                                               // Miner only.
+	ReserveTorpedoes        *ShipStore                    `protobuf:"bytes,21,opt,name=reserve_torpedoes,json=reserveTorpedoes,proto3" json:"reserve_torpedoes,omitempty"` // Flagship only.
+	ReserveMines            *ShipStore                    `protobuf:"bytes,22,opt,name=reserve_mines,json=reserveMines,proto3" json:"reserve_mines,omitempty"`             // Flagship only.
+	CriticalDamage          int64                         `protobuf:"varint,23,opt,name=critical_damage,json=criticalDamage,proto3" json:"critical_damage,omitempty"`
+	Subsystems              []*SubsystemReport            `protobuf:"bytes,24,rep,name=subsystems,proto3" json:"subsystems,omitempty"`
+	LifeSupportReserve      *ShipStore                    `protobuf:"bytes,25,opt,name=life_support_reserve,json=lifeSupportReserve,proto3" json:"life_support_reserve,omitempty"`
+	LifeSupportCountdown    *int64                        `protobuf:"varint,26,opt,name=life_support_countdown,json=lifeSupportCountdown,proto3,oneof" json:"life_support_countdown,omitempty"` // Absent when inactive.
+	WarpRange               int32                         `protobuf:"varint,27,opt,name=warp_range,json=warpRange,proto3" json:"warp_range,omitempty"`
+	SensorRange             int32                         `protobuf:"varint,28,opt,name=sensor_range,json=sensorRange,proto3" json:"sensor_range,omitempty"`
+	TowPartner              string                        `protobuf:"bytes,29,opt,name=tow_partner,json=towPartner,proto3" json:"tow_partner,omitempty"` // Empty when no tractor link exists.
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *GetShipStatusResponse) Reset() {
+	*x = GetShipStatusResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetShipStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetShipStatusResponse) ProtoMessage() {}
+
+func (x *GetShipStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetShipStatusResponse.ProtoReflect.Descriptor instead.
+func (*GetShipStatusResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *GetShipStatusResponse) GetTick() int64 {
+	if x != nil {
+		return x.Tick
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetShipName() string {
+	if x != nil {
+		return x.ShipName
+	}
+	return ""
+}
+
+func (x *GetShipStatusResponse) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *GetShipStatusResponse) GetProfile() GetShipStatusResponse_Profile {
+	if x != nil {
+		return x.Profile
+	}
+	return GetShipStatusResponse_UNSPECIFIED
+}
+
+func (x *GetShipStatusResponse) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetEnergy() *ShipStore {
+	if x != nil {
+		return x.Energy
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetShields() *ShipStore {
+	if x != nil {
+		return x.Shields
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetShieldsRaised() bool {
+	if x != nil {
+		return x.ShieldsRaised
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetEffectiveShieldFraction() float64 {
+	if x != nil {
+		return x.EffectiveShieldFraction
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetHullDamage() int64 {
+	if x != nil {
+		return x.HullDamage
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetHullCapacity() int64 {
+	if x != nil {
+		return x.HullCapacity
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetDisabled() bool {
+	if x != nil {
+		return x.Disabled
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetYellowAlert() bool {
+	if x != nil {
+		return x.YellowAlert
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetRedAlert() bool {
+	if x != nil {
+		return x.RedAlert
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetDocked() bool {
+	if x != nil {
+		return x.Docked
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetRadioEnabled() bool {
+	if x != nil {
+		return x.RadioEnabled
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetAcheronDevice() bool {
+	if x != nil {
+		return x.AcheronDevice
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetCloaked() bool {
+	if x != nil {
+		return x.Cloaked
+	}
+	return false
+}
+
+func (x *GetShipStatusResponse) GetTorpedoes() *ShipStore {
+	if x != nil {
+		return x.Torpedoes
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetMines() *ShipStore {
+	if x != nil {
+		return x.Mines
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetReserveTorpedoes() *ShipStore {
+	if x != nil {
+		return x.ReserveTorpedoes
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetReserveMines() *ShipStore {
+	if x != nil {
+		return x.ReserveMines
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetCriticalDamage() int64 {
+	if x != nil {
+		return x.CriticalDamage
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetSubsystems() []*SubsystemReport {
+	if x != nil {
+		return x.Subsystems
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetLifeSupportReserve() *ShipStore {
+	if x != nil {
+		return x.LifeSupportReserve
+	}
+	return nil
+}
+
+func (x *GetShipStatusResponse) GetLifeSupportCountdown() int64 {
+	if x != nil && x.LifeSupportCountdown != nil {
+		return *x.LifeSupportCountdown
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetWarpRange() int32 {
+	if x != nil {
+		return x.WarpRange
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetSensorRange() int32 {
+	if x != nil {
+		return x.SensorRange
+	}
+	return 0
+}
+
+func (x *GetShipStatusResponse) GetTowPartner() string {
+	if x != nil {
+		return x.TowPartner
+	}
+	return ""
+}
+
+type DockShipRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName   string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId    string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Installation *Position              `protobuf:"bytes,4,opt,name=installation,proto3" json:"installation,omitempty"`
+	// Specify either an installation or the canonical name of a Flagship.
+	FlagshipName  string `protobuf:"bytes,5,opt,name=flagship_name,json=flagshipName,proto3" json:"flagship_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DockShipRequest) Reset() {
+	*x = DockShipRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DockShipRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DockShipRequest) ProtoMessage() {}
+
+func (x *DockShipRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DockShipRequest.ProtoReflect.Descriptor instead.
+func (*DockShipRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *DockShipRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *DockShipRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *DockShipRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *DockShipRequest) GetInstallation() *Position {
+	if x != nil {
+		return x.Installation
+	}
+	return nil
+}
+
+func (x *DockShipRequest) GetFlagshipName() string {
+	if x != nil {
+		return x.FlagshipName
+	}
+	return ""
+}
+
+type DockShipResponse struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick            int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Installation             *Position              `protobuf:"bytes,2,opt,name=installation,proto3" json:"installation,omitempty"`
+	ShipEnergyReceived       int64                  `protobuf:"varint,3,opt,name=ship_energy_received,json=shipEnergyReceived,proto3" json:"ship_energy_received,omitempty"`
+	ShieldEnergyReceived     int64                  `protobuf:"varint,4,opt,name=shield_energy_received,json=shieldEnergyReceived,proto3" json:"shield_energy_received,omitempty"`
+	TorpedoesReceived        int64                  `protobuf:"varint,5,opt,name=torpedoes_received,json=torpedoesReceived,proto3" json:"torpedoes_received,omitempty"`
+	MinesReceived            int64                  `protobuf:"varint,6,opt,name=mines_received,json=minesReceived,proto3" json:"mines_received,omitempty"`
+	ReserveTorpedoesReceived int64                  `protobuf:"varint,7,opt,name=reserve_torpedoes_received,json=reserveTorpedoesReceived,proto3" json:"reserve_torpedoes_received,omitempty"`
+	ReserveMinesReceived     int64                  `protobuf:"varint,8,opt,name=reserve_mines_received,json=reserveMinesReceived,proto3" json:"reserve_mines_received,omitempty"`
+	FlagshipName             string                 `protobuf:"bytes,9,opt,name=flagship_name,json=flagshipName,proto3" json:"flagship_name,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *DockShipResponse) Reset() {
+	*x = DockShipResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DockShipResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DockShipResponse) ProtoMessage() {}
+
+func (x *DockShipResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DockShipResponse.ProtoReflect.Descriptor instead.
+func (*DockShipResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *DockShipResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetInstallation() *Position {
+	if x != nil {
+		return x.Installation
+	}
+	return nil
+}
+
+func (x *DockShipResponse) GetShipEnergyReceived() int64 {
+	if x != nil {
+		return x.ShipEnergyReceived
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetShieldEnergyReceived() int64 {
+	if x != nil {
+		return x.ShieldEnergyReceived
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetTorpedoesReceived() int64 {
+	if x != nil {
+		return x.TorpedoesReceived
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetMinesReceived() int64 {
+	if x != nil {
+		return x.MinesReceived
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetReserveTorpedoesReceived() int64 {
+	if x != nil {
+		return x.ReserveTorpedoesReceived
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetReserveMinesReceived() int64 {
+	if x != nil {
+		return x.ReserveMinesReceived
+	}
+	return 0
+}
+
+func (x *DockShipResponse) GetFlagshipName() string {
+	if x != nil {
+		return x.FlagshipName
+	}
+	return ""
+}
+
+type DockFailure struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        DockFailure_Reason     `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.DockFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DockFailure) Reset() {
+	*x = DockFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DockFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DockFailure) ProtoMessage() {}
+
+func (x *DockFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DockFailure.ProtoReflect.Descriptor instead.
+func (*DockFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *DockFailure) GetReason() DockFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return DockFailure_UNKNOWN
+}
+
+type TransferEnergyRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	SessionId         string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName        string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId         string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	RecipientShipName string                 `protobuf:"bytes,4,opt,name=recipient_ship_name,json=recipientShipName,proto3" json:"recipient_ship_name,omitempty"`
+	EnergyRequested   int64                  `protobuf:"varint,5,opt,name=energy_requested,json=energyRequested,proto3" json:"energy_requested,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *TransferEnergyRequest) Reset() {
+	*x = TransferEnergyRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TransferEnergyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TransferEnergyRequest) ProtoMessage() {}
+
+func (x *TransferEnergyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TransferEnergyRequest.ProtoReflect.Descriptor instead.
+func (*TransferEnergyRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *TransferEnergyRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *TransferEnergyRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *TransferEnergyRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *TransferEnergyRequest) GetRecipientShipName() string {
+	if x != nil {
+		return x.RecipientShipName
+	}
+	return ""
+}
+
+func (x *TransferEnergyRequest) GetEnergyRequested() int64 {
+	if x != nil {
+		return x.EnergyRequested
+	}
+	return 0
+}
+
+type TransferEnergyResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick  int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	EnergyDebited  int64                  `protobuf:"varint,2,opt,name=energy_debited,json=energyDebited,proto3" json:"energy_debited,omitempty"`
+	EnergyReceived int64                  `protobuf:"varint,3,opt,name=energy_received,json=energyReceived,proto3" json:"energy_received,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TransferEnergyResponse) Reset() {
+	*x = TransferEnergyResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TransferEnergyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TransferEnergyResponse) ProtoMessage() {}
+
+func (x *TransferEnergyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TransferEnergyResponse.ProtoReflect.Descriptor instead.
+func (*TransferEnergyResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *TransferEnergyResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *TransferEnergyResponse) GetEnergyDebited() int64 {
+	if x != nil {
+		return x.EnergyDebited
+	}
+	return 0
+}
+
+func (x *TransferEnergyResponse) GetEnergyReceived() int64 {
+	if x != nil {
+		return x.EnergyReceived
+	}
+	return 0
+}
+
+type TransferEnergyFailure struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Reason        TransferEnergyFailure_Reason `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.TransferEnergyFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TransferEnergyFailure) Reset() {
+	*x = TransferEnergyFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TransferEnergyFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TransferEnergyFailure) ProtoMessage() {}
+
+func (x *TransferEnergyFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TransferEnergyFailure.ProtoReflect.Descriptor instead.
+func (*TransferEnergyFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *TransferEnergyFailure) GetReason() TransferEnergyFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return TransferEnergyFailure_UNKNOWN
+}
+
+type FirePhaserRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId  string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Types that are valid to be assigned to Target:
+	//
+	//	*FirePhaserRequest_ShipName
+	//	*FirePhaserRequest_Position
+	Target        isFirePhaserRequest_Target `protobuf_oneof:"target"`
+	Energy        *int32                     `protobuf:"varint,6,opt,name=energy,proto3,oneof" json:"energy,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FirePhaserRequest) Reset() {
+	*x = FirePhaserRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirePhaserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirePhaserRequest) ProtoMessage() {}
+
+func (x *FirePhaserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirePhaserRequest.ProtoReflect.Descriptor instead.
+func (*FirePhaserRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *FirePhaserRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *FirePhaserRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *FirePhaserRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *FirePhaserRequest) GetTarget() isFirePhaserRequest_Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *FirePhaserRequest) GetShipName() string {
+	if x != nil {
+		if x, ok := x.Target.(*FirePhaserRequest_ShipName); ok {
+			return x.ShipName
+		}
+	}
+	return ""
+}
+
+func (x *FirePhaserRequest) GetPosition() *Position {
+	if x != nil {
+		if x, ok := x.Target.(*FirePhaserRequest_Position); ok {
+			return x.Position
+		}
+	}
+	return nil
+}
+
+func (x *FirePhaserRequest) GetEnergy() int32 {
+	if x != nil && x.Energy != nil {
+		return *x.Energy
+	}
+	return 0
+}
+
+type isFirePhaserRequest_Target interface {
+	isFirePhaserRequest_Target()
+}
+
+type FirePhaserRequest_ShipName struct {
+	ShipName string `protobuf:"bytes,4,opt,name=ship_name,json=shipName,proto3,oneof"`
+}
+
+type FirePhaserRequest_Position struct {
+	Position *Position `protobuf:"bytes,5,opt,name=position,proto3,oneof"`
+}
+
+func (*FirePhaserRequest_ShipName) isFirePhaserRequest_Target() {}
+
+func (*FirePhaserRequest_Position) isFirePhaserRequest_Target() {}
+
+type FirePhaserResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Event         *CombatEvent           `protobuf:"bytes,1,opt,name=event,proto3" json:"event,omitempty"`
+	EnergyDebited int64                  `protobuf:"varint,2,opt,name=energy_debited,json=energyDebited,proto3" json:"energy_debited,omitempty"`
+	BankReadyTick int64                  `protobuf:"varint,3,opt,name=bank_ready_tick,json=bankReadyTick,proto3" json:"bank_ready_tick,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FirePhaserResponse) Reset() {
+	*x = FirePhaserResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirePhaserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirePhaserResponse) ProtoMessage() {}
+
+func (x *FirePhaserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirePhaserResponse.ProtoReflect.Descriptor instead.
+func (*FirePhaserResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *FirePhaserResponse) GetEvent() *CombatEvent {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+func (x *FirePhaserResponse) GetEnergyDebited() int64 {
+	if x != nil {
+		return x.EnergyDebited
+	}
+	return 0
+}
+
+func (x *FirePhaserResponse) GetBankReadyTick() int64 {
+	if x != nil {
+		return x.BankReadyTick
+	}
+	return 0
+}
+
+type PhaserFailure struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        PhaserFailure_Reason   `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.PhaserFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PhaserFailure) Reset() {
+	*x = PhaserFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PhaserFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PhaserFailure) ProtoMessage() {}
+
+func (x *PhaserFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PhaserFailure.ProtoReflect.Descriptor instead.
+func (*PhaserFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *PhaserFailure) GetReason() PhaserFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return PhaserFailure_UNKNOWN
+}
+
+type CombatParticipant struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShipName      string                 `protobuf:"bytes,1,opt,name=ship_name,json=shipName,proto3" json:"ship_name,omitempty"`
+	Position      *Position              `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CombatParticipant) Reset() {
+	*x = CombatParticipant{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CombatParticipant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CombatParticipant) ProtoMessage() {}
+
+func (x *CombatParticipant) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CombatParticipant.ProtoReflect.Descriptor instead.
+func (*CombatParticipant) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *CombatParticipant) GetShipName() string {
+	if x != nil {
+		return x.ShipName
+	}
+	return ""
+}
+
+func (x *CombatParticipant) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+type CombatEvent struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	Id                      uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Tick                    int64                  `protobuf:"varint,2,opt,name=tick,proto3" json:"tick,omitempty"`
+	Weapon                  CombatEvent_Weapon     `protobuf:"varint,3,opt,name=weapon,proto3,enum=cyclops.session.v1.CombatEvent_Weapon" json:"weapon,omitempty"`
+	Attacker                *CombatParticipant     `protobuf:"bytes,4,opt,name=attacker,proto3" json:"attacker,omitempty"`
+	Target                  *CombatParticipant     `protobuf:"bytes,5,opt,name=target,proto3" json:"target,omitempty"`
+	Hit                     bool                   `protobuf:"varint,6,opt,name=hit,proto3" json:"hit,omitempty"`
+	HullDamage              *int64                 `protobuf:"varint,7,opt,name=hull_damage,json=hullDamage,proto3,oneof" json:"hull_damage,omitempty"`
+	ShieldEnergyLost        *int64                 `protobuf:"varint,8,opt,name=shield_energy_lost,json=shieldEnergyLost,proto3,oneof" json:"shield_energy_lost,omitempty"`
+	ShieldFractionRemaining *float64               `protobuf:"fixed64,9,opt,name=shield_fraction_remaining,json=shieldFractionRemaining,proto3,oneof" json:"shield_fraction_remaining,omitempty"`
+	TargetDestroyed         *bool                  `protobuf:"varint,10,opt,name=target_destroyed,json=targetDestroyed,proto3,oneof" json:"target_destroyed,omitempty"`
+	Outcome                 CombatEvent_Outcome    `protobuf:"varint,11,opt,name=outcome,proto3,enum=cyclops.session.v1.CombatEvent_Outcome" json:"outcome,omitempty"`
+	Impact                  *Position              `protobuf:"bytes,12,opt,name=impact,proto3" json:"impact,omitempty"`
+	IncomingBearing         Heading                `protobuf:"varint,13,opt,name=incoming_bearing,json=incomingBearing,proto3,enum=cyclops.session.v1.Heading" json:"incoming_bearing,omitempty"`
+	IncomingRange           int32                  `protobuf:"varint,14,opt,name=incoming_range,json=incomingRange,proto3" json:"incoming_range,omitempty"`
+	Installation            *InstallationDefense   `protobuf:"bytes,15,opt,name=installation,proto3" json:"installation,omitempty"`
+	ShutdownSeconds         *int64                 `protobuf:"varint,16,opt,name=shutdown_seconds,json=shutdownSeconds,proto3,oneof" json:"shutdown_seconds,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *CombatEvent) Reset() {
+	*x = CombatEvent{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CombatEvent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CombatEvent) ProtoMessage() {}
+
+func (x *CombatEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CombatEvent.ProtoReflect.Descriptor instead.
+func (*CombatEvent) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *CombatEvent) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *CombatEvent) GetTick() int64 {
+	if x != nil {
+		return x.Tick
+	}
+	return 0
+}
+
+func (x *CombatEvent) GetWeapon() CombatEvent_Weapon {
+	if x != nil {
+		return x.Weapon
+	}
+	return CombatEvent_UNSPECIFIED
+}
+
+func (x *CombatEvent) GetAttacker() *CombatParticipant {
+	if x != nil {
+		return x.Attacker
+	}
+	return nil
+}
+
+func (x *CombatEvent) GetTarget() *CombatParticipant {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *CombatEvent) GetHit() bool {
+	if x != nil {
+		return x.Hit
+	}
+	return false
+}
+
+func (x *CombatEvent) GetHullDamage() int64 {
+	if x != nil && x.HullDamage != nil {
+		return *x.HullDamage
+	}
+	return 0
+}
+
+func (x *CombatEvent) GetShieldEnergyLost() int64 {
+	if x != nil && x.ShieldEnergyLost != nil {
+		return *x.ShieldEnergyLost
+	}
+	return 0
+}
+
+func (x *CombatEvent) GetShieldFractionRemaining() float64 {
+	if x != nil && x.ShieldFractionRemaining != nil {
+		return *x.ShieldFractionRemaining
+	}
+	return 0
+}
+
+func (x *CombatEvent) GetTargetDestroyed() bool {
+	if x != nil && x.TargetDestroyed != nil {
+		return *x.TargetDestroyed
+	}
+	return false
+}
+
+func (x *CombatEvent) GetOutcome() CombatEvent_Outcome {
+	if x != nil {
+		return x.Outcome
+	}
+	return CombatEvent_UNSPECIFIED_OUTCOME
+}
+
+func (x *CombatEvent) GetImpact() *Position {
+	if x != nil {
+		return x.Impact
+	}
+	return nil
+}
+
+func (x *CombatEvent) GetIncomingBearing() Heading {
+	if x != nil {
+		return x.IncomingBearing
+	}
+	return Heading_HEADING_UNSPECIFIED
+}
+
+func (x *CombatEvent) GetIncomingRange() int32 {
+	if x != nil {
+		return x.IncomingRange
+	}
+	return 0
+}
+
+func (x *CombatEvent) GetInstallation() *InstallationDefense {
+	if x != nil {
+		return x.Installation
+	}
+	return nil
+}
+
+func (x *CombatEvent) GetShutdownSeconds() int64 {
+	if x != nil && x.ShutdownSeconds != nil {
+		return *x.ShutdownSeconds
+	}
+	return 0
+}
+
+type ListCombatEventsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	AfterId       uint64                 `protobuf:"varint,3,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCombatEventsRequest) Reset() {
+	*x = ListCombatEventsRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCombatEventsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCombatEventsRequest) ProtoMessage() {}
+
+func (x *ListCombatEventsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCombatEventsRequest.ProtoReflect.Descriptor instead.
+func (*ListCombatEventsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ListCombatEventsRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ListCombatEventsRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *ListCombatEventsRequest) GetAfterId() uint64 {
+	if x != nil {
+		return x.AfterId
+	}
+	return 0
+}
+
+type ListCombatEventsResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Events          []*CombatEvent         `protobuf:"bytes,1,rep,name=events,proto3" json:"events,omitempty"`
+	ShutdownSeconds *int64                 `protobuf:"varint,4,opt,name=shutdown_seconds,json=shutdownSeconds,proto3,oneof" json:"shutdown_seconds,omitempty"`
+	LatestId        uint64                 `protobuf:"varint,2,opt,name=latest_id,json=latestId,proto3" json:"latest_id,omitempty"`
+	// True when events after the cursor are older than the retained history.
+	HistoryTruncated bool `protobuf:"varint,3,opt,name=history_truncated,json=historyTruncated,proto3" json:"history_truncated,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListCombatEventsResponse) Reset() {
+	*x = ListCombatEventsResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCombatEventsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCombatEventsResponse) ProtoMessage() {}
+
+func (x *ListCombatEventsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCombatEventsResponse.ProtoReflect.Descriptor instead.
+func (*ListCombatEventsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ListCombatEventsResponse) GetEvents() []*CombatEvent {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+func (x *ListCombatEventsResponse) GetShutdownSeconds() int64 {
+	if x != nil && x.ShutdownSeconds != nil {
+		return *x.ShutdownSeconds
+	}
+	return 0
+}
+
+func (x *ListCombatEventsResponse) GetLatestId() uint64 {
+	if x != nil {
+		return x.LatestId
+	}
+	return 0
+}
+
+func (x *ListCombatEventsResponse) GetHistoryTruncated() bool {
+	if x != nil {
+		return x.HistoryTruncated
+	}
+	return false
+}
+
+type QuitFailure struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        QuitFailure_Reason     `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.QuitFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuitFailure) Reset() {
+	*x = QuitFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuitFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuitFailure) ProtoMessage() {}
+
+func (x *QuitFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuitFailure.ProtoReflect.Descriptor instead.
+func (*QuitFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *QuitFailure) GetReason() QuitFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return QuitFailure_UNKNOWN
+}
+
+type ShieldRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId  string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Action     ShieldRequest_Action   `protobuf:"varint,4,opt,name=action,proto3,enum=cyclops.session.v1.ShieldRequest_Action" json:"action,omitempty"`
+	// Positive transfers to shields. Negative transfers to ship energy.
+	Units         int32 `protobuf:"varint,5,opt,name=units,proto3" json:"units,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShieldRequest) Reset() {
+	*x = ShieldRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShieldRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShieldRequest) ProtoMessage() {}
+
+func (x *ShieldRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShieldRequest.ProtoReflect.Descriptor instead.
+func (*ShieldRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *ShieldRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ShieldRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *ShieldRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *ShieldRequest) GetAction() ShieldRequest_Action {
+	if x != nil {
+		return x.Action
+	}
+	return ShieldRequest_UNSPECIFIED
+}
+
+func (x *ShieldRequest) GetUnits() int32 {
+	if x != nil {
+		return x.Units
+	}
+	return 0
+}
+
+type ShieldResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick    int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Raised           bool                   `protobuf:"varint,2,opt,name=raised,proto3" json:"raised,omitempty"`
+	ShipEnergy       int64                  `protobuf:"varint,3,opt,name=ship_energy,json=shipEnergy,proto3" json:"ship_energy,omitempty"`
+	ShieldEnergy     int64                  `protobuf:"varint,4,opt,name=shield_energy,json=shieldEnergy,proto3" json:"shield_energy,omitempty"`
+	EnergyDebited    int64                  `protobuf:"varint,5,opt,name=energy_debited,json=energyDebited,proto3" json:"energy_debited,omitempty"`
+	UnitsTransferred int64                  `protobuf:"varint,6,opt,name=units_transferred,json=unitsTransferred,proto3" json:"units_transferred,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ShieldResponse) Reset() {
+	*x = ShieldResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShieldResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShieldResponse) ProtoMessage() {}
+
+func (x *ShieldResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShieldResponse.ProtoReflect.Descriptor instead.
+func (*ShieldResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ShieldResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *ShieldResponse) GetRaised() bool {
+	if x != nil {
+		return x.Raised
+	}
+	return false
+}
+
+func (x *ShieldResponse) GetShipEnergy() int64 {
+	if x != nil {
+		return x.ShipEnergy
+	}
+	return 0
+}
+
+func (x *ShieldResponse) GetShieldEnergy() int64 {
+	if x != nil {
+		return x.ShieldEnergy
+	}
+	return 0
+}
+
+func (x *ShieldResponse) GetEnergyDebited() int64 {
+	if x != nil {
+		return x.EnergyDebited
+	}
+	return 0
+}
+
+func (x *ShieldResponse) GetUnitsTransferred() int64 {
+	if x != nil {
+		return x.UnitsTransferred
+	}
+	return 0
+}
+
+type TorpedoRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId  string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// One coordinate per round, in launch order.
+	Targets       []*Position `protobuf:"bytes,4,rep,name=targets,proto3" json:"targets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TorpedoRequest) Reset() {
+	*x = TorpedoRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TorpedoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TorpedoRequest) ProtoMessage() {}
+
+func (x *TorpedoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TorpedoRequest.ProtoReflect.Descriptor instead.
+func (*TorpedoRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *TorpedoRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *TorpedoRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *TorpedoRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *TorpedoRequest) GetTargets() []*Position {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+type TorpedoResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Launched            int32                  `protobuf:"varint,1,opt,name=launched,proto3" json:"launched,omitempty"`
+	RemainingAmmunition int32                  `protobuf:"varint,2,opt,name=remaining_ammunition,json=remainingAmmunition,proto3" json:"remaining_ammunition,omitempty"`
+	CompletedTick       int64                  `protobuf:"varint,3,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Misfired            bool                   `protobuf:"varint,4,opt,name=misfired,proto3" json:"misfired,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *TorpedoResponse) Reset() {
+	*x = TorpedoResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TorpedoResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TorpedoResponse) ProtoMessage() {}
+
+func (x *TorpedoResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TorpedoResponse.ProtoReflect.Descriptor instead.
+func (*TorpedoResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *TorpedoResponse) GetLaunched() int32 {
+	if x != nil {
+		return x.Launched
+	}
+	return 0
+}
+
+func (x *TorpedoResponse) GetRemainingAmmunition() int32 {
+	if x != nil {
+		return x.RemainingAmmunition
+	}
+	return 0
+}
+
+func (x *TorpedoResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *TorpedoResponse) GetMisfired() bool {
+	if x != nil {
+		return x.Misfired
+	}
+	return false
+}
+
+type WeaponOrderFailure struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Reason        WeaponOrderFailure_Reason `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.WeaponOrderFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WeaponOrderFailure) Reset() {
+	*x = WeaponOrderFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WeaponOrderFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WeaponOrderFailure) ProtoMessage() {}
+
+func (x *WeaponOrderFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WeaponOrderFailure.ProtoReflect.Descriptor instead.
+func (*WeaponOrderFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *WeaponOrderFailure) GetReason() WeaponOrderFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return WeaponOrderFailure_UNKNOWN
+}
+
+type DropMineRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId     string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Destination   *Position              `protobuf:"bytes,4,opt,name=destination,proto3" json:"destination,omitempty"`
+	Relative      bool                   `protobuf:"varint,5,opt,name=relative,proto3" json:"relative,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DropMineRequest) Reset() {
+	*x = DropMineRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DropMineRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DropMineRequest) ProtoMessage() {}
+
+func (x *DropMineRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DropMineRequest.ProtoReflect.Descriptor instead.
+func (*DropMineRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *DropMineRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *DropMineRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *DropMineRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *DropMineRequest) GetDestination() *Position {
+	if x != nil {
+		return x.Destination
+	}
+	return nil
+}
+
+func (x *DropMineRequest) GetRelative() bool {
+	if x != nil {
+		return x.Relative
+	}
+	return false
+}
+
+type DropMineResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick  int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Position       *Position              `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
+	MinePosition   *Position              `protobuf:"bytes,3,opt,name=mine_position,json=minePosition,proto3" json:"mine_position,omitempty"` // Absent if the move did not leave a mine.
+	RemainingMines int32                  `protobuf:"varint,4,opt,name=remaining_mines,json=remainingMines,proto3" json:"remaining_mines,omitempty"`
+	Destroyed      bool                   `protobuf:"varint,5,opt,name=destroyed,proto3" json:"destroyed,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *DropMineResponse) Reset() {
+	*x = DropMineResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DropMineResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DropMineResponse) ProtoMessage() {}
+
+func (x *DropMineResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DropMineResponse.ProtoReflect.Descriptor instead.
+func (*DropMineResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *DropMineResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *DropMineResponse) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *DropMineResponse) GetMinePosition() *Position {
+	if x != nil {
+		return x.MinePosition
+	}
+	return nil
+}
+
+func (x *DropMineResponse) GetRemainingMines() int32 {
+	if x != nil {
+		return x.RemainingMines
+	}
+	return 0
+}
+
+func (x *DropMineResponse) GetDestroyed() bool {
+	if x != nil {
+		return x.Destroyed
+	}
+	return false
+}
+
+type GetCombatScoresRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCombatScoresRequest) Reset() {
+	*x = GetCombatScoresRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCombatScoresRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCombatScoresRequest) ProtoMessage() {}
+
+func (x *GetCombatScoresRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCombatScoresRequest.ProtoReflect.Descriptor instead.
+func (*GetCombatScoresRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *GetCombatScoresRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+type GetCombatScoresResponse struct {
+	state         protoimpl.MessageState            `protogen:"open.v1"`
+	Players       []*GetCombatScoresResponse_Player `protobuf:"bytes,1,rep,name=players,proto3" json:"players,omitempty"`
+	Federation    *GetCombatScoresResponse_Total    `protobuf:"bytes,2,opt,name=federation,proto3" json:"federation,omitempty"`
+	Empire        *GetCombatScoresResponse_Total    `protobuf:"bytes,3,opt,name=empire,proto3" json:"empire,omitempty"`
+	Acheron       *GetCombatScoresResponse_Total    `protobuf:"bytes,4,opt,name=acheron,proto3" json:"acheron,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCombatScoresResponse) Reset() {
+	*x = GetCombatScoresResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCombatScoresResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCombatScoresResponse) ProtoMessage() {}
+
+func (x *GetCombatScoresResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCombatScoresResponse.ProtoReflect.Descriptor instead.
+func (*GetCombatScoresResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *GetCombatScoresResponse) GetPlayers() []*GetCombatScoresResponse_Player {
+	if x != nil {
+		return x.Players
+	}
+	return nil
+}
+
+func (x *GetCombatScoresResponse) GetFederation() *GetCombatScoresResponse_Total {
+	if x != nil {
+		return x.Federation
+	}
+	return nil
+}
+
+func (x *GetCombatScoresResponse) GetEmpire() *GetCombatScoresResponse_Total {
+	if x != nil {
+		return x.Empire
+	}
+	return nil
+}
+
+func (x *GetCombatScoresResponse) GetAcheron() *GetCombatScoresResponse_Total {
+	if x != nil {
+		return x.Acheron
+	}
+	return nil
+}
+
+type PlanetActionRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	SessionId     string                     `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                     `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId     string                     `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Action        PlanetActionRequest_Action `protobuf:"varint,4,opt,name=action,proto3,enum=cyclops.session.v1.PlanetActionRequest_Action" json:"action,omitempty"`
+	Planet        *Position                  `protobuf:"bytes,5,opt,name=planet,proto3" json:"planet,omitempty"`
+	Relative      bool                       `protobuf:"varint,6,opt,name=relative,proto3" json:"relative,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanetActionRequest) Reset() {
+	*x = PlanetActionRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanetActionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanetActionRequest) ProtoMessage() {}
+
+func (x *PlanetActionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanetActionRequest.ProtoReflect.Descriptor instead.
+func (*PlanetActionRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *PlanetActionRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *PlanetActionRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *PlanetActionRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *PlanetActionRequest) GetAction() PlanetActionRequest_Action {
+	if x != nil {
+		return x.Action
+	}
+	return PlanetActionRequest_UNSPECIFIED
+}
+
+func (x *PlanetActionRequest) GetPlanet() *Position {
+	if x != nil {
+		return x.Planet
+	}
+	return nil
+}
+
+func (x *PlanetActionRequest) GetRelative() bool {
+	if x != nil {
+		return x.Relative
+	}
+	return false
+}
+
+type PlanetActionResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick       int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Position            *Position              `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
+	Owner               Side                   `protobuf:"varint,3,opt,name=owner,proto3,enum=cyclops.session.v1.Side" json:"owner,omitempty"`
+	Builds              int32                  `protobuf:"varint,4,opt,name=builds,proto3" json:"builds,omitempty"`
+	Starbase            bool                   `protobuf:"varint,5,opt,name=starbase,proto3" json:"starbase,omitempty"`
+	DeviceDiscovered    bool                   `protobuf:"varint,6,opt,name=device_discovered,json=deviceDiscovered,proto3" json:"device_discovered,omitempty"` // Private to the captor.
+	ShipDestroyed       bool                   `protobuf:"varint,7,opt,name=ship_destroyed,json=shipDestroyed,proto3" json:"ship_destroyed,omitempty"`
+	EnergyDebited       int64                  `protobuf:"varint,8,opt,name=energy_debited,json=energyDebited,proto3" json:"energy_debited,omitempty"`
+	PointsAwardedTenths int64                  `protobuf:"varint,9,opt,name=points_awarded_tenths,json=pointsAwardedTenths,proto3" json:"points_awarded_tenths,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *PlanetActionResponse) Reset() {
+	*x = PlanetActionResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanetActionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanetActionResponse) ProtoMessage() {}
+
+func (x *PlanetActionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanetActionResponse.ProtoReflect.Descriptor instead.
+func (*PlanetActionResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *PlanetActionResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *PlanetActionResponse) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *PlanetActionResponse) GetOwner() Side {
+	if x != nil {
+		return x.Owner
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *PlanetActionResponse) GetBuilds() int32 {
+	if x != nil {
+		return x.Builds
+	}
+	return 0
+}
+
+func (x *PlanetActionResponse) GetStarbase() bool {
+	if x != nil {
+		return x.Starbase
+	}
+	return false
+}
+
+func (x *PlanetActionResponse) GetDeviceDiscovered() bool {
+	if x != nil {
+		return x.DeviceDiscovered
+	}
+	return false
+}
+
+func (x *PlanetActionResponse) GetShipDestroyed() bool {
+	if x != nil {
+		return x.ShipDestroyed
+	}
+	return false
+}
+
+func (x *PlanetActionResponse) GetEnergyDebited() int64 {
+	if x != nil {
+		return x.EnergyDebited
+	}
+	return 0
+}
+
+func (x *PlanetActionResponse) GetPointsAwardedTenths() int64 {
+	if x != nil {
+		return x.PointsAwardedTenths
+	}
+	return 0
+}
+
+type InstallationDefense struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Position      *Position              `protobuf:"bytes,1,opt,name=position,proto3" json:"position,omitempty"`
+	Side          Side                   `protobuf:"varint,2,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"` // Unspecified for a neutral planet.
+	Builds        int32                  `protobuf:"varint,3,opt,name=builds,proto3" json:"builds,omitempty"`
+	Starbase      bool                   `protobuf:"varint,4,opt,name=starbase,proto3" json:"starbase,omitempty"`
+	Power         int64                  `protobuf:"varint,5,opt,name=power,proto3" json:"power,omitempty"`
+	FinalShot     bool                   `protobuf:"varint,6,opt,name=final_shot,json=finalShot,proto3" json:"final_shot,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InstallationDefense) Reset() {
+	*x = InstallationDefense{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InstallationDefense) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InstallationDefense) ProtoMessage() {}
+
+func (x *InstallationDefense) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InstallationDefense.ProtoReflect.Descriptor instead.
+func (*InstallationDefense) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *InstallationDefense) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *InstallationDefense) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *InstallationDefense) GetBuilds() int32 {
+	if x != nil {
+		return x.Builds
+	}
+	return 0
+}
+
+func (x *InstallationDefense) GetStarbase() bool {
+	if x != nil {
+		return x.Starbase
+	}
+	return false
+}
+
+func (x *InstallationDefense) GetPower() int64 {
+	if x != nil {
+		return x.Power
+	}
+	return 0
+}
+
+func (x *InstallationDefense) GetFinalShot() bool {
+	if x != nil {
+		return x.FinalShot
+	}
+	return false
+}
+
+type RadioRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId     string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Action        RadioRequest_Action    `protobuf:"varint,4,opt,name=action,proto3,enum=cyclops.session.v1.RadioRequest_Action" json:"action,omitempty"`
+	Recipients    []string               `protobuf:"bytes,5,rep,name=recipients,proto3" json:"recipients,omitempty"`
+	Message       string                 `protobuf:"bytes,6,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RadioRequest) Reset() {
+	*x = RadioRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RadioRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RadioRequest) ProtoMessage() {}
+
+func (x *RadioRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RadioRequest.ProtoReflect.Descriptor instead.
+func (*RadioRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *RadioRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *RadioRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *RadioRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *RadioRequest) GetAction() RadioRequest_Action {
+	if x != nil {
+		return x.Action
+	}
+	return RadioRequest_UNSPECIFIED
+}
+
+func (x *RadioRequest) GetRecipients() []string {
+	if x != nil {
+		return x.Recipients
+	}
+	return nil
+}
+
+func (x *RadioRequest) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type RadioResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	Result        RadioResponse_Result   `protobuf:"varint,2,opt,name=result,proto3,enum=cyclops.session.v1.RadioResponse_Result" json:"result,omitempty"`
+	RadioEnabled  bool                   `protobuf:"varint,3,opt,name=radio_enabled,json=radioEnabled,proto3" json:"radio_enabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RadioResponse) Reset() {
+	*x = RadioResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RadioResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RadioResponse) ProtoMessage() {}
+
+func (x *RadioResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RadioResponse.ProtoReflect.Descriptor instead.
+func (*RadioResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *RadioResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *RadioResponse) GetResult() RadioResponse_Result {
+	if x != nil {
+		return x.Result
+	}
+	return RadioResponse_UNSPECIFIED
+}
+
+func (x *RadioResponse) GetRadioEnabled() bool {
+	if x != nil {
+		return x.RadioEnabled
+	}
+	return false
+}
+
+type WatchRadioRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName    string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchRadioRequest) Reset() {
+	*x = WatchRadioRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchRadioRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchRadioRequest) ProtoMessage() {}
+
+func (x *WatchRadioRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchRadioRequest.ProtoReflect.Descriptor instead.
+func (*WatchRadioRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *WatchRadioRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *WatchRadioRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+type DistressReport struct {
+	state            protoimpl.MessageState    `protogen:"open.v1"`
+	Position         *Position                 `protobuf:"bytes,1,opt,name=position,proto3" json:"position,omitempty"`
+	Energy           *ShipStore                `protobuf:"bytes,2,opt,name=energy,proto3" json:"energy,omitempty"`
+	HullDamage       int64                     `protobuf:"varint,3,opt,name=hull_damage,json=hullDamage,proto3" json:"hull_damage,omitempty"`
+	HullCapacity     int64                     `protobuf:"varint,4,opt,name=hull_capacity,json=hullCapacity,proto3" json:"hull_capacity,omitempty"`
+	ShieldFraction   float64                   `protobuf:"fixed64,5,opt,name=shield_fraction,json=shieldFraction,proto3" json:"shield_fraction,omitempty"`
+	ShieldsRaised    bool                      `protobuf:"varint,6,opt,name=shields_raised,json=shieldsRaised,proto3" json:"shields_raised,omitempty"`
+	WarpCondition    SubsystemReport_Condition `protobuf:"varint,7,opt,name=warp_condition,json=warpCondition,proto3,enum=cyclops.session.v1.SubsystemReport_Condition" json:"warp_condition,omitempty"`
+	LifeSupportTicks *int64                    `protobuf:"varint,8,opt,name=life_support_ticks,json=lifeSupportTicks,proto3,oneof" json:"life_support_ticks,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DistressReport) Reset() {
+	*x = DistressReport{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DistressReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DistressReport) ProtoMessage() {}
+
+func (x *DistressReport) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DistressReport.ProtoReflect.Descriptor instead.
+func (*DistressReport) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *DistressReport) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *DistressReport) GetEnergy() *ShipStore {
+	if x != nil {
+		return x.Energy
+	}
+	return nil
+}
+
+func (x *DistressReport) GetHullDamage() int64 {
+	if x != nil {
+		return x.HullDamage
+	}
+	return 0
+}
+
+func (x *DistressReport) GetHullCapacity() int64 {
+	if x != nil {
+		return x.HullCapacity
+	}
+	return 0
+}
+
+func (x *DistressReport) GetShieldFraction() float64 {
+	if x != nil {
+		return x.ShieldFraction
+	}
+	return 0
+}
+
+func (x *DistressReport) GetShieldsRaised() bool {
+	if x != nil {
+		return x.ShieldsRaised
+	}
+	return false
+}
+
+func (x *DistressReport) GetWarpCondition() SubsystemReport_Condition {
+	if x != nil {
+		return x.WarpCondition
+	}
+	return SubsystemReport_UNKNOWN
+}
+
+func (x *DistressReport) GetLifeSupportTicks() int64 {
+	if x != nil && x.LifeSupportTicks != nil {
+		return *x.LifeSupportTicks
+	}
+	return 0
+}
+
+type RadioEvent struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Kind           RadioEvent_Kind        `protobuf:"varint,1,opt,name=kind,proto3,enum=cyclops.session.v1.RadioEvent_Kind" json:"kind,omitempty"`
+	Id             uint64                 `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
+	Tick           int64                  `protobuf:"varint,3,opt,name=tick,proto3" json:"tick,omitempty"`
+	SenderShipName string                 `protobuf:"bytes,4,opt,name=sender_ship_name,json=senderShipName,proto3" json:"sender_ship_name,omitempty"`
+	Message        string                 `protobuf:"bytes,5,opt,name=message,proto3" json:"message,omitempty"`
+	Distress       *DistressReport        `protobuf:"bytes,6,opt,name=distress,proto3" json:"distress,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RadioEvent) Reset() {
+	*x = RadioEvent{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RadioEvent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RadioEvent) ProtoMessage() {}
+
+func (x *RadioEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RadioEvent.ProtoReflect.Descriptor instead.
+func (*RadioEvent) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *RadioEvent) GetKind() RadioEvent_Kind {
+	if x != nil {
+		return x.Kind
+	}
+	return RadioEvent_UNKNOWN
+}
+
+func (x *RadioEvent) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *RadioEvent) GetTick() int64 {
+	if x != nil {
+		return x.Tick
+	}
+	return 0
+}
+
+func (x *RadioEvent) GetSenderShipName() string {
+	if x != nil {
+		return x.SenderShipName
+	}
+	return ""
+}
+
+func (x *RadioEvent) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *RadioEvent) GetDistress() *DistressReport {
+	if x != nil {
+		return x.Distress
+	}
+	return nil
+}
+
+type TeamIntelligenceRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	// Omit sections to list planets, starbases, and friendly ships.
+	Sections []TeamIntelligenceRequest_Section `protobuf:"varint,3,rep,packed,name=sections,proto3,enum=cyclops.session.v1.TeamIntelligenceRequest_Section" json:"sections,omitempty"`
+	// Filters apply to LIST entries only. Unspecified side means neutral when present.
+	InstallationSide     *Side     `protobuf:"varint,4,opt,name=installation_side,json=installationSide,proto3,enum=cyclops.session.v1.Side,oneof" json:"installation_side,omitempty"`
+	InstallationPosition *Position `protobuf:"bytes,5,opt,name=installation_position,json=installationPosition,proto3" json:"installation_position,omitempty"`
+	MaxDistance          *int32    `protobuf:"varint,6,opt,name=max_distance,json=maxDistance,proto3,oneof" json:"max_distance,omitempty"`
+	ClosestShip          bool      `protobuf:"varint,7,opt,name=closest_ship,json=closestShip,proto3" json:"closest_ship,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *TeamIntelligenceRequest) Reset() {
+	*x = TeamIntelligenceRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamIntelligenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamIntelligenceRequest) ProtoMessage() {}
+
+func (x *TeamIntelligenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamIntelligenceRequest.ProtoReflect.Descriptor instead.
+func (*TeamIntelligenceRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *TeamIntelligenceRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *TeamIntelligenceRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *TeamIntelligenceRequest) GetSections() []TeamIntelligenceRequest_Section {
+	if x != nil {
+		return x.Sections
+	}
+	return nil
+}
+
+func (x *TeamIntelligenceRequest) GetInstallationSide() Side {
+	if x != nil && x.InstallationSide != nil {
+		return *x.InstallationSide
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *TeamIntelligenceRequest) GetInstallationPosition() *Position {
+	if x != nil {
+		return x.InstallationPosition
+	}
+	return nil
+}
+
+func (x *TeamIntelligenceRequest) GetMaxDistance() int32 {
+	if x != nil && x.MaxDistance != nil {
+		return *x.MaxDistance
+	}
+	return 0
+}
+
+func (x *TeamIntelligenceRequest) GetClosestShip() bool {
+	if x != nil {
+		return x.ClosestShip
+	}
+	return false
+}
+
+type TeamInstallation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Position      *Position              `protobuf:"bytes,1,opt,name=position,proto3" json:"position,omitempty"`
+	Kind          TeamInstallation_Kind  `protobuf:"varint,2,opt,name=kind,proto3,enum=cyclops.session.v1.TeamInstallation_Kind" json:"kind,omitempty"`
+	Side          Side                   `protobuf:"varint,3,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	Builds        *int32                 `protobuf:"varint,4,opt,name=builds,proto3,oneof" json:"builds,omitempty"` // Present for planets, including zero.
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TeamInstallation) Reset() {
+	*x = TeamInstallation{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamInstallation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamInstallation) ProtoMessage() {}
+
+func (x *TeamInstallation) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamInstallation.ProtoReflect.Descriptor instead.
+func (*TeamInstallation) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *TeamInstallation) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *TeamInstallation) GetKind() TeamInstallation_Kind {
+	if x != nil {
+		return x.Kind
+	}
+	return TeamInstallation_UNSPECIFIED
+}
+
+func (x *TeamInstallation) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *TeamInstallation) GetBuilds() int32 {
+	if x != nil && x.Builds != nil {
+		return *x.Builds
+	}
+	return 0
+}
+
+type FriendlyShipReport struct {
+	state          protoimpl.MessageState    `protogen:"open.v1"`
+	ShipName       string                    `protobuf:"bytes,1,opt,name=ship_name,json=shipName,proto3" json:"ship_name,omitempty"`
+	Source         FriendlyShipReport_Source `protobuf:"varint,2,opt,name=source,proto3,enum=cyclops.session.v1.FriendlyShipReport_Source" json:"source,omitempty"`
+	Position       *Position                 `protobuf:"bytes,3,opt,name=position,proto3" json:"position,omitempty"`                                           // Absent when unavailable.
+	ShieldFraction *float64                  `protobuf:"fixed64,4,opt,name=shield_fraction,json=shieldFraction,proto3,oneof" json:"shield_fraction,omitempty"` // Present even at zero when available.
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *FriendlyShipReport) Reset() {
+	*x = FriendlyShipReport{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FriendlyShipReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FriendlyShipReport) ProtoMessage() {}
+
+func (x *FriendlyShipReport) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FriendlyShipReport.ProtoReflect.Descriptor instead.
+func (*FriendlyShipReport) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *FriendlyShipReport) GetShipName() string {
+	if x != nil {
+		return x.ShipName
+	}
+	return ""
+}
+
+func (x *FriendlyShipReport) GetSource() FriendlyShipReport_Source {
+	if x != nil {
+		return x.Source
+	}
+	return FriendlyShipReport_UNAVAILABLE
+}
+
+func (x *FriendlyShipReport) GetPosition() *Position {
+	if x != nil {
+		return x.Position
+	}
+	return nil
+}
+
+func (x *FriendlyShipReport) GetShieldFraction() float64 {
+	if x != nil && x.ShieldFraction != nil {
+		return *x.ShieldFraction
+	}
+	return 0
+}
+
+type TeamIntelligenceResponse struct {
+	state         protoimpl.MessageState            `protogen:"open.v1"`
+	Tick          int64                             `protobuf:"varint,1,opt,name=tick,proto3" json:"tick,omitempty"`
+	ViewerSide    Side                              `protobuf:"varint,2,opt,name=viewer_side,json=viewerSide,proto3,enum=cyclops.session.v1.Side" json:"viewer_side,omitempty"`
+	Installations []*TeamInstallation               `protobuf:"bytes,3,rep,name=installations,proto3" json:"installations,omitempty"`
+	FriendlyShips []*FriendlyShipReport             `protobuf:"bytes,4,rep,name=friendly_ships,json=friendlyShips,proto3" json:"friendly_ships,omitempty"`
+	Summary       *TeamIntelligenceResponse_Summary `protobuf:"bytes,5,opt,name=summary,proto3" json:"summary,omitempty"` // Present only when SUMMARY was requested.
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TeamIntelligenceResponse) Reset() {
+	*x = TeamIntelligenceResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamIntelligenceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamIntelligenceResponse) ProtoMessage() {}
+
+func (x *TeamIntelligenceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamIntelligenceResponse.ProtoReflect.Descriptor instead.
+func (*TeamIntelligenceResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *TeamIntelligenceResponse) GetTick() int64 {
+	if x != nil {
+		return x.Tick
+	}
+	return 0
+}
+
+func (x *TeamIntelligenceResponse) GetViewerSide() Side {
+	if x != nil {
+		return x.ViewerSide
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *TeamIntelligenceResponse) GetInstallations() []*TeamInstallation {
+	if x != nil {
+		return x.Installations
+	}
+	return nil
+}
+
+func (x *TeamIntelligenceResponse) GetFriendlyShips() []*FriendlyShipReport {
+	if x != nil {
+		return x.FriendlyShips
+	}
+	return nil
+}
+
+func (x *TeamIntelligenceResponse) GetSummary() *TeamIntelligenceResponse_Summary {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+type TeamIntelligenceFailure struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Reason        TeamIntelligenceFailure_Reason `protobuf:"varint,1,opt,name=reason,proto3,enum=cyclops.session.v1.TeamIntelligenceFailure_Reason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TeamIntelligenceFailure) Reset() {
+	*x = TeamIntelligenceFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamIntelligenceFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamIntelligenceFailure) ProtoMessage() {}
+
+func (x *TeamIntelligenceFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamIntelligenceFailure.ProtoReflect.Descriptor instead.
+func (*TeamIntelligenceFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *TeamIntelligenceFailure) GetReason() TeamIntelligenceFailure_Reason {
+	if x != nil {
+		return x.Reason
+	}
+	return TeamIntelligenceFailure_UNKNOWN
+}
+
+type HonorRollRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HonorRollRequest) Reset() {
+	*x = HonorRollRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HonorRollRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HonorRollRequest) ProtoMessage() {}
+
+func (x *HonorRollRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HonorRollRequest.ProtoReflect.Descriptor instead.
+func (*HonorRollRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{69}
+}
+
+type HonorEntry struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PlayerName     string                 `protobuf:"bytes,1,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	Side           Side                   `protobuf:"varint,2,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	ScoreTenths    int64                  `protobuf:"varint,3,opt,name=score_tenths,json=scoreTenths,proto3" json:"score_tenths,omitempty"`
+	EndedAt        *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=ended_at,json=endedAt,proto3" json:"ended_at,omitempty"`
+	ControllerType ControllerType         `protobuf:"varint,5,opt,name=controller_type,json=controllerType,proto3,enum=cyclops.session.v1.ControllerType" json:"controller_type,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *HonorEntry) Reset() {
+	*x = HonorEntry{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HonorEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HonorEntry) ProtoMessage() {}
+
+func (x *HonorEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HonorEntry.ProtoReflect.Descriptor instead.
+func (*HonorEntry) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *HonorEntry) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *HonorEntry) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *HonorEntry) GetScoreTenths() int64 {
+	if x != nil {
+		return x.ScoreTenths
+	}
+	return 0
+}
+
+func (x *HonorEntry) GetEndedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndedAt
+	}
+	return nil
+}
+
+func (x *HonorEntry) GetControllerType() ControllerType {
+	if x != nil {
+		return x.ControllerType
+	}
+	return ControllerType_CONTROLLER_TYPE_UNSPECIFIED
+}
+
+type HonorRollResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Entries       []*HonorEntry          `protobuf:"bytes,1,rep,name=entries,proto3" json:"entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HonorRollResponse) Reset() {
+	*x = HonorRollResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HonorRollResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HonorRollResponse) ProtoMessage() {}
+
+func (x *HonorRollResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HonorRollResponse.ProtoReflect.Descriptor instead.
+func (*HonorRollResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *HonorRollResponse) GetEntries() []*HonorEntry {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
+type ChroniclesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         uint32                 `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"` // Zero uses the default page size.
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChroniclesRequest) Reset() {
+	*x = ChroniclesRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChroniclesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChroniclesRequest) ProtoMessage() {}
+
+func (x *ChroniclesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChroniclesRequest.ProtoReflect.Descriptor instead.
+func (*ChroniclesRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *ChroniclesRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type GameStatistics struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ShipsCommissioned      int32                  `protobuf:"varint,1,opt,name=ships_commissioned,json=shipsCommissioned,proto3" json:"ships_commissioned,omitempty"`
+	ShipsLost              int32                  `protobuf:"varint,2,opt,name=ships_lost,json=shipsLost,proto3" json:"ships_lost,omitempty"`
+	EnemyShipsDestroyed    int32                  `protobuf:"varint,3,opt,name=enemy_ships_destroyed,json=enemyShipsDestroyed,proto3" json:"enemy_ships_destroyed,omitempty"`
+	FriendlyShipsDestroyed int32                  `protobuf:"varint,4,opt,name=friendly_ships_destroyed,json=friendlyShipsDestroyed,proto3" json:"friendly_ships_destroyed,omitempty"`
+	AcheronsDestroyed      int32                  `protobuf:"varint,5,opt,name=acherons_destroyed,json=acheronsDestroyed,proto3" json:"acherons_destroyed,omitempty"`
+	StarbasesDestroyed     int32                  `protobuf:"varint,6,opt,name=starbases_destroyed,json=starbasesDestroyed,proto3" json:"starbases_destroyed,omitempty"`
+	PlanetsCaptured        int32                  `protobuf:"varint,7,opt,name=planets_captured,json=planetsCaptured,proto3" json:"planets_captured,omitempty"`
+	StarbasesBuilt         int32                  `protobuf:"varint,8,opt,name=starbases_built,json=starbasesBuilt,proto3" json:"starbases_built,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GameStatistics) Reset() {
+	*x = GameStatistics{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GameStatistics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GameStatistics) ProtoMessage() {}
+
+func (x *GameStatistics) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GameStatistics.ProtoReflect.Descriptor instead.
+func (*GameStatistics) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *GameStatistics) GetShipsCommissioned() int32 {
+	if x != nil {
+		return x.ShipsCommissioned
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetShipsLost() int32 {
+	if x != nil {
+		return x.ShipsLost
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetEnemyShipsDestroyed() int32 {
+	if x != nil {
+		return x.EnemyShipsDestroyed
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetFriendlyShipsDestroyed() int32 {
+	if x != nil {
+		return x.FriendlyShipsDestroyed
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetAcheronsDestroyed() int32 {
+	if x != nil {
+		return x.AcheronsDestroyed
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetStarbasesDestroyed() int32 {
+	if x != nil {
+		return x.StarbasesDestroyed
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetPlanetsCaptured() int32 {
+	if x != nil {
+		return x.PlanetsCaptured
+	}
+	return 0
+}
+
+func (x *GameStatistics) GetStarbasesBuilt() int32 {
+	if x != nil {
+		return x.StarbasesBuilt
+	}
+	return 0
+}
+
+type ChroniclePlayer struct {
+	state          protoimpl.MessageState       `protogen:"open.v1"`
+	PlayerName     string                       `protobuf:"bytes,1,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	Side           Side                         `protobuf:"varint,2,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	ScoreTenths    int64                        `protobuf:"varint,3,opt,name=score_tenths,json=scoreTenths,proto3" json:"score_tenths,omitempty"`
+	Rank           GetCombatScoresResponse_Rank `protobuf:"varint,4,opt,name=rank,proto3,enum=cyclops.session.v1.GetCombatScoresResponse_Rank" json:"rank,omitempty"`
+	ControllerType ControllerType               `protobuf:"varint,5,opt,name=controller_type,json=controllerType,proto3,enum=cyclops.session.v1.ControllerType" json:"controller_type,omitempty"`
+	Statistics     *GameStatistics              `protobuf:"bytes,6,opt,name=statistics,proto3" json:"statistics,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ChroniclePlayer) Reset() {
+	*x = ChroniclePlayer{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChroniclePlayer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChroniclePlayer) ProtoMessage() {}
+
+func (x *ChroniclePlayer) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChroniclePlayer.ProtoReflect.Descriptor instead.
+func (*ChroniclePlayer) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *ChroniclePlayer) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *ChroniclePlayer) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *ChroniclePlayer) GetScoreTenths() int64 {
+	if x != nil {
+		return x.ScoreTenths
+	}
+	return 0
+}
+
+func (x *ChroniclePlayer) GetRank() GetCombatScoresResponse_Rank {
+	if x != nil {
+		return x.Rank
+	}
+	return GetCombatScoresResponse_UNKNOWN
+}
+
+func (x *ChroniclePlayer) GetControllerType() ControllerType {
+	if x != nil {
+		return x.ControllerType
+	}
+	return ControllerType_CONTROLLER_TYPE_UNSPECIFIED
+}
+
+func (x *ChroniclePlayer) GetStatistics() *GameStatistics {
+	if x != nil {
+		return x.Statistics
+	}
+	return nil
+}
+
+type ChronicleGame struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	SessionId        string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	StartedAt        *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	EndedAt          *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=ended_at,json=endedAt,proto3" json:"ended_at,omitempty"`
+	Outcome          ChronicleGame_Outcome  `protobuf:"varint,4,opt,name=outcome,proto3,enum=cyclops.session.v1.ChronicleGame_Outcome" json:"outcome,omitempty"`
+	WinningSide      Side                   `protobuf:"varint,5,opt,name=winning_side,json=winningSide,proto3,enum=cyclops.session.v1.Side" json:"winning_side,omitempty"`
+	FederationTenths int64                  `protobuf:"varint,6,opt,name=federation_tenths,json=federationTenths,proto3" json:"federation_tenths,omitempty"`
+	EmpireTenths     int64                  `protobuf:"varint,7,opt,name=empire_tenths,json=empireTenths,proto3" json:"empire_tenths,omitempty"`
+	AcheronTenths    int64                  `protobuf:"varint,8,opt,name=acheron_tenths,json=acheronTenths,proto3" json:"acheron_tenths,omitempty"`
+	FederationShips  int32                  `protobuf:"varint,9,opt,name=federation_ships,json=federationShips,proto3" json:"federation_ships,omitempty"`
+	EmpireShips      int32                  `protobuf:"varint,10,opt,name=empire_ships,json=empireShips,proto3" json:"empire_ships,omitempty"`
+	HighestScorer    string                 `protobuf:"bytes,11,opt,name=highest_scorer,json=highestScorer,proto3" json:"highest_scorer,omitempty"`
+	Players          []*ChroniclePlayer     `protobuf:"bytes,12,rep,name=players,proto3" json:"players,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ChronicleGame) Reset() {
+	*x = ChronicleGame{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChronicleGame) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChronicleGame) ProtoMessage() {}
+
+func (x *ChronicleGame) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChronicleGame.ProtoReflect.Descriptor instead.
+func (*ChronicleGame) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *ChronicleGame) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ChronicleGame) GetStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartedAt
+	}
+	return nil
+}
+
+func (x *ChronicleGame) GetEndedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndedAt
+	}
+	return nil
+}
+
+func (x *ChronicleGame) GetOutcome() ChronicleGame_Outcome {
+	if x != nil {
+		return x.Outcome
+	}
+	return ChronicleGame_UNKNOWN
+}
+
+func (x *ChronicleGame) GetWinningSide() Side {
+	if x != nil {
+		return x.WinningSide
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *ChronicleGame) GetFederationTenths() int64 {
+	if x != nil {
+		return x.FederationTenths
+	}
+	return 0
+}
+
+func (x *ChronicleGame) GetEmpireTenths() int64 {
+	if x != nil {
+		return x.EmpireTenths
+	}
+	return 0
+}
+
+func (x *ChronicleGame) GetAcheronTenths() int64 {
+	if x != nil {
+		return x.AcheronTenths
+	}
+	return 0
+}
+
+func (x *ChronicleGame) GetFederationShips() int32 {
+	if x != nil {
+		return x.FederationShips
+	}
+	return 0
+}
+
+func (x *ChronicleGame) GetEmpireShips() int32 {
+	if x != nil {
+		return x.EmpireShips
+	}
+	return 0
+}
+
+func (x *ChronicleGame) GetHighestScorer() string {
+	if x != nil {
+		return x.HighestScorer
+	}
+	return ""
+}
+
+func (x *ChronicleGame) GetPlayers() []*ChroniclePlayer {
+	if x != nil {
+		return x.Players
+	}
+	return nil
+}
+
+type ChroniclesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Games         []*ChronicleGame       `protobuf:"bytes,1,rep,name=games,proto3" json:"games,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChroniclesResponse) Reset() {
+	*x = ChroniclesResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChroniclesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChroniclesResponse) ProtoMessage() {}
+
+func (x *ChroniclesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChroniclesResponse.ProtoReflect.Descriptor instead.
+func (*ChroniclesResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *ChroniclesResponse) GetGames() []*ChronicleGame {
+	if x != nil {
+		return x.Games
+	}
+	return nil
+}
+
+type ActivationFailure struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	CurrentRank   GetCombatScoresResponse_Rank `protobuf:"varint,1,opt,name=current_rank,json=currentRank,proto3,enum=cyclops.session.v1.GetCombatScoresResponse_Rank" json:"current_rank,omitempty"`
+	RequiredRank  GetCombatScoresResponse_Rank `protobuf:"varint,2,opt,name=required_rank,json=requiredRank,proto3,enum=cyclops.session.v1.GetCombatScoresResponse_Rank" json:"required_rank,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActivationFailure) Reset() {
+	*x = ActivationFailure{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivationFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivationFailure) ProtoMessage() {}
+
+func (x *ActivationFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivationFailure.ProtoReflect.Descriptor instead.
+func (*ActivationFailure) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *ActivationFailure) GetCurrentRank() GetCombatScoresResponse_Rank {
+	if x != nil {
+		return x.CurrentRank
+	}
+	return GetCombatScoresResponse_UNKNOWN
+}
+
+func (x *ActivationFailure) GetRequiredRank() GetCombatScoresResponse_Rank {
+	if x != nil {
+		return x.RequiredRank
+	}
+	return GetCombatScoresResponse_UNKNOWN
+}
+
+type RepairShipRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId  string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Omit both to apply the default repair. Amount must be positive.
+	//
+	// Types that are valid to be assigned to Work:
+	//
+	//	*RepairShipRequest_Amount
+	//	*RepairShipRequest_All
+	Work          isRepairShipRequest_Work `protobuf_oneof:"work"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RepairShipRequest) Reset() {
+	*x = RepairShipRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RepairShipRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RepairShipRequest) ProtoMessage() {}
+
+func (x *RepairShipRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RepairShipRequest.ProtoReflect.Descriptor instead.
+func (*RepairShipRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *RepairShipRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *RepairShipRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *RepairShipRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *RepairShipRequest) GetWork() isRepairShipRequest_Work {
+	if x != nil {
+		return x.Work
+	}
+	return nil
+}
+
+func (x *RepairShipRequest) GetAmount() int64 {
+	if x != nil {
+		if x, ok := x.Work.(*RepairShipRequest_Amount); ok {
+			return x.Amount
+		}
+	}
+	return 0
+}
+
+func (x *RepairShipRequest) GetAll() bool {
+	if x != nil {
+		if x, ok := x.Work.(*RepairShipRequest_All); ok {
+			return x.All
+		}
+	}
+	return false
+}
+
+type isRepairShipRequest_Work interface {
+	isRepairShipRequest_Work()
+}
+
+type RepairShipRequest_Amount struct {
+	Amount int64 `protobuf:"varint,4,opt,name=amount,proto3,oneof"`
+}
+
+type RepairShipRequest_All struct {
+	All bool `protobuf:"varint,5,opt,name=all,proto3,oneof"`
+}
+
+func (*RepairShipRequest_Amount) isRepairShipRequest_Work() {}
+
+func (*RepairShipRequest_All) isRepairShipRequest_Work() {}
+
+type RepairShipResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	// Per-device limit fixed when the repair starts.
+	CappedAmount int64 `protobuf:"varint,2,opt,name=capped_amount,json=cappedAmount,proto3" json:"capped_amount,omitempty"`
+	// Actual total explicit repair across devices, excluding automatic repairs.
+	PointsApplied int64              `protobuf:"varint,3,opt,name=points_applied,json=pointsApplied,proto3" json:"points_applied,omitempty"`
+	Subsystems    []*SubsystemReport `protobuf:"bytes,4,rep,name=subsystems,proto3" json:"subsystems,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RepairShipResponse) Reset() {
+	*x = RepairShipResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RepairShipResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RepairShipResponse) ProtoMessage() {}
+
+func (x *RepairShipResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RepairShipResponse.ProtoReflect.Descriptor instead.
+func (*RepairShipResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *RepairShipResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *RepairShipResponse) GetCappedAmount() int64 {
+	if x != nil {
+		return x.CappedAmount
+	}
+	return 0
+}
+
+func (x *RepairShipResponse) GetPointsApplied() int64 {
+	if x != nil {
+		return x.PointsApplied
+	}
+	return 0
+}
+
+func (x *RepairShipResponse) GetSubsystems() []*SubsystemReport {
+	if x != nil {
+		return x.Subsystems
+	}
+	return nil
+}
+
+type TractorRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	PlayerName string                 `protobuf:"bytes,2,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	RequestId  string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	// Types that are valid to be assigned to Action:
+	//
+	//	*TractorRequest_TargetShipName
+	//	*TractorRequest_Release
+	Action        isTractorRequest_Action `protobuf_oneof:"action"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TractorRequest) Reset() {
+	*x = TractorRequest{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TractorRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TractorRequest) ProtoMessage() {}
+
+func (x *TractorRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TractorRequest.ProtoReflect.Descriptor instead.
+func (*TractorRequest) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *TractorRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *TractorRequest) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *TractorRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *TractorRequest) GetAction() isTractorRequest_Action {
+	if x != nil {
+		return x.Action
+	}
+	return nil
+}
+
+func (x *TractorRequest) GetTargetShipName() string {
+	if x != nil {
+		if x, ok := x.Action.(*TractorRequest_TargetShipName); ok {
+			return x.TargetShipName
+		}
+	}
+	return ""
+}
+
+func (x *TractorRequest) GetRelease() bool {
+	if x != nil {
+		if x, ok := x.Action.(*TractorRequest_Release); ok {
+			return x.Release
+		}
+	}
+	return false
+}
+
+type isTractorRequest_Action interface {
+	isTractorRequest_Action()
+}
+
+type TractorRequest_TargetShipName struct {
+	TargetShipName string `protobuf:"bytes,4,opt,name=target_ship_name,json=targetShipName,proto3,oneof"`
+}
+
+type TractorRequest_Release struct {
+	Release bool `protobuf:"varint,5,opt,name=release,proto3,oneof"`
+}
+
+func (*TractorRequest_TargetShipName) isTractorRequest_Action() {}
+
+func (*TractorRequest_Release) isTractorRequest_Action() {}
+
+type TractorResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CompletedTick int64                  `protobuf:"varint,1,opt,name=completed_tick,json=completedTick,proto3" json:"completed_tick,omitempty"`
+	TowPartner    string                 `protobuf:"bytes,2,opt,name=tow_partner,json=towPartner,proto3" json:"tow_partner,omitempty"` // Empty after releasing the link.
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TractorResponse) Reset() {
+	*x = TractorResponse{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TractorResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TractorResponse) ProtoMessage() {}
+
+func (x *TractorResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TractorResponse.ProtoReflect.Descriptor instead.
+func (*TractorResponse) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *TractorResponse) GetCompletedTick() int64 {
+	if x != nil {
+		return x.CompletedTick
+	}
+	return 0
+}
+
+func (x *TractorResponse) GetTowPartner() string {
+	if x != nil {
+		return x.TowPartner
+	}
+	return ""
+}
+
+type GetCombatScoresResponse_Total struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	DamageTenths      int64                  `protobuf:"varint,1,opt,name=damage_tenths,json=damageTenths,proto3" json:"damage_tenths,omitempty"`
+	DestructionTenths int64                  `protobuf:"varint,2,opt,name=destruction_tenths,json=destructionTenths,proto3" json:"destruction_tenths,omitempty"`
+	TotalTenths       int64                  `protobuf:"varint,3,opt,name=total_tenths,json=totalTenths,proto3" json:"total_tenths,omitempty"`
+	ObjectivesTenths  int64                  `protobuf:"varint,4,opt,name=objectives_tenths,json=objectivesTenths,proto3" json:"objectives_tenths,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *GetCombatScoresResponse_Total) Reset() {
+	*x = GetCombatScoresResponse_Total{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCombatScoresResponse_Total) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCombatScoresResponse_Total) ProtoMessage() {}
+
+func (x *GetCombatScoresResponse_Total) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCombatScoresResponse_Total.ProtoReflect.Descriptor instead.
+func (*GetCombatScoresResponse_Total) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{55, 0}
+}
+
+func (x *GetCombatScoresResponse_Total) GetDamageTenths() int64 {
+	if x != nil {
+		return x.DamageTenths
+	}
+	return 0
+}
+
+func (x *GetCombatScoresResponse_Total) GetDestructionTenths() int64 {
+	if x != nil {
+		return x.DestructionTenths
+	}
+	return 0
+}
+
+func (x *GetCombatScoresResponse_Total) GetTotalTenths() int64 {
+	if x != nil {
+		return x.TotalTenths
+	}
+	return 0
+}
+
+func (x *GetCombatScoresResponse_Total) GetObjectivesTenths() int64 {
+	if x != nil {
+		return x.ObjectivesTenths
+	}
+	return 0
+}
+
+type GetCombatScoresResponse_Player struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	PlayerName    string                         `protobuf:"bytes,1,opt,name=player_name,json=playerName,proto3" json:"player_name,omitempty"`
+	Side          Side                           `protobuf:"varint,2,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	Rank          GetCombatScoresResponse_Rank   `protobuf:"varint,3,opt,name=rank,proto3,enum=cyclops.session.v1.GetCombatScoresResponse_Rank" json:"rank,omitempty"`
+	Score         *GetCombatScoresResponse_Total `protobuf:"bytes,4,opt,name=score,proto3" json:"score,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCombatScoresResponse_Player) Reset() {
+	*x = GetCombatScoresResponse_Player{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCombatScoresResponse_Player) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCombatScoresResponse_Player) ProtoMessage() {}
+
+func (x *GetCombatScoresResponse_Player) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCombatScoresResponse_Player.ProtoReflect.Descriptor instead.
+func (*GetCombatScoresResponse_Player) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{55, 1}
+}
+
+func (x *GetCombatScoresResponse_Player) GetPlayerName() string {
+	if x != nil {
+		return x.PlayerName
+	}
+	return ""
+}
+
+func (x *GetCombatScoresResponse_Player) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *GetCombatScoresResponse_Player) GetRank() GetCombatScoresResponse_Rank {
+	if x != nil {
+		return x.Rank
+	}
+	return GetCombatScoresResponse_UNKNOWN
+}
+
+func (x *GetCombatScoresResponse_Player) GetScore() *GetCombatScoresResponse_Total {
+	if x != nil {
+		return x.Score
+	}
+	return nil
+}
+
+type TeamIntelligenceResponse_Counts struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Side          Side                   `protobuf:"varint,1,opt,name=side,proto3,enum=cyclops.session.v1.Side" json:"side,omitempty"`
+	Ships         int32                  `protobuf:"varint,2,opt,name=ships,proto3" json:"ships,omitempty"`
+	Starbases     int32                  `protobuf:"varint,3,opt,name=starbases,proto3" json:"starbases,omitempty"`
+	Planets       int32                  `protobuf:"varint,4,opt,name=planets,proto3" json:"planets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TeamIntelligenceResponse_Counts) Reset() {
+	*x = TeamIntelligenceResponse_Counts{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamIntelligenceResponse_Counts) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamIntelligenceResponse_Counts) ProtoMessage() {}
+
+func (x *TeamIntelligenceResponse_Counts) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamIntelligenceResponse_Counts.ProtoReflect.Descriptor instead.
+func (*TeamIntelligenceResponse_Counts) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{67, 0}
+}
+
+func (x *TeamIntelligenceResponse_Counts) GetSide() Side {
+	if x != nil {
+		return x.Side
+	}
+	return Side_SIDE_UNSPECIFIED
+}
+
+func (x *TeamIntelligenceResponse_Counts) GetShips() int32 {
+	if x != nil {
+		return x.Ships
+	}
+	return 0
+}
+
+func (x *TeamIntelligenceResponse_Counts) GetStarbases() int32 {
+	if x != nil {
+		return x.Starbases
+	}
+	return 0
+}
+
+func (x *TeamIntelligenceResponse_Counts) GetPlanets() int32 {
+	if x != nil {
+		return x.Planets
+	}
+	return 0
+}
+
+type TeamIntelligenceResponse_Summary struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Federation    *TeamIntelligenceResponse_Counts `protobuf:"bytes,1,opt,name=federation,proto3" json:"federation,omitempty"`
+	Empire        *TeamIntelligenceResponse_Counts `protobuf:"bytes,2,opt,name=empire,proto3" json:"empire,omitempty"`
+	Neutral       *TeamIntelligenceResponse_Counts `protobuf:"bytes,3,opt,name=neutral,proto3" json:"neutral,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TeamIntelligenceResponse_Summary) Reset() {
+	*x = TeamIntelligenceResponse_Summary{}
+	mi := &file_proto_session_v1_session_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamIntelligenceResponse_Summary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamIntelligenceResponse_Summary) ProtoMessage() {}
+
+func (x *TeamIntelligenceResponse_Summary) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_session_v1_session_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamIntelligenceResponse_Summary.ProtoReflect.Descriptor instead.
+func (*TeamIntelligenceResponse_Summary) Descriptor() ([]byte, []int) {
+	return file_proto_session_v1_session_proto_rawDescGZIP(), []int{67, 1}
+}
+
+func (x *TeamIntelligenceResponse_Summary) GetFederation() *TeamIntelligenceResponse_Counts {
+	if x != nil {
+		return x.Federation
+	}
+	return nil
+}
+
+func (x *TeamIntelligenceResponse_Summary) GetEmpire() *TeamIntelligenceResponse_Counts {
+	if x != nil {
+		return x.Empire
+	}
+	return nil
+}
+
+func (x *TeamIntelligenceResponse_Summary) GetNeutral() *TeamIntelligenceResponse_Counts {
+	if x != nil {
+		return x.Neutral
+	}
+	return nil
+}
+
 var File_proto_session_v1_session_proto protoreflect.FileDescriptor
 
 const file_proto_session_v1_session_proto_rawDesc = "" +
@@ -1592,31 +8295,35 @@ const file_proto_session_v1_session_proto_rawDesc = "" +
 	"\fempire_slots\x18\x06 \x03(\v2\x1c.cyclops.session.v1.ShipSlotR\vempireSlots\x12A\n" +
 	"\n" +
 	"kill_queue\x18\a \x03(\v2\".cyclops.session.v1.KillQueueEntryR\tkillQueue\x12;\n" +
-	"\fwinning_side\x18\b \x01(\x0e2\x18.cyclops.session.v1.SideR\vwinningSide\"r\n" +
-	"\x14CreateSessionRequest\x12\x1f\n" +
+	"\fwinning_side\x18\b \x01(\x0e2\x18.cyclops.session.v1.SideR\vwinningSide\"\xbf\x01\n" +
+	"\x14CreateSessionRequest\x12K\n" +
+	"\x0fcontroller_type\x18\x03 \x01(\x0e2\".cyclops.session.v1.ControllerTypeR\x0econtrollerType\x12\x1f\n" +
 	"\vplayer_name\x18\x01 \x01(\tR\n" +
 	"playerName\x129\n" +
-	"\x06config\x18\x02 \x01(\v2!.cyclops.session.v1.SessionConfigR\x06config\"q\n" +
-	"\x15CreateSessionResponse\x12\x1d\n" +
+	"\x06config\x18\x02 \x01(\v2!.cyclops.session.v1.SessionConfigR\x06config\"\xb6\x01\n" +
+	"\x15CreateSessionResponse\x12C\n" +
+	"\rrecord_holder\x18\x03 \x01(\v2\x1e.cyclops.session.v1.HonorEntryR\frecordHolder\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x129\n" +
 	"\x06config\x18\x02 \x01(\v2!.cyclops.session.v1.SessionConfigR\x06config\":\n" +
 	"\x13ListSessionsRequest\x12#\n" +
 	"\rinclude_ended\x18\x01 \x01(\bR\fincludeEnded\"V\n" +
 	"\x14ListSessionsResponse\x12>\n" +
-	"\bsessions\x18\x01 \x03(\v2\".cyclops.session.v1.SessionSummaryR\bsessions\"\x95\x01\n" +
+	"\bsessions\x18\x01 \x03(\v2\".cyclops.session.v1.SessionSummaryR\bsessions\"\xe2\x01\n" +
 	"\x12JoinSessionRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
 	"\vplayer_name\x18\x02 \x01(\tR\n" +
 	"playerName\x12?\n" +
-	"\x0epreferred_side\x18\x03 \x01(\x0e2\x18.cyclops.session.v1.SideR\rpreferredSide\"\xff\x01\n" +
+	"\x0epreferred_side\x18\x03 \x01(\x0e2\x18.cyclops.session.v1.SideR\rpreferredSide\x12K\n" +
+	"\x0fcontroller_type\x18\x04 \x01(\x0e2\".cyclops.session.v1.ControllerTypeR\x0econtrollerType\"\xc4\x02\n" +
 	"\x13JoinSessionResponse\x12=\n" +
 	"\rassigned_side\x18\x01 \x01(\x0e2\x18.cyclops.session.v1.SideR\fassignedSide\x12'\n" +
 	"\x0fside_redirected\x18\x02 \x01(\bR\x0esideRedirected\x12'\n" +
 	"\x0fredirect_reason\x18\x03 \x01(\tR\x0eredirectReason\x12'\n" +
 	"\x0facheron_enabled\x18\x04 \x01(\bR\x0eacheronEnabled\x12.\n" +
-	"\x13black_holes_enabled\x18\x05 \x01(\bR\x11blackHolesEnabled\"\xad\x01\n" +
+	"\x13black_holes_enabled\x18\x05 \x01(\bR\x11blackHolesEnabled\x12C\n" +
+	"\rrecord_holder\x18\x06 \x01(\v2\x1e.cyclops.session.v1.HonorEntryR\frecordHolder\"\xad\x01\n" +
 	"\x13LobbyCommandRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
@@ -1632,11 +8339,12 @@ const file_proto_session_v1_session_proto_rawDesc = "" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
 	"\vplayer_name\x18\x02 \x01(\tR\n" +
 	"playerName\x12.\n" +
-	"\x13preferred_ship_name\x18\x03 \x01(\tR\x11preferredShipName\"\xa8\x01\n" +
+	"\x13preferred_ship_name\x18\x03 \x01(\tR\x11preferredShipName\"\xe2\x01\n" +
 	"\x14ActivateShipResponse\x12\x1b\n" +
 	"\tship_name\x18\x01 \x01(\tR\bshipName\x12,\n" +
 	"\x04side\x18\x02 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12E\n" +
-	"\rsession_state\x18\x03 \x01(\x0e2 .cyclops.session.v1.SessionStateR\fsessionState\"[\n" +
+	"\rsession_state\x18\x03 \x01(\x0e2 .cyclops.session.v1.SessionStateR\fsessionState\x128\n" +
+	"\bposition\x18\x04 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\"[\n" +
 	"\x19GetKillQueueStatusRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
@@ -1651,7 +8359,700 @@ const file_proto_session_v1_session_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\"U\n" +
 	"\x18GetSessionStatusResponse\x129\n" +
-	"\x06status\x18\x01 \x01(\v2!.cyclops.session.v1.SessionStatusR\x06status*{\n" +
+	"\x06status\x18\x01 \x01(\v2!.cyclops.session.v1.SessionStatusR\x06status\"&\n" +
+	"\bPosition\x12\f\n" +
+	"\x01x\x18\x01 \x01(\x05R\x01x\x12\f\n" +
+	"\x01y\x18\x02 \x01(\x05R\x01y\"\x82\x02\n" +
+	"\x0fMoveShipRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x124\n" +
+	"\x04mode\x18\x04 \x01(\x0e2 .cyclops.session.v1.MovementModeR\x04mode\x12>\n" +
+	"\vdestination\x18\x05 \x01(\v2\x1c.cyclops.session.v1.PositionR\vdestination\x12\x1a\n" +
+	"\brelative\x18\x06 \x01(\bR\brelative\"\x8e\x02\n" +
+	"\x10MoveShipResponse\x128\n" +
+	"\bposition\x18\x01 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12%\n" +
+	"\x0ecompleted_tick\x18\x02 \x01(\x03R\rcompletedTick\x12\x1e\n" +
+	"\n" +
+	"obstructed\x18\x03 \x01(\bR\n" +
+	"obstructed\x12\x1c\n" +
+	"\tdestroyed\x18\x04 \x01(\bR\tdestroyed\x12\x1f\n" +
+	"\vship_energy\x18\x05 \x01(\x03R\n" +
+	"shipEnergy\x12:\n" +
+	"\bfollower\x18\x06 \x01(\v2\x1e.cyclops.session.v1.TowArrivalR\bfollower\"\x81\x01\n" +
+	"\n" +
+	"TowArrival\x12\x1b\n" +
+	"\tship_name\x18\x01 \x01(\tR\bshipName\x128\n" +
+	"\bposition\x18\x02 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12\x1c\n" +
+	"\tdestroyed\x18\x03 \x01(\bR\tdestroyed\"\xe3\x02\n" +
+	"\x0fMovementFailure\x12B\n" +
+	"\x06reason\x18\x01 \x01(\x0e2*.cyclops.session.v1.MovementFailure.ReasonR\x06reason\x12*\n" +
+	"\x11retry_after_ticks\x18\x02 \x01(\x03R\x0fretryAfterTicks\"\xdf\x01\n" +
+	"\x06Reason\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x01\x12\v\n" +
+	"\aOFF_MAP\x10\x02\x12\x10\n" +
+	"\fOUT_OF_RANGE\x10\x03\x12\r\n" +
+	"\tNO_ENERGY\x10\x04\x12\x10\n" +
+	"\fENGINE_STALL\x10\x05\x12\x14\n" +
+	"\x10GATE_UNAVAILABLE\x10\x06\x12\x15\n" +
+	"\x11GATE_REGENERATING\x10\a\x12\x12\n" +
+	"\x0eSHIELDS_RAISED\x10\b\x12\r\n" +
+	"\tCANCELLED\x10\t\x12\x0e\n" +
+	"\n" +
+	"TOW_ACTIVE\x10\n" +
+	"\x12\x14\n" +
+	"\x10TOW_PARTNER_BUSY\x10\v\"\xcc\x02\n" +
+	"\vScanRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1f\n" +
+	"\vshort_range\x18\x03 \x01(\bR\n" +
+	"shortRange\x12G\n" +
+	"\tdirection\x18\x04 \x01(\x0e2).cyclops.session.v1.ScanRequest.DirectionR\tdirection\x12\x11\n" +
+	"\x01x\x18\x05 \x01(\x05H\x00R\x01x\x88\x01\x01\x12\x11\n" +
+	"\x01y\x18\x06 \x01(\x05H\x01R\x01y\x88\x01\x01\x12\x18\n" +
+	"\awarning\x18\a \x01(\bR\awarning\"G\n" +
+	"\tDirection\x12\a\n" +
+	"\x03ALL\x10\x00\x12\x06\n" +
+	"\x02UP\x10\x01\x12\b\n" +
+	"\x04DOWN\x10\x02\x12\b\n" +
+	"\x04LEFT\x10\x03\x12\t\n" +
+	"\x05RIGHT\x10\x04\x12\n" +
+	"\n" +
+	"\x06CORNER\x10\x05B\x04\n" +
+	"\x02_xB\x04\n" +
+	"\x02_y\"\x84\x03\n" +
+	"\bScanCell\x128\n" +
+	"\bposition\x18\x01 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x125\n" +
+	"\x04kind\x18\x02 \x01(\x0e2!.cyclops.session.v1.ScanCell.KindR\x04kind\x12,\n" +
+	"\x04side\x18\x03 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12\x1b\n" +
+	"\tship_name\x18\x04 \x01(\tR\bshipName\x12\x18\n" +
+	"\awarning\x18\x05 \x01(\bR\awarning\x129\n" +
+	"\ttorpedoes\x18\x06 \x03(\x0e2\x1b.cyclops.session.v1.HeadingR\ttorpedoes\"g\n" +
+	"\x04Kind\x12\t\n" +
+	"\x05EMPTY\x10\x00\x12\t\n" +
+	"\x05BLANK\x10\x01\x12\b\n" +
+	"\x04STAR\x10\x02\x12\n" +
+	"\n" +
+	"\x06PLANET\x10\x03\x12\b\n" +
+	"\x04BASE\x10\x04\x12\b\n" +
+	"\x04GATE\x10\x05\x12\b\n" +
+	"\x04SHIP\x10\x06\x12\v\n" +
+	"\aACHERON\x10\a\x12\b\n" +
+	"\x04MINE\x10\b\"\xc3\x02\n" +
+	"\fScanResponse\x12\x12\n" +
+	"\x04tick\x18\x01 \x01(\x03R\x04tick\x124\n" +
+	"\x06origin\x18\x02 \x01(\v2\x1c.cyclops.session.v1.PositionR\x06origin\x12;\n" +
+	"\n" +
+	"lower_left\x18\x03 \x01(\v2\x1c.cyclops.session.v1.PositionR\tlowerLeft\x12=\n" +
+	"\vupper_right\x18\x04 \x01(\v2\x1c.cyclops.session.v1.PositionR\n" +
+	"upperRight\x129\n" +
+	"\vviewer_side\x18\x05 \x01(\x0e2\x18.cyclops.session.v1.SideR\n" +
+	"viewerSide\x122\n" +
+	"\x05cells\x18\x06 \x03(\v2\x1c.cyclops.session.v1.ScanCellR\x05cells\"\xb5\x01\n" +
+	"\vScanFailure\x12>\n" +
+	"\x06reason\x18\x01 \x01(\x0e2&.cyclops.session.v1.ScanFailure.ReasonR\x06reason\"f\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\n" +
+	"\n" +
+	"\x06SYNTAX\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x14\n" +
+	"\x10SENSORS_DISABLED\x10\x03\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x04\x12\r\n" +
+	"\tCANCELLED\x10\x05\"V\n" +
+	"\x14GetShipStatusRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\"\xcb\x01\n" +
+	"\x11ShipStatusFailure\x12D\n" +
+	"\x06reason\x18\x01 \x01(\x0e2,.cyclops.session.v1.ShipStatusFailure.ReasonR\x06reason\"p\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fINVALID_REQUEST\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x03\x12\r\n" +
+	"\tCANCELLED\x10\x04\x12\x15\n" +
+	"\x11SESSION_NOT_FOUND\x10\x05\"\xfa\x03\n" +
+	"\x0fSubsystemReport\x12B\n" +
+	"\x06device\x18\x01 \x01(\x0e2*.cyclops.session.v1.SubsystemReport.DeviceR\x06device\x12K\n" +
+	"\tcondition\x18\x02 \x01(\x0e2-.cyclops.session.v1.SubsystemReport.ConditionR\tcondition\x12\x16\n" +
+	"\x06damage\x18\x03 \x01(\x03R\x06damage\x12 \n" +
+	"\vreliability\x18\x04 \x01(\x01R\vreliability\"\xd1\x01\n" +
+	"\x06Device\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\x10\n" +
+	"\fWARP_ENGINES\x10\x01\x12\x13\n" +
+	"\x0fIMPULSE_ENGINES\x10\x02\x12\x11\n" +
+	"\rTORPEDO_TUBES\x10\x03\x12\x12\n" +
+	"\x0ePHASER_CONTROL\x10\x04\x12\x15\n" +
+	"\x11DEFLECTOR_SHIELDS\x10\x05\x12\f\n" +
+	"\bCOMPUTER\x10\x06\x12\x10\n" +
+	"\fLIFE_SUPPORT\x10\a\x12\x12\n" +
+	"\x0eSUBSPACE_RADIO\x10\b\x12\x10\n" +
+	"\fTRACTOR_BEAM\x10\t\x12\v\n" +
+	"\aSENSORS\x10\n" +
+	"\"H\n" +
+	"\tCondition\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x0f\n" +
+	"\vOPERATIONAL\x10\x01\x12\f\n" +
+	"\bDEGRADED\x10\x02\x12\x0f\n" +
+	"\vINOPERATIVE\x10\x03\"A\n" +
+	"\tShipStore\x12\x18\n" +
+	"\acurrent\x18\x01 \x01(\x03R\acurrent\x12\x1a\n" +
+	"\bcapacity\x18\x02 \x01(\x03R\bcapacity\"\xc4\v\n" +
+	"\x15GetShipStatusResponse\x12\x12\n" +
+	"\x04tick\x18\x01 \x01(\x03R\x04tick\x12\x1b\n" +
+	"\tship_name\x18\x02 \x01(\tR\bshipName\x12,\n" +
+	"\x04side\x18\x03 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12K\n" +
+	"\aprofile\x18\x04 \x01(\x0e21.cyclops.session.v1.GetShipStatusResponse.ProfileR\aprofile\x128\n" +
+	"\bposition\x18\x05 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x125\n" +
+	"\x06energy\x18\x06 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\x06energy\x127\n" +
+	"\ashields\x18\a \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\ashields\x12%\n" +
+	"\x0eshields_raised\x18\b \x01(\bR\rshieldsRaised\x12:\n" +
+	"\x19effective_shield_fraction\x18\t \x01(\x01R\x17effectiveShieldFraction\x12\x1f\n" +
+	"\vhull_damage\x18\n" +
+	" \x01(\x03R\n" +
+	"hullDamage\x12#\n" +
+	"\rhull_capacity\x18\v \x01(\x03R\fhullCapacity\x12\x1a\n" +
+	"\bdisabled\x18\f \x01(\bR\bdisabled\x12!\n" +
+	"\fyellow_alert\x18\r \x01(\bR\vyellowAlert\x12\x1b\n" +
+	"\tred_alert\x18\x0e \x01(\bR\bredAlert\x12\x16\n" +
+	"\x06docked\x18\x0f \x01(\bR\x06docked\x12#\n" +
+	"\rradio_enabled\x18\x10 \x01(\bR\fradioEnabled\x12%\n" +
+	"\x0eacheron_device\x18\x11 \x01(\bR\racheronDevice\x12\x18\n" +
+	"\acloaked\x18\x12 \x01(\bR\acloaked\x12;\n" +
+	"\ttorpedoes\x18\x13 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\ttorpedoes\x123\n" +
+	"\x05mines\x18\x14 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\x05mines\x12J\n" +
+	"\x11reserve_torpedoes\x18\x15 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\x10reserveTorpedoes\x12B\n" +
+	"\rreserve_mines\x18\x16 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\freserveMines\x12'\n" +
+	"\x0fcritical_damage\x18\x17 \x01(\x03R\x0ecriticalDamage\x12C\n" +
+	"\n" +
+	"subsystems\x18\x18 \x03(\v2#.cyclops.session.v1.SubsystemReportR\n" +
+	"subsystems\x12O\n" +
+	"\x14life_support_reserve\x18\x19 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\x12lifeSupportReserve\x129\n" +
+	"\x16life_support_countdown\x18\x1a \x01(\x03H\x00R\x14lifeSupportCountdown\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"warp_range\x18\x1b \x01(\x05R\twarpRange\x12!\n" +
+	"\fsensor_range\x18\x1c \x01(\x05R\vsensorRange\x12\x1f\n" +
+	"\vtow_partner\x18\x1d \x01(\tR\n" +
+	"towPartner\"X\n" +
+	"\aProfile\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\t\n" +
+	"\x05SCOUT\x10\x01\x12\v\n" +
+	"\aFIGHTER\x10\x02\x12\v\n" +
+	"\aTRAINER\x10\x03\x12\t\n" +
+	"\x05MINER\x10\x04\x12\f\n" +
+	"\bFLAGSHIP\x10\x05B\x19\n" +
+	"\x17_life_support_countdown\"\xd7\x01\n" +
+	"\x0fDockShipRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12@\n" +
+	"\finstallation\x18\x04 \x01(\v2\x1c.cyclops.session.v1.PositionR\finstallation\x12#\n" +
+	"\rflagship_name\x18\x05 \x01(\tR\fflagshipName\"\xd2\x03\n" +
+	"\x10DockShipResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x12@\n" +
+	"\finstallation\x18\x02 \x01(\v2\x1c.cyclops.session.v1.PositionR\finstallation\x120\n" +
+	"\x14ship_energy_received\x18\x03 \x01(\x03R\x12shipEnergyReceived\x124\n" +
+	"\x16shield_energy_received\x18\x04 \x01(\x03R\x14shieldEnergyReceived\x12-\n" +
+	"\x12torpedoes_received\x18\x05 \x01(\x03R\x11torpedoesReceived\x12%\n" +
+	"\x0emines_received\x18\x06 \x01(\x03R\rminesReceived\x12<\n" +
+	"\x1areserve_torpedoes_received\x18\a \x01(\x03R\x18reserveTorpedoesReceived\x124\n" +
+	"\x16reserve_mines_received\x18\b \x01(\x03R\x14reserveMinesReceived\x12#\n" +
+	"\rflagship_name\x18\t \x01(\tR\fflagshipName\"\xc6\x01\n" +
+	"\vDockFailure\x12>\n" +
+	"\x06reason\x18\x01 \x01(\x0e2&.cyclops.session.v1.DockFailure.ReasonR\x06reason\"w\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fINVALID_REQUEST\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x03\x12\r\n" +
+	"\tCANCELLED\x10\x04\x12\x0f\n" +
+	"\vUNAVAILABLE\x10\x05\x12\v\n" +
+	"\aCLOAKED\x10\x06\"\xd1\x01\n" +
+	"\x15TransferEnergyRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12.\n" +
+	"\x13recipient_ship_name\x18\x04 \x01(\tR\x11recipientShipName\x12)\n" +
+	"\x10energy_requested\x18\x05 \x01(\x03R\x0fenergyRequested\"\x8f\x01\n" +
+	"\x16TransferEnergyResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x12%\n" +
+	"\x0eenergy_debited\x18\x02 \x01(\x03R\renergyDebited\x12'\n" +
+	"\x0fenergy_received\x18\x03 \x01(\x03R\x0eenergyReceived\"\xde\x01\n" +
+	"\x15TransferEnergyFailure\x12H\n" +
+	"\x06reason\x18\x01 \x01(\x0e20.cyclops.session.v1.TransferEnergyFailure.ReasonR\x06reason\"{\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fINVALID_REQUEST\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x03\x12\r\n" +
+	"\tCANCELLED\x10\x04\x12\x0f\n" +
+	"\vUNAVAILABLE\x10\x05\x12\x0f\n" +
+	"\vNO_DELIVERY\x10\x06\"\xff\x01\n" +
+	"\x11FirePhaserRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12\x1d\n" +
+	"\tship_name\x18\x04 \x01(\tH\x00R\bshipName\x12:\n" +
+	"\bposition\x18\x05 \x01(\v2\x1c.cyclops.session.v1.PositionH\x00R\bposition\x12\x1b\n" +
+	"\x06energy\x18\x06 \x01(\x05H\x01R\x06energy\x88\x01\x01B\b\n" +
+	"\x06targetB\t\n" +
+	"\a_energy\"\x9a\x01\n" +
+	"\x12FirePhaserResponse\x125\n" +
+	"\x05event\x18\x01 \x01(\v2\x1f.cyclops.session.v1.CombatEventR\x05event\x12%\n" +
+	"\x0eenergy_debited\x18\x02 \x01(\x03R\renergyDebited\x12&\n" +
+	"\x0fbank_ready_tick\x18\x03 \x01(\x03R\rbankReadyTick\"\x84\x02\n" +
+	"\rPhaserFailure\x12@\n" +
+	"\x06reason\x18\x01 \x01(\x0e2(.cyclops.session.v1.PhaserFailure.ReasonR\x06reason\"\xb0\x01\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fINVALID_REQUEST\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x03\x12\r\n" +
+	"\tCANCELLED\x10\x04\x12\x0f\n" +
+	"\vUNAVAILABLE\x10\x05\x12\f\n" +
+	"\bFRIENDLY\x10\x06\x12\x11\n" +
+	"\rINVALID_POWER\x10\a\x12\r\n" +
+	"\tNO_ENERGY\x10\b\x12\x14\n" +
+	"\x10CONTROL_DISABLED\x10\t\"j\n" +
+	"\x11CombatParticipant\x12\x1b\n" +
+	"\tship_name\x18\x01 \x01(\tR\bshipName\x128\n" +
+	"\bposition\x18\x02 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\"\xbd\t\n" +
+	"\vCombatEvent\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
+	"\x04tick\x18\x02 \x01(\x03R\x04tick\x12>\n" +
+	"\x06weapon\x18\x03 \x01(\x0e2&.cyclops.session.v1.CombatEvent.WeaponR\x06weapon\x12A\n" +
+	"\battacker\x18\x04 \x01(\v2%.cyclops.session.v1.CombatParticipantR\battacker\x12=\n" +
+	"\x06target\x18\x05 \x01(\v2%.cyclops.session.v1.CombatParticipantR\x06target\x12\x10\n" +
+	"\x03hit\x18\x06 \x01(\bR\x03hit\x12$\n" +
+	"\vhull_damage\x18\a \x01(\x03H\x00R\n" +
+	"hullDamage\x88\x01\x01\x121\n" +
+	"\x12shield_energy_lost\x18\b \x01(\x03H\x01R\x10shieldEnergyLost\x88\x01\x01\x12?\n" +
+	"\x19shield_fraction_remaining\x18\t \x01(\x01H\x02R\x17shieldFractionRemaining\x88\x01\x01\x12.\n" +
+	"\x10target_destroyed\x18\n" +
+	" \x01(\bH\x03R\x0ftargetDestroyed\x88\x01\x01\x12A\n" +
+	"\aoutcome\x18\v \x01(\x0e2'.cyclops.session.v1.CombatEvent.OutcomeR\aoutcome\x124\n" +
+	"\x06impact\x18\f \x01(\v2\x1c.cyclops.session.v1.PositionR\x06impact\x12F\n" +
+	"\x10incoming_bearing\x18\r \x01(\x0e2\x1b.cyclops.session.v1.HeadingR\x0fincomingBearing\x12%\n" +
+	"\x0eincoming_range\x18\x0e \x01(\x05R\rincomingRange\x12K\n" +
+	"\finstallation\x18\x0f \x01(\v2'.cyclops.session.v1.InstallationDefenseR\finstallation\x12.\n" +
+	"\x10shutdown_seconds\x18\x10 \x01(\x03H\x04R\x0fshutdownSeconds\x88\x01\x01\"_\n" +
+	"\x06Weapon\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\n" +
+	"\n" +
+	"\x06PHASER\x10\x01\x12\v\n" +
+	"\aTORPEDO\x10\x02\x12\b\n" +
+	"\x04NOVA\x10\x03\x12\b\n" +
+	"\x04MINE\x10\x04\x12\x17\n" +
+	"\x13INSTALLATION_PHASER\x10\x05\"\xb6\x01\n" +
+	"\aOutcome\x12\x17\n" +
+	"\x13UNSPECIFIED_OUTCOME\x10\x00\x12\n" +
+	"\n" +
+	"\x06IMPACT\x10\x01\x12\r\n" +
+	"\tDEFLECTED\x10\x02\x12\f\n" +
+	"\bABSORBED\x10\x03\x12\n" +
+	"\n" +
+	"\x06MISSED\x10\x04\x12\f\n" +
+	"\bINCOMING\x10\x05\x12\x11\n" +
+	"\rGATE_DISABLED\x10\x06\x12\x11\n" +
+	"\rGATE_RESTORED\x10\a\x12\x14\n" +
+	"\x10ACHERON_ACTIVITY\x10\b\x12\x13\n" +
+	"\x0fSERVER_SHUTDOWN\x10\tB\x0e\n" +
+	"\f_hull_damageB\x15\n" +
+	"\x13_shield_energy_lostB\x1c\n" +
+	"\x1a_shield_fraction_remainingB\x13\n" +
+	"\x11_target_destroyedB\x13\n" +
+	"\x11_shutdown_seconds\"t\n" +
+	"\x17ListCombatEventsRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x19\n" +
+	"\bafter_id\x18\x03 \x01(\x04R\aafterId\"\xe2\x01\n" +
+	"\x18ListCombatEventsResponse\x127\n" +
+	"\x06events\x18\x01 \x03(\v2\x1f.cyclops.session.v1.CombatEventR\x06events\x12.\n" +
+	"\x10shutdown_seconds\x18\x04 \x01(\x03H\x00R\x0fshutdownSeconds\x88\x01\x01\x12\x1b\n" +
+	"\tlatest_id\x18\x02 \x01(\x04R\blatestId\x12+\n" +
+	"\x11history_truncated\x18\x03 \x01(\bR\x10historyTruncatedB\x13\n" +
+	"\x11_shutdown_seconds\"s\n" +
+	"\vQuitFailure\x12>\n" +
+	"\x06reason\x18\x01 \x01(\x0e2&.cyclops.session.v1.QuitFailure.ReasonR\x06reason\"$\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\r\n" +
+	"\tRED_ALERT\x10\x01\"\x81\x02\n" +
+	"\rShieldRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12@\n" +
+	"\x06action\x18\x04 \x01(\x0e2(.cyclops.session.v1.ShieldRequest.ActionR\x06action\x12\x14\n" +
+	"\x05units\x18\x05 \x01(\x05R\x05units\"9\n" +
+	"\x06Action\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\x06\n" +
+	"\x02UP\x10\x01\x12\b\n" +
+	"\x04DOWN\x10\x02\x12\f\n" +
+	"\bTRANSFER\x10\x03\"\xe9\x01\n" +
+	"\x0eShieldResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x12\x16\n" +
+	"\x06raised\x18\x02 \x01(\bR\x06raised\x12\x1f\n" +
+	"\vship_energy\x18\x03 \x01(\x03R\n" +
+	"shipEnergy\x12#\n" +
+	"\rshield_energy\x18\x04 \x01(\x03R\fshieldEnergy\x12%\n" +
+	"\x0eenergy_debited\x18\x05 \x01(\x03R\renergyDebited\x12+\n" +
+	"\x11units_transferred\x18\x06 \x01(\x03R\x10unitsTransferred\"\xa7\x01\n" +
+	"\x0eTorpedoRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x126\n" +
+	"\atargets\x18\x04 \x03(\v2\x1c.cyclops.session.v1.PositionR\atargets\"\xa3\x01\n" +
+	"\x0fTorpedoResponse\x12\x1a\n" +
+	"\blaunched\x18\x01 \x01(\x05R\blaunched\x121\n" +
+	"\x14remaining_ammunition\x18\x02 \x01(\x05R\x13remainingAmmunition\x12%\n" +
+	"\x0ecompleted_tick\x18\x03 \x01(\x03R\rcompletedTick\x12\x1a\n" +
+	"\bmisfired\x18\x04 \x01(\bR\bmisfired\"\xbf\x02\n" +
+	"\x12WeaponOrderFailure\x12E\n" +
+	"\x06reason\x18\x01 \x01(\x0e2-.cyclops.session.v1.WeaponOrderFailure.ReasonR\x06reason\"\xe1\x01\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fINVALID_REQUEST\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x03\x12\r\n" +
+	"\tCANCELLED\x10\x04\x12\x0f\n" +
+	"\vUNAVAILABLE\x10\x05\x12\r\n" +
+	"\tNO_ENERGY\x10\x06\x12\x13\n" +
+	"\x0fDEVICE_DISABLED\x10\a\x12\x11\n" +
+	"\rNO_AMMUNITION\x10\b\x12\r\n" +
+	"\tNOT_MINER\x10\t\x12\v\n" +
+	"\aCLOAKED\x10\n" +
+	"\x12\x0e\n" +
+	"\n" +
+	"BASE_LIMIT\x10\v\x12\x12\n" +
+	"\x0eTARGET_CHANGED\x10\f\"\xcc\x01\n" +
+	"\x0fDropMineRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12>\n" +
+	"\vdestination\x18\x04 \x01(\v2\x1c.cyclops.session.v1.PositionR\vdestination\x12\x1a\n" +
+	"\brelative\x18\x05 \x01(\bR\brelative\"\xfd\x01\n" +
+	"\x10DropMineResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x128\n" +
+	"\bposition\x18\x02 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12A\n" +
+	"\rmine_position\x18\x03 \x01(\v2\x1c.cyclops.session.v1.PositionR\fminePosition\x12'\n" +
+	"\x0fremaining_mines\x18\x04 \x01(\x05R\x0eremainingMines\x12\x1c\n" +
+	"\tdestroyed\x18\x05 \x01(\bR\tdestroyed\"7\n" +
+	"\x16GetCombatScoresRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\"\xb3\x06\n" +
+	"\x17GetCombatScoresResponse\x12L\n" +
+	"\aplayers\x18\x01 \x03(\v22.cyclops.session.v1.GetCombatScoresResponse.PlayerR\aplayers\x12Q\n" +
+	"\n" +
+	"federation\x18\x02 \x01(\v21.cyclops.session.v1.GetCombatScoresResponse.TotalR\n" +
+	"federation\x12I\n" +
+	"\x06empire\x18\x03 \x01(\v21.cyclops.session.v1.GetCombatScoresResponse.TotalR\x06empire\x12K\n" +
+	"\aacheron\x18\x04 \x01(\v21.cyclops.session.v1.GetCombatScoresResponse.TotalR\aacheron\x1a\xab\x01\n" +
+	"\x05Total\x12#\n" +
+	"\rdamage_tenths\x18\x01 \x01(\x03R\fdamageTenths\x12-\n" +
+	"\x12destruction_tenths\x18\x02 \x01(\x03R\x11destructionTenths\x12!\n" +
+	"\ftotal_tenths\x18\x03 \x01(\x03R\vtotalTenths\x12+\n" +
+	"\x11objectives_tenths\x18\x04 \x01(\x03R\x10objectivesTenths\x1a\xe6\x01\n" +
+	"\x06Player\x12\x1f\n" +
+	"\vplayer_name\x18\x01 \x01(\tR\n" +
+	"playerName\x12,\n" +
+	"\x04side\x18\x02 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12D\n" +
+	"\x04rank\x18\x03 \x01(\x0e20.cyclops.session.v1.GetCombatScoresResponse.RankR\x04rank\x12G\n" +
+	"\x05score\x18\x04 \x01(\v21.cyclops.session.v1.GetCombatScoresResponse.TotalR\x05score\"H\n" +
+	"\x04Rank\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\t\n" +
+	"\x05CADET\x10\x01\x12\x0e\n" +
+	"\n" +
+	"LIEUTENANT\x10\x02\x12\v\n" +
+	"\aCAPTAIN\x10\x03\x12\v\n" +
+	"\aADMIRAL\x10\x04\"\xc1\x02\n" +
+	"\x13PlanetActionRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12F\n" +
+	"\x06action\x18\x04 \x01(\x0e2..cyclops.session.v1.PlanetActionRequest.ActionR\x06action\x124\n" +
+	"\x06planet\x18\x05 \x01(\v2\x1c.cyclops.session.v1.PositionR\x06planet\x12\x1a\n" +
+	"\brelative\x18\x06 \x01(\bR\brelative\"1\n" +
+	"\x06Action\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\v\n" +
+	"\aCAPTURE\x10\x01\x12\t\n" +
+	"\x05BUILD\x10\x02\"\x8a\x03\n" +
+	"\x14PlanetActionResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x128\n" +
+	"\bposition\x18\x02 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12.\n" +
+	"\x05owner\x18\x03 \x01(\x0e2\x18.cyclops.session.v1.SideR\x05owner\x12\x16\n" +
+	"\x06builds\x18\x04 \x01(\x05R\x06builds\x12\x1a\n" +
+	"\bstarbase\x18\x05 \x01(\bR\bstarbase\x12+\n" +
+	"\x11device_discovered\x18\x06 \x01(\bR\x10deviceDiscovered\x12%\n" +
+	"\x0eship_destroyed\x18\a \x01(\bR\rshipDestroyed\x12%\n" +
+	"\x0eenergy_debited\x18\b \x01(\x03R\renergyDebited\x122\n" +
+	"\x15points_awarded_tenths\x18\t \x01(\x03R\x13pointsAwardedTenths\"\xe6\x01\n" +
+	"\x13InstallationDefense\x128\n" +
+	"\bposition\x18\x01 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12,\n" +
+	"\x04side\x18\x02 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12\x16\n" +
+	"\x06builds\x18\x03 \x01(\x05R\x06builds\x12\x1a\n" +
+	"\bstarbase\x18\x04 \x01(\bR\bstarbase\x12\x14\n" +
+	"\x05power\x18\x05 \x01(\x03R\x05power\x12\x1d\n" +
+	"\n" +
+	"final_shot\x18\x06 \x01(\bR\tfinalShot\"\xc0\x02\n" +
+	"\fRadioRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12?\n" +
+	"\x06action\x18\x04 \x01(\x0e2'.cyclops.session.v1.RadioRequest.ActionR\x06action\x12\x1e\n" +
+	"\n" +
+	"recipients\x18\x05 \x03(\tR\n" +
+	"recipients\x12\x18\n" +
+	"\amessage\x18\x06 \x01(\tR\amessage\"V\n" +
+	"\x06Action\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\x06\n" +
+	"\x02ON\x10\x01\x12\a\n" +
+	"\x03OFF\x10\x02\x12\a\n" +
+	"\x03GAG\x10\x03\x12\t\n" +
+	"\x05UNGAG\x10\x04\x12\b\n" +
+	"\x04TELL\x10\x05\x12\f\n" +
+	"\bDISTRESS\x10\x06\"\x91\x02\n" +
+	"\rRadioResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x12@\n" +
+	"\x06result\x18\x02 \x01(\x0e2(.cyclops.session.v1.RadioResponse.ResultR\x06result\x12#\n" +
+	"\rradio_enabled\x18\x03 \x01(\bR\fradioEnabled\"r\n" +
+	"\x06Result\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\x14\n" +
+	"\x10SETTINGS_UPDATED\x10\x01\x12\x0f\n" +
+	"\vTRANSMITTED\x10\x02\x12\x17\n" +
+	"\x13TRANSMISSION_FAILED\x10\x03\x12\x17\n" +
+	"\x13ACHERON_UNAVAILABLE\x10\x04\"S\n" +
+	"\x11WatchRadioRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\"\xb7\x03\n" +
+	"\x0eDistressReport\x128\n" +
+	"\bposition\x18\x01 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x125\n" +
+	"\x06energy\x18\x02 \x01(\v2\x1d.cyclops.session.v1.ShipStoreR\x06energy\x12\x1f\n" +
+	"\vhull_damage\x18\x03 \x01(\x03R\n" +
+	"hullDamage\x12#\n" +
+	"\rhull_capacity\x18\x04 \x01(\x03R\fhullCapacity\x12'\n" +
+	"\x0fshield_fraction\x18\x05 \x01(\x01R\x0eshieldFraction\x12%\n" +
+	"\x0eshields_raised\x18\x06 \x01(\bR\rshieldsRaised\x12T\n" +
+	"\x0ewarp_condition\x18\a \x01(\x0e2-.cyclops.session.v1.SubsystemReport.ConditionR\rwarpCondition\x121\n" +
+	"\x12life_support_ticks\x18\b \x01(\x03H\x00R\x10lifeSupportTicks\x88\x01\x01B\x15\n" +
+	"\x13_life_support_ticks\"\xa8\x02\n" +
+	"\n" +
+	"RadioEvent\x127\n" +
+	"\x04kind\x18\x01 \x01(\x0e2#.cyclops.session.v1.RadioEvent.KindR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\x04R\x02id\x12\x12\n" +
+	"\x04tick\x18\x03 \x01(\x03R\x04tick\x12(\n" +
+	"\x10sender_ship_name\x18\x04 \x01(\tR\x0esenderShipName\x12\x18\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\x12>\n" +
+	"\bdistress\x18\x06 \x01(\v2\".cyclops.session.v1.DistressReportR\bdistress\"9\n" +
+	"\x04Kind\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\t\n" +
+	"\x05READY\x10\x01\x12\v\n" +
+	"\aMESSAGE\x10\x02\x12\f\n" +
+	"\bDISTRESS\x10\x03\"\x94\x04\n" +
+	"\x17TeamIntelligenceRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12O\n" +
+	"\bsections\x18\x03 \x03(\x0e23.cyclops.session.v1.TeamIntelligenceRequest.SectionR\bsections\x12J\n" +
+	"\x11installation_side\x18\x04 \x01(\x0e2\x18.cyclops.session.v1.SideH\x00R\x10installationSide\x88\x01\x01\x12Q\n" +
+	"\x15installation_position\x18\x05 \x01(\v2\x1c.cyclops.session.v1.PositionR\x14installationPosition\x12&\n" +
+	"\fmax_distance\x18\x06 \x01(\x05H\x01R\vmaxDistance\x88\x01\x01\x12!\n" +
+	"\fclosest_ship\x18\a \x01(\bR\vclosestShip\"W\n" +
+	"\aSection\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\v\n" +
+	"\aPLANETS\x10\x01\x12\r\n" +
+	"\tSTARBASES\x10\x02\x12\x12\n" +
+	"\x0eFRIENDLY_SHIPS\x10\x03\x12\v\n" +
+	"\aSUMMARY\x10\x04B\x14\n" +
+	"\x12_installation_sideB\x0f\n" +
+	"\r_max_distance\"\x94\x02\n" +
+	"\x10TeamInstallation\x128\n" +
+	"\bposition\x18\x01 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12=\n" +
+	"\x04kind\x18\x02 \x01(\x0e2).cyclops.session.v1.TeamInstallation.KindR\x04kind\x12,\n" +
+	"\x04side\x18\x03 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12\x1b\n" +
+	"\x06builds\x18\x04 \x01(\x05H\x00R\x06builds\x88\x01\x01\"1\n" +
+	"\x04Kind\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\n" +
+	"\n" +
+	"\x06PLANET\x10\x01\x12\f\n" +
+	"\bSTARBASE\x10\x02B\t\n" +
+	"\a_builds\"\xad\x02\n" +
+	"\x12FriendlyShipReport\x12\x1b\n" +
+	"\tship_name\x18\x01 \x01(\tR\bshipName\x12E\n" +
+	"\x06source\x18\x02 \x01(\x0e2-.cyclops.session.v1.FriendlyShipReport.SourceR\x06source\x128\n" +
+	"\bposition\x18\x03 \x01(\v2\x1c.cyclops.session.v1.PositionR\bposition\x12,\n" +
+	"\x0fshield_fraction\x18\x04 \x01(\x01H\x00R\x0eshieldFraction\x88\x01\x01\"7\n" +
+	"\x06Source\x12\x0f\n" +
+	"\vUNAVAILABLE\x10\x00\x12\x11\n" +
+	"\rLOCAL_SENSORS\x10\x01\x12\t\n" +
+	"\x05RADIO\x10\x02B\x12\n" +
+	"\x10_shield_fraction\"\xd8\x05\n" +
+	"\x18TeamIntelligenceResponse\x12\x12\n" +
+	"\x04tick\x18\x01 \x01(\x03R\x04tick\x129\n" +
+	"\vviewer_side\x18\x02 \x01(\x0e2\x18.cyclops.session.v1.SideR\n" +
+	"viewerSide\x12J\n" +
+	"\rinstallations\x18\x03 \x03(\v2$.cyclops.session.v1.TeamInstallationR\rinstallations\x12M\n" +
+	"\x0efriendly_ships\x18\x04 \x03(\v2&.cyclops.session.v1.FriendlyShipReportR\rfriendlyShips\x12N\n" +
+	"\asummary\x18\x05 \x01(\v24.cyclops.session.v1.TeamIntelligenceResponse.SummaryR\asummary\x1a\x84\x01\n" +
+	"\x06Counts\x12,\n" +
+	"\x04side\x18\x01 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12\x14\n" +
+	"\x05ships\x18\x02 \x01(\x05R\x05ships\x12\x1c\n" +
+	"\tstarbases\x18\x03 \x01(\x05R\tstarbases\x12\x18\n" +
+	"\aplanets\x18\x04 \x01(\x05R\aplanets\x1a\xfa\x01\n" +
+	"\aSummary\x12S\n" +
+	"\n" +
+	"federation\x18\x01 \x01(\v23.cyclops.session.v1.TeamIntelligenceResponse.CountsR\n" +
+	"federation\x12K\n" +
+	"\x06empire\x18\x02 \x01(\v23.cyclops.session.v1.TeamIntelligenceResponse.CountsR\x06empire\x12M\n" +
+	"\aneutral\x18\x03 \x01(\v23.cyclops.session.v1.TeamIntelligenceResponse.CountsR\aneutral\"\xc0\x01\n" +
+	"\x17TeamIntelligenceFailure\x12J\n" +
+	"\x06reason\x18\x01 \x01(\x0e22.cyclops.session.v1.TeamIntelligenceFailure.ReasonR\x06reason\"Y\n" +
+	"\x06Reason\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fINVALID_REQUEST\x10\x01\x12\x0e\n" +
+	"\n" +
+	"NOT_ACTIVE\x10\x02\x12\x0e\n" +
+	"\n" +
+	"QUEUE_FULL\x10\x03\x12\r\n" +
+	"\tCANCELLED\x10\x04\"\x12\n" +
+	"\x10HonorRollRequest\"\x82\x02\n" +
+	"\n" +
+	"HonorEntry\x12\x1f\n" +
+	"\vplayer_name\x18\x01 \x01(\tR\n" +
+	"playerName\x12,\n" +
+	"\x04side\x18\x02 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12!\n" +
+	"\fscore_tenths\x18\x03 \x01(\x03R\vscoreTenths\x125\n" +
+	"\bended_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\aendedAt\x12K\n" +
+	"\x0fcontroller_type\x18\x05 \x01(\x0e2\".cyclops.session.v1.ControllerTypeR\x0econtrollerType\"M\n" +
+	"\x11HonorRollResponse\x128\n" +
+	"\aentries\x18\x01 \x03(\v2\x1e.cyclops.session.v1.HonorEntryR\aentries\")\n" +
+	"\x11ChroniclesRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\rR\x05limit\"\x80\x03\n" +
+	"\x0eGameStatistics\x12-\n" +
+	"\x12ships_commissioned\x18\x01 \x01(\x05R\x11shipsCommissioned\x12\x1d\n" +
+	"\n" +
+	"ships_lost\x18\x02 \x01(\x05R\tshipsLost\x122\n" +
+	"\x15enemy_ships_destroyed\x18\x03 \x01(\x05R\x13enemyShipsDestroyed\x128\n" +
+	"\x18friendly_ships_destroyed\x18\x04 \x01(\x05R\x16friendlyShipsDestroyed\x12-\n" +
+	"\x12acherons_destroyed\x18\x05 \x01(\x05R\x11acheronsDestroyed\x12/\n" +
+	"\x13starbases_destroyed\x18\x06 \x01(\x05R\x12starbasesDestroyed\x12)\n" +
+	"\x10planets_captured\x18\a \x01(\x05R\x0fplanetsCaptured\x12'\n" +
+	"\x0fstarbases_built\x18\b \x01(\x05R\x0estarbasesBuilt\"\xda\x02\n" +
+	"\x0fChroniclePlayer\x12\x1f\n" +
+	"\vplayer_name\x18\x01 \x01(\tR\n" +
+	"playerName\x12,\n" +
+	"\x04side\x18\x02 \x01(\x0e2\x18.cyclops.session.v1.SideR\x04side\x12!\n" +
+	"\fscore_tenths\x18\x03 \x01(\x03R\vscoreTenths\x12D\n" +
+	"\x04rank\x18\x04 \x01(\x0e20.cyclops.session.v1.GetCombatScoresResponse.RankR\x04rank\x12K\n" +
+	"\x0fcontroller_type\x18\x05 \x01(\x0e2\".cyclops.session.v1.ControllerTypeR\x0econtrollerType\x12B\n" +
+	"\n" +
+	"statistics\x18\x06 \x01(\v2\".cyclops.session.v1.GameStatisticsR\n" +
+	"statistics\"\x9f\x05\n" +
+	"\rChronicleGame\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x129\n" +
+	"\n" +
+	"started_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x125\n" +
+	"\bended_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\aendedAt\x12C\n" +
+	"\aoutcome\x18\x04 \x01(\x0e2).cyclops.session.v1.ChronicleGame.OutcomeR\aoutcome\x12;\n" +
+	"\fwinning_side\x18\x05 \x01(\x0e2\x18.cyclops.session.v1.SideR\vwinningSide\x12+\n" +
+	"\x11federation_tenths\x18\x06 \x01(\x03R\x10federationTenths\x12#\n" +
+	"\rempire_tenths\x18\a \x01(\x03R\fempireTenths\x12%\n" +
+	"\x0eacheron_tenths\x18\b \x01(\x03R\racheronTenths\x12)\n" +
+	"\x10federation_ships\x18\t \x01(\x05R\x0ffederationShips\x12!\n" +
+	"\fempire_ships\x18\n" +
+	" \x01(\x05R\vempireShips\x12%\n" +
+	"\x0ehighest_scorer\x18\v \x01(\tR\rhighestScorer\x12=\n" +
+	"\aplayers\x18\f \x03(\v2#.cyclops.session.v1.ChroniclePlayerR\aplayers\"N\n" +
+	"\aOutcome\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\f\n" +
+	"\bCONQUEST\x10\x01\x12\b\n" +
+	"\x04DRAW\x10\x02\x12\r\n" +
+	"\tABANDONED\x10\x03\x12\x0f\n" +
+	"\vINTERRUPTED\x10\x04\"M\n" +
+	"\x12ChroniclesResponse\x127\n" +
+	"\x05games\x18\x01 \x03(\v2!.cyclops.session.v1.ChronicleGameR\x05games\"\xbf\x01\n" +
+	"\x11ActivationFailure\x12S\n" +
+	"\fcurrent_rank\x18\x01 \x01(\x0e20.cyclops.session.v1.GetCombatScoresResponse.RankR\vcurrentRank\x12U\n" +
+	"\rrequired_rank\x18\x02 \x01(\x0e20.cyclops.session.v1.GetCombatScoresResponse.RankR\frequiredRank\"\xa8\x01\n" +
+	"\x11RepairShipRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12\x18\n" +
+	"\x06amount\x18\x04 \x01(\x03H\x00R\x06amount\x12\x12\n" +
+	"\x03all\x18\x05 \x01(\bH\x00R\x03allB\x06\n" +
+	"\x04work\"\xcc\x01\n" +
+	"\x12RepairShipResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x12#\n" +
+	"\rcapped_amount\x18\x02 \x01(\x03R\fcappedAmount\x12%\n" +
+	"\x0epoints_applied\x18\x03 \x01(\x03R\rpointsApplied\x12C\n" +
+	"\n" +
+	"subsystems\x18\x04 \x03(\v2#.cyclops.session.v1.SubsystemReportR\n" +
+	"subsystems\"\xc1\x01\n" +
+	"\x0eTractorRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x1f\n" +
+	"\vplayer_name\x18\x02 \x01(\tR\n" +
+	"playerName\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12*\n" +
+	"\x10target_ship_name\x18\x04 \x01(\tH\x00R\x0etargetShipName\x12\x1a\n" +
+	"\arelease\x18\x05 \x01(\bH\x00R\areleaseB\b\n" +
+	"\x06action\"Y\n" +
+	"\x0fTractorResponse\x12%\n" +
+	"\x0ecompleted_tick\x18\x01 \x01(\x03R\rcompletedTick\x12\x1f\n" +
+	"\vtow_partner\x18\x02 \x01(\tR\n" +
+	"towPartner*{\n" +
 	"\fSessionState\x12\x1d\n" +
 	"\x19SESSION_STATE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15SESSION_STATE_WAITING\x10\x01\x12\x18\n" +
@@ -1680,13 +9081,55 @@ const file_proto_session_v1_session_proto_rawDesc = "" +
 	"\x15LOBBY_COMMAND_SUMMARY\x10\x05\x12\x16\n" +
 	"\x12LOBBY_COMMAND_TIME\x10\x06\x12\x17\n" +
 	"\x13LOBBY_COMMAND_GRIPE\x10\a\x12\x16\n" +
-	"\x12LOBBY_COMMAND_QUIT\x10\b2\xe3\x05\n" +
+	"\x12LOBBY_COMMAND_QUIT\x10\b*x\n" +
+	"\fMovementMode\x12\x1d\n" +
+	"\x19MOVEMENT_MODE_UNSPECIFIED\x10\x00\x12\x16\n" +
+	"\x12MOVEMENT_MODE_MOVE\x10\x01\x12\x19\n" +
+	"\x15MOVEMENT_MODE_IMPULSE\x10\x02\x12\x16\n" +
+	"\x12MOVEMENT_MODE_GATE\x10\x03*\x88\x01\n" +
+	"\aHeading\x12\x17\n" +
+	"\x13HEADING_UNSPECIFIED\x10\x00\x12\b\n" +
+	"\x04EAST\x10\x01\x12\r\n" +
+	"\tNORTHEAST\x10\x02\x12\t\n" +
+	"\x05NORTH\x10\x03\x12\r\n" +
+	"\tNORTHWEST\x10\x04\x12\b\n" +
+	"\x04WEST\x10\x05\x12\r\n" +
+	"\tSOUTHWEST\x10\x06\x12\t\n" +
+	"\x05SOUTH\x10\a\x12\r\n" +
+	"\tSOUTHEAST\x10\b*k\n" +
+	"\x0eControllerType\x12\x1f\n" +
+	"\x1bCONTROLLER_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15CONTROLLER_TYPE_HUMAN\x10\x01\x12\x1d\n" +
+	"\x19CONTROLLER_TYPE_AUTOMATED\x10\x022\xd8\x13\n" +
 	"\x0eSessionService\x12d\n" +
 	"\rCreateSession\x12(.cyclops.session.v1.CreateSessionRequest\x1a).cyclops.session.v1.CreateSessionResponse\x12a\n" +
 	"\fListSessions\x12'.cyclops.session.v1.ListSessionsRequest\x1a(.cyclops.session.v1.ListSessionsResponse\x12^\n" +
 	"\vJoinSession\x12&.cyclops.session.v1.JoinSessionRequest\x1a'.cyclops.session.v1.JoinSessionResponse\x12a\n" +
 	"\fLobbyCommand\x12'.cyclops.session.v1.LobbyCommandRequest\x1a(.cyclops.session.v1.LobbyCommandResponse\x12a\n" +
-	"\fActivateShip\x12'.cyclops.session.v1.ActivateShipRequest\x1a(.cyclops.session.v1.ActivateShipResponse\x12s\n" +
+	"\fActivateShip\x12'.cyclops.session.v1.ActivateShipRequest\x1a(.cyclops.session.v1.ActivateShipResponse\x12U\n" +
+	"\bMoveShip\x12#.cyclops.session.v1.MoveShipRequest\x1a$.cyclops.session.v1.MoveShipResponse\x12I\n" +
+	"\x04Scan\x12\x1f.cyclops.session.v1.ScanRequest\x1a .cyclops.session.v1.ScanResponse\x12p\n" +
+	"\x13GetTeamIntelligence\x12+.cyclops.session.v1.TeamIntelligenceRequest\x1a,.cyclops.session.v1.TeamIntelligenceResponse\x12d\n" +
+	"\rGetShipStatus\x12(.cyclops.session.v1.GetShipStatusRequest\x1a).cyclops.session.v1.GetShipStatusResponse\x12U\n" +
+	"\bDockShip\x12#.cyclops.session.v1.DockShipRequest\x1a$.cyclops.session.v1.DockShipResponse\x12g\n" +
+	"\x0eTransferEnergy\x12).cyclops.session.v1.TransferEnergyRequest\x1a*.cyclops.session.v1.TransferEnergyResponse\x12[\n" +
+	"\n" +
+	"FirePhaser\x12%.cyclops.session.v1.FirePhaserRequest\x1a&.cyclops.session.v1.FirePhaserResponse\x12S\n" +
+	"\fRadioCommand\x12 .cyclops.session.v1.RadioRequest\x1a!.cyclops.session.v1.RadioResponse\x12U\n" +
+	"\n" +
+	"WatchRadio\x12%.cyclops.session.v1.WatchRadioRequest\x1a\x1e.cyclops.session.v1.RadioEvent0\x01\x12a\n" +
+	"\fPlanetAction\x12'.cyclops.session.v1.PlanetActionRequest\x1a(.cyclops.session.v1.PlanetActionResponse\x12U\n" +
+	"\bDropMine\x12#.cyclops.session.v1.DropMineRequest\x1a$.cyclops.session.v1.DropMineResponse\x12[\n" +
+	"\fGetHonorRoll\x12$.cyclops.session.v1.HonorRollRequest\x1a%.cyclops.session.v1.HonorRollResponse\x12^\n" +
+	"\rGetChronicles\x12%.cyclops.session.v1.ChroniclesRequest\x1a&.cyclops.session.v1.ChroniclesResponse\x12j\n" +
+	"\x0fGetCombatScores\x12*.cyclops.session.v1.GetCombatScoresRequest\x1a+.cyclops.session.v1.GetCombatScoresResponse\x12S\n" +
+	"\n" +
+	"SetShields\x12!.cyclops.session.v1.ShieldRequest\x1a\".cyclops.session.v1.ShieldResponse\x12[\n" +
+	"\n" +
+	"RepairShip\x12%.cyclops.session.v1.RepairShipRequest\x1a&.cyclops.session.v1.RepairShipResponse\x12R\n" +
+	"\aTractor\x12\".cyclops.session.v1.TractorRequest\x1a#.cyclops.session.v1.TractorResponse\x12X\n" +
+	"\rFireTorpedoes\x12\".cyclops.session.v1.TorpedoRequest\x1a#.cyclops.session.v1.TorpedoResponse\x12m\n" +
+	"\x10ListCombatEvents\x12+.cyclops.session.v1.ListCombatEventsRequest\x1a,.cyclops.session.v1.ListCombatEventsResponse\x12s\n" +
 	"\x12GetKillQueueStatus\x12-.cyclops.session.v1.GetKillQueueStatusRequest\x1a..cyclops.session.v1.GetKillQueueStatusResponse\x12m\n" +
 	"\x10GetSessionStatus\x12+.cyclops.session.v1.GetSessionStatusRequest\x1a,.cyclops.session.v1.GetSessionStatusResponseBBZ@github.com/guycole/daring-cyclops/gen/proto/session/v1;sessionv1b\x06proto3"
 
@@ -1702,77 +9145,324 @@ func file_proto_session_v1_session_proto_rawDescGZIP() []byte {
 	return file_proto_session_v1_session_proto_rawDescData
 }
 
-var file_proto_session_v1_session_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_proto_session_v1_session_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_proto_session_v1_session_proto_enumTypes = make([]protoimpl.EnumInfo, 34)
+var file_proto_session_v1_session_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
 var file_proto_session_v1_session_proto_goTypes = []any{
-	(SessionState)(0),                  // 0: cyclops.session.v1.SessionState
-	(GameMode)(0),                      // 1: cyclops.session.v1.GameMode
-	(Side)(0),                          // 2: cyclops.session.v1.Side
-	(PlayerState)(0),                   // 3: cyclops.session.v1.PlayerState
-	(LobbyCommand)(0),                  // 4: cyclops.session.v1.LobbyCommand
-	(*SessionConfig)(nil),              // 5: cyclops.session.v1.SessionConfig
-	(*SessionSummary)(nil),             // 6: cyclops.session.v1.SessionSummary
-	(*ShipSlot)(nil),                   // 7: cyclops.session.v1.ShipSlot
-	(*KillQueueEntry)(nil),             // 8: cyclops.session.v1.KillQueueEntry
-	(*SessionStatus)(nil),              // 9: cyclops.session.v1.SessionStatus
-	(*CreateSessionRequest)(nil),       // 10: cyclops.session.v1.CreateSessionRequest
-	(*CreateSessionResponse)(nil),      // 11: cyclops.session.v1.CreateSessionResponse
-	(*ListSessionsRequest)(nil),        // 12: cyclops.session.v1.ListSessionsRequest
-	(*ListSessionsResponse)(nil),       // 13: cyclops.session.v1.ListSessionsResponse
-	(*JoinSessionRequest)(nil),         // 14: cyclops.session.v1.JoinSessionRequest
-	(*JoinSessionResponse)(nil),        // 15: cyclops.session.v1.JoinSessionResponse
-	(*LobbyCommandRequest)(nil),        // 16: cyclops.session.v1.LobbyCommandRequest
-	(*LobbyCommandResponse)(nil),       // 17: cyclops.session.v1.LobbyCommandResponse
-	(*ActivateShipRequest)(nil),        // 18: cyclops.session.v1.ActivateShipRequest
-	(*ActivateShipResponse)(nil),       // 19: cyclops.session.v1.ActivateShipResponse
-	(*GetKillQueueStatusRequest)(nil),  // 20: cyclops.session.v1.GetKillQueueStatusRequest
-	(*GetKillQueueStatusResponse)(nil), // 21: cyclops.session.v1.GetKillQueueStatusResponse
-	(*GetSessionStatusRequest)(nil),    // 22: cyclops.session.v1.GetSessionStatusRequest
-	(*GetSessionStatusResponse)(nil),   // 23: cyclops.session.v1.GetSessionStatusResponse
-	(*timestamppb.Timestamp)(nil),      // 24: google.protobuf.Timestamp
+	(SessionState)(0),                        // 0: cyclops.session.v1.SessionState
+	(GameMode)(0),                            // 1: cyclops.session.v1.GameMode
+	(Side)(0),                                // 2: cyclops.session.v1.Side
+	(PlayerState)(0),                         // 3: cyclops.session.v1.PlayerState
+	(LobbyCommand)(0),                        // 4: cyclops.session.v1.LobbyCommand
+	(MovementMode)(0),                        // 5: cyclops.session.v1.MovementMode
+	(Heading)(0),                             // 6: cyclops.session.v1.Heading
+	(ControllerType)(0),                      // 7: cyclops.session.v1.ControllerType
+	(MovementFailure_Reason)(0),              // 8: cyclops.session.v1.MovementFailure.Reason
+	(ScanRequest_Direction)(0),               // 9: cyclops.session.v1.ScanRequest.Direction
+	(ScanCell_Kind)(0),                       // 10: cyclops.session.v1.ScanCell.Kind
+	(ScanFailure_Reason)(0),                  // 11: cyclops.session.v1.ScanFailure.Reason
+	(ShipStatusFailure_Reason)(0),            // 12: cyclops.session.v1.ShipStatusFailure.Reason
+	(SubsystemReport_Device)(0),              // 13: cyclops.session.v1.SubsystemReport.Device
+	(SubsystemReport_Condition)(0),           // 14: cyclops.session.v1.SubsystemReport.Condition
+	(GetShipStatusResponse_Profile)(0),       // 15: cyclops.session.v1.GetShipStatusResponse.Profile
+	(DockFailure_Reason)(0),                  // 16: cyclops.session.v1.DockFailure.Reason
+	(TransferEnergyFailure_Reason)(0),        // 17: cyclops.session.v1.TransferEnergyFailure.Reason
+	(PhaserFailure_Reason)(0),                // 18: cyclops.session.v1.PhaserFailure.Reason
+	(CombatEvent_Weapon)(0),                  // 19: cyclops.session.v1.CombatEvent.Weapon
+	(CombatEvent_Outcome)(0),                 // 20: cyclops.session.v1.CombatEvent.Outcome
+	(QuitFailure_Reason)(0),                  // 21: cyclops.session.v1.QuitFailure.Reason
+	(ShieldRequest_Action)(0),                // 22: cyclops.session.v1.ShieldRequest.Action
+	(WeaponOrderFailure_Reason)(0),           // 23: cyclops.session.v1.WeaponOrderFailure.Reason
+	(GetCombatScoresResponse_Rank)(0),        // 24: cyclops.session.v1.GetCombatScoresResponse.Rank
+	(PlanetActionRequest_Action)(0),          // 25: cyclops.session.v1.PlanetActionRequest.Action
+	(RadioRequest_Action)(0),                 // 26: cyclops.session.v1.RadioRequest.Action
+	(RadioResponse_Result)(0),                // 27: cyclops.session.v1.RadioResponse.Result
+	(RadioEvent_Kind)(0),                     // 28: cyclops.session.v1.RadioEvent.Kind
+	(TeamIntelligenceRequest_Section)(0),     // 29: cyclops.session.v1.TeamIntelligenceRequest.Section
+	(TeamInstallation_Kind)(0),               // 30: cyclops.session.v1.TeamInstallation.Kind
+	(FriendlyShipReport_Source)(0),           // 31: cyclops.session.v1.FriendlyShipReport.Source
+	(TeamIntelligenceFailure_Reason)(0),      // 32: cyclops.session.v1.TeamIntelligenceFailure.Reason
+	(ChronicleGame_Outcome)(0),               // 33: cyclops.session.v1.ChronicleGame.Outcome
+	(*SessionConfig)(nil),                    // 34: cyclops.session.v1.SessionConfig
+	(*SessionSummary)(nil),                   // 35: cyclops.session.v1.SessionSummary
+	(*ShipSlot)(nil),                         // 36: cyclops.session.v1.ShipSlot
+	(*KillQueueEntry)(nil),                   // 37: cyclops.session.v1.KillQueueEntry
+	(*SessionStatus)(nil),                    // 38: cyclops.session.v1.SessionStatus
+	(*CreateSessionRequest)(nil),             // 39: cyclops.session.v1.CreateSessionRequest
+	(*CreateSessionResponse)(nil),            // 40: cyclops.session.v1.CreateSessionResponse
+	(*ListSessionsRequest)(nil),              // 41: cyclops.session.v1.ListSessionsRequest
+	(*ListSessionsResponse)(nil),             // 42: cyclops.session.v1.ListSessionsResponse
+	(*JoinSessionRequest)(nil),               // 43: cyclops.session.v1.JoinSessionRequest
+	(*JoinSessionResponse)(nil),              // 44: cyclops.session.v1.JoinSessionResponse
+	(*LobbyCommandRequest)(nil),              // 45: cyclops.session.v1.LobbyCommandRequest
+	(*LobbyCommandResponse)(nil),             // 46: cyclops.session.v1.LobbyCommandResponse
+	(*ActivateShipRequest)(nil),              // 47: cyclops.session.v1.ActivateShipRequest
+	(*ActivateShipResponse)(nil),             // 48: cyclops.session.v1.ActivateShipResponse
+	(*GetKillQueueStatusRequest)(nil),        // 49: cyclops.session.v1.GetKillQueueStatusRequest
+	(*GetKillQueueStatusResponse)(nil),       // 50: cyclops.session.v1.GetKillQueueStatusResponse
+	(*GetSessionStatusRequest)(nil),          // 51: cyclops.session.v1.GetSessionStatusRequest
+	(*GetSessionStatusResponse)(nil),         // 52: cyclops.session.v1.GetSessionStatusResponse
+	(*Position)(nil),                         // 53: cyclops.session.v1.Position
+	(*MoveShipRequest)(nil),                  // 54: cyclops.session.v1.MoveShipRequest
+	(*MoveShipResponse)(nil),                 // 55: cyclops.session.v1.MoveShipResponse
+	(*TowArrival)(nil),                       // 56: cyclops.session.v1.TowArrival
+	(*MovementFailure)(nil),                  // 57: cyclops.session.v1.MovementFailure
+	(*ScanRequest)(nil),                      // 58: cyclops.session.v1.ScanRequest
+	(*ScanCell)(nil),                         // 59: cyclops.session.v1.ScanCell
+	(*ScanResponse)(nil),                     // 60: cyclops.session.v1.ScanResponse
+	(*ScanFailure)(nil),                      // 61: cyclops.session.v1.ScanFailure
+	(*GetShipStatusRequest)(nil),             // 62: cyclops.session.v1.GetShipStatusRequest
+	(*ShipStatusFailure)(nil),                // 63: cyclops.session.v1.ShipStatusFailure
+	(*SubsystemReport)(nil),                  // 64: cyclops.session.v1.SubsystemReport
+	(*ShipStore)(nil),                        // 65: cyclops.session.v1.ShipStore
+	(*GetShipStatusResponse)(nil),            // 66: cyclops.session.v1.GetShipStatusResponse
+	(*DockShipRequest)(nil),                  // 67: cyclops.session.v1.DockShipRequest
+	(*DockShipResponse)(nil),                 // 68: cyclops.session.v1.DockShipResponse
+	(*DockFailure)(nil),                      // 69: cyclops.session.v1.DockFailure
+	(*TransferEnergyRequest)(nil),            // 70: cyclops.session.v1.TransferEnergyRequest
+	(*TransferEnergyResponse)(nil),           // 71: cyclops.session.v1.TransferEnergyResponse
+	(*TransferEnergyFailure)(nil),            // 72: cyclops.session.v1.TransferEnergyFailure
+	(*FirePhaserRequest)(nil),                // 73: cyclops.session.v1.FirePhaserRequest
+	(*FirePhaserResponse)(nil),               // 74: cyclops.session.v1.FirePhaserResponse
+	(*PhaserFailure)(nil),                    // 75: cyclops.session.v1.PhaserFailure
+	(*CombatParticipant)(nil),                // 76: cyclops.session.v1.CombatParticipant
+	(*CombatEvent)(nil),                      // 77: cyclops.session.v1.CombatEvent
+	(*ListCombatEventsRequest)(nil),          // 78: cyclops.session.v1.ListCombatEventsRequest
+	(*ListCombatEventsResponse)(nil),         // 79: cyclops.session.v1.ListCombatEventsResponse
+	(*QuitFailure)(nil),                      // 80: cyclops.session.v1.QuitFailure
+	(*ShieldRequest)(nil),                    // 81: cyclops.session.v1.ShieldRequest
+	(*ShieldResponse)(nil),                   // 82: cyclops.session.v1.ShieldResponse
+	(*TorpedoRequest)(nil),                   // 83: cyclops.session.v1.TorpedoRequest
+	(*TorpedoResponse)(nil),                  // 84: cyclops.session.v1.TorpedoResponse
+	(*WeaponOrderFailure)(nil),               // 85: cyclops.session.v1.WeaponOrderFailure
+	(*DropMineRequest)(nil),                  // 86: cyclops.session.v1.DropMineRequest
+	(*DropMineResponse)(nil),                 // 87: cyclops.session.v1.DropMineResponse
+	(*GetCombatScoresRequest)(nil),           // 88: cyclops.session.v1.GetCombatScoresRequest
+	(*GetCombatScoresResponse)(nil),          // 89: cyclops.session.v1.GetCombatScoresResponse
+	(*PlanetActionRequest)(nil),              // 90: cyclops.session.v1.PlanetActionRequest
+	(*PlanetActionResponse)(nil),             // 91: cyclops.session.v1.PlanetActionResponse
+	(*InstallationDefense)(nil),              // 92: cyclops.session.v1.InstallationDefense
+	(*RadioRequest)(nil),                     // 93: cyclops.session.v1.RadioRequest
+	(*RadioResponse)(nil),                    // 94: cyclops.session.v1.RadioResponse
+	(*WatchRadioRequest)(nil),                // 95: cyclops.session.v1.WatchRadioRequest
+	(*DistressReport)(nil),                   // 96: cyclops.session.v1.DistressReport
+	(*RadioEvent)(nil),                       // 97: cyclops.session.v1.RadioEvent
+	(*TeamIntelligenceRequest)(nil),          // 98: cyclops.session.v1.TeamIntelligenceRequest
+	(*TeamInstallation)(nil),                 // 99: cyclops.session.v1.TeamInstallation
+	(*FriendlyShipReport)(nil),               // 100: cyclops.session.v1.FriendlyShipReport
+	(*TeamIntelligenceResponse)(nil),         // 101: cyclops.session.v1.TeamIntelligenceResponse
+	(*TeamIntelligenceFailure)(nil),          // 102: cyclops.session.v1.TeamIntelligenceFailure
+	(*HonorRollRequest)(nil),                 // 103: cyclops.session.v1.HonorRollRequest
+	(*HonorEntry)(nil),                       // 104: cyclops.session.v1.HonorEntry
+	(*HonorRollResponse)(nil),                // 105: cyclops.session.v1.HonorRollResponse
+	(*ChroniclesRequest)(nil),                // 106: cyclops.session.v1.ChroniclesRequest
+	(*GameStatistics)(nil),                   // 107: cyclops.session.v1.GameStatistics
+	(*ChroniclePlayer)(nil),                  // 108: cyclops.session.v1.ChroniclePlayer
+	(*ChronicleGame)(nil),                    // 109: cyclops.session.v1.ChronicleGame
+	(*ChroniclesResponse)(nil),               // 110: cyclops.session.v1.ChroniclesResponse
+	(*ActivationFailure)(nil),                // 111: cyclops.session.v1.ActivationFailure
+	(*RepairShipRequest)(nil),                // 112: cyclops.session.v1.RepairShipRequest
+	(*RepairShipResponse)(nil),               // 113: cyclops.session.v1.RepairShipResponse
+	(*TractorRequest)(nil),                   // 114: cyclops.session.v1.TractorRequest
+	(*TractorResponse)(nil),                  // 115: cyclops.session.v1.TractorResponse
+	(*GetCombatScoresResponse_Total)(nil),    // 116: cyclops.session.v1.GetCombatScoresResponse.Total
+	(*GetCombatScoresResponse_Player)(nil),   // 117: cyclops.session.v1.GetCombatScoresResponse.Player
+	(*TeamIntelligenceResponse_Counts)(nil),  // 118: cyclops.session.v1.TeamIntelligenceResponse.Counts
+	(*TeamIntelligenceResponse_Summary)(nil), // 119: cyclops.session.v1.TeamIntelligenceResponse.Summary
+	(*timestamppb.Timestamp)(nil),            // 120: google.protobuf.Timestamp
 }
 var file_proto_session_v1_session_proto_depIdxs = []int32{
-	1,  // 0: cyclops.session.v1.SessionConfig.game_mode:type_name -> cyclops.session.v1.GameMode
-	0,  // 1: cyclops.session.v1.SessionSummary.state:type_name -> cyclops.session.v1.SessionState
-	5,  // 2: cyclops.session.v1.SessionSummary.config:type_name -> cyclops.session.v1.SessionConfig
-	24, // 3: cyclops.session.v1.SessionSummary.created_at:type_name -> google.protobuf.Timestamp
-	2,  // 4: cyclops.session.v1.ShipSlot.side:type_name -> cyclops.session.v1.Side
-	3,  // 5: cyclops.session.v1.ShipSlot.player_state:type_name -> cyclops.session.v1.PlayerState
-	2,  // 6: cyclops.session.v1.KillQueueEntry.side:type_name -> cyclops.session.v1.Side
-	0,  // 7: cyclops.session.v1.SessionStatus.state:type_name -> cyclops.session.v1.SessionState
-	5,  // 8: cyclops.session.v1.SessionStatus.config:type_name -> cyclops.session.v1.SessionConfig
-	7,  // 9: cyclops.session.v1.SessionStatus.federation_slots:type_name -> cyclops.session.v1.ShipSlot
-	7,  // 10: cyclops.session.v1.SessionStatus.empire_slots:type_name -> cyclops.session.v1.ShipSlot
-	8,  // 11: cyclops.session.v1.SessionStatus.kill_queue:type_name -> cyclops.session.v1.KillQueueEntry
-	2,  // 12: cyclops.session.v1.SessionStatus.winning_side:type_name -> cyclops.session.v1.Side
-	5,  // 13: cyclops.session.v1.CreateSessionRequest.config:type_name -> cyclops.session.v1.SessionConfig
-	5,  // 14: cyclops.session.v1.CreateSessionResponse.config:type_name -> cyclops.session.v1.SessionConfig
-	6,  // 15: cyclops.session.v1.ListSessionsResponse.sessions:type_name -> cyclops.session.v1.SessionSummary
-	2,  // 16: cyclops.session.v1.JoinSessionRequest.preferred_side:type_name -> cyclops.session.v1.Side
-	2,  // 17: cyclops.session.v1.JoinSessionResponse.assigned_side:type_name -> cyclops.session.v1.Side
-	4,  // 18: cyclops.session.v1.LobbyCommandRequest.command:type_name -> cyclops.session.v1.LobbyCommand
-	2,  // 19: cyclops.session.v1.ActivateShipResponse.side:type_name -> cyclops.session.v1.Side
-	0,  // 20: cyclops.session.v1.ActivateShipResponse.session_state:type_name -> cyclops.session.v1.SessionState
-	9,  // 21: cyclops.session.v1.GetSessionStatusResponse.status:type_name -> cyclops.session.v1.SessionStatus
-	10, // 22: cyclops.session.v1.SessionService.CreateSession:input_type -> cyclops.session.v1.CreateSessionRequest
-	12, // 23: cyclops.session.v1.SessionService.ListSessions:input_type -> cyclops.session.v1.ListSessionsRequest
-	14, // 24: cyclops.session.v1.SessionService.JoinSession:input_type -> cyclops.session.v1.JoinSessionRequest
-	16, // 25: cyclops.session.v1.SessionService.LobbyCommand:input_type -> cyclops.session.v1.LobbyCommandRequest
-	18, // 26: cyclops.session.v1.SessionService.ActivateShip:input_type -> cyclops.session.v1.ActivateShipRequest
-	20, // 27: cyclops.session.v1.SessionService.GetKillQueueStatus:input_type -> cyclops.session.v1.GetKillQueueStatusRequest
-	22, // 28: cyclops.session.v1.SessionService.GetSessionStatus:input_type -> cyclops.session.v1.GetSessionStatusRequest
-	11, // 29: cyclops.session.v1.SessionService.CreateSession:output_type -> cyclops.session.v1.CreateSessionResponse
-	13, // 30: cyclops.session.v1.SessionService.ListSessions:output_type -> cyclops.session.v1.ListSessionsResponse
-	15, // 31: cyclops.session.v1.SessionService.JoinSession:output_type -> cyclops.session.v1.JoinSessionResponse
-	17, // 32: cyclops.session.v1.SessionService.LobbyCommand:output_type -> cyclops.session.v1.LobbyCommandResponse
-	19, // 33: cyclops.session.v1.SessionService.ActivateShip:output_type -> cyclops.session.v1.ActivateShipResponse
-	21, // 34: cyclops.session.v1.SessionService.GetKillQueueStatus:output_type -> cyclops.session.v1.GetKillQueueStatusResponse
-	23, // 35: cyclops.session.v1.SessionService.GetSessionStatus:output_type -> cyclops.session.v1.GetSessionStatusResponse
-	29, // [29:36] is the sub-list for method output_type
-	22, // [22:29] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	1,   // 0: cyclops.session.v1.SessionConfig.game_mode:type_name -> cyclops.session.v1.GameMode
+	0,   // 1: cyclops.session.v1.SessionSummary.state:type_name -> cyclops.session.v1.SessionState
+	34,  // 2: cyclops.session.v1.SessionSummary.config:type_name -> cyclops.session.v1.SessionConfig
+	120, // 3: cyclops.session.v1.SessionSummary.created_at:type_name -> google.protobuf.Timestamp
+	2,   // 4: cyclops.session.v1.ShipSlot.side:type_name -> cyclops.session.v1.Side
+	3,   // 5: cyclops.session.v1.ShipSlot.player_state:type_name -> cyclops.session.v1.PlayerState
+	2,   // 6: cyclops.session.v1.KillQueueEntry.side:type_name -> cyclops.session.v1.Side
+	0,   // 7: cyclops.session.v1.SessionStatus.state:type_name -> cyclops.session.v1.SessionState
+	34,  // 8: cyclops.session.v1.SessionStatus.config:type_name -> cyclops.session.v1.SessionConfig
+	36,  // 9: cyclops.session.v1.SessionStatus.federation_slots:type_name -> cyclops.session.v1.ShipSlot
+	36,  // 10: cyclops.session.v1.SessionStatus.empire_slots:type_name -> cyclops.session.v1.ShipSlot
+	37,  // 11: cyclops.session.v1.SessionStatus.kill_queue:type_name -> cyclops.session.v1.KillQueueEntry
+	2,   // 12: cyclops.session.v1.SessionStatus.winning_side:type_name -> cyclops.session.v1.Side
+	7,   // 13: cyclops.session.v1.CreateSessionRequest.controller_type:type_name -> cyclops.session.v1.ControllerType
+	34,  // 14: cyclops.session.v1.CreateSessionRequest.config:type_name -> cyclops.session.v1.SessionConfig
+	104, // 15: cyclops.session.v1.CreateSessionResponse.record_holder:type_name -> cyclops.session.v1.HonorEntry
+	34,  // 16: cyclops.session.v1.CreateSessionResponse.config:type_name -> cyclops.session.v1.SessionConfig
+	35,  // 17: cyclops.session.v1.ListSessionsResponse.sessions:type_name -> cyclops.session.v1.SessionSummary
+	2,   // 18: cyclops.session.v1.JoinSessionRequest.preferred_side:type_name -> cyclops.session.v1.Side
+	7,   // 19: cyclops.session.v1.JoinSessionRequest.controller_type:type_name -> cyclops.session.v1.ControllerType
+	2,   // 20: cyclops.session.v1.JoinSessionResponse.assigned_side:type_name -> cyclops.session.v1.Side
+	104, // 21: cyclops.session.v1.JoinSessionResponse.record_holder:type_name -> cyclops.session.v1.HonorEntry
+	4,   // 22: cyclops.session.v1.LobbyCommandRequest.command:type_name -> cyclops.session.v1.LobbyCommand
+	2,   // 23: cyclops.session.v1.ActivateShipResponse.side:type_name -> cyclops.session.v1.Side
+	0,   // 24: cyclops.session.v1.ActivateShipResponse.session_state:type_name -> cyclops.session.v1.SessionState
+	53,  // 25: cyclops.session.v1.ActivateShipResponse.position:type_name -> cyclops.session.v1.Position
+	38,  // 26: cyclops.session.v1.GetSessionStatusResponse.status:type_name -> cyclops.session.v1.SessionStatus
+	5,   // 27: cyclops.session.v1.MoveShipRequest.mode:type_name -> cyclops.session.v1.MovementMode
+	53,  // 28: cyclops.session.v1.MoveShipRequest.destination:type_name -> cyclops.session.v1.Position
+	53,  // 29: cyclops.session.v1.MoveShipResponse.position:type_name -> cyclops.session.v1.Position
+	56,  // 30: cyclops.session.v1.MoveShipResponse.follower:type_name -> cyclops.session.v1.TowArrival
+	53,  // 31: cyclops.session.v1.TowArrival.position:type_name -> cyclops.session.v1.Position
+	8,   // 32: cyclops.session.v1.MovementFailure.reason:type_name -> cyclops.session.v1.MovementFailure.Reason
+	9,   // 33: cyclops.session.v1.ScanRequest.direction:type_name -> cyclops.session.v1.ScanRequest.Direction
+	53,  // 34: cyclops.session.v1.ScanCell.position:type_name -> cyclops.session.v1.Position
+	10,  // 35: cyclops.session.v1.ScanCell.kind:type_name -> cyclops.session.v1.ScanCell.Kind
+	2,   // 36: cyclops.session.v1.ScanCell.side:type_name -> cyclops.session.v1.Side
+	6,   // 37: cyclops.session.v1.ScanCell.torpedoes:type_name -> cyclops.session.v1.Heading
+	53,  // 38: cyclops.session.v1.ScanResponse.origin:type_name -> cyclops.session.v1.Position
+	53,  // 39: cyclops.session.v1.ScanResponse.lower_left:type_name -> cyclops.session.v1.Position
+	53,  // 40: cyclops.session.v1.ScanResponse.upper_right:type_name -> cyclops.session.v1.Position
+	2,   // 41: cyclops.session.v1.ScanResponse.viewer_side:type_name -> cyclops.session.v1.Side
+	59,  // 42: cyclops.session.v1.ScanResponse.cells:type_name -> cyclops.session.v1.ScanCell
+	11,  // 43: cyclops.session.v1.ScanFailure.reason:type_name -> cyclops.session.v1.ScanFailure.Reason
+	12,  // 44: cyclops.session.v1.ShipStatusFailure.reason:type_name -> cyclops.session.v1.ShipStatusFailure.Reason
+	13,  // 45: cyclops.session.v1.SubsystemReport.device:type_name -> cyclops.session.v1.SubsystemReport.Device
+	14,  // 46: cyclops.session.v1.SubsystemReport.condition:type_name -> cyclops.session.v1.SubsystemReport.Condition
+	2,   // 47: cyclops.session.v1.GetShipStatusResponse.side:type_name -> cyclops.session.v1.Side
+	15,  // 48: cyclops.session.v1.GetShipStatusResponse.profile:type_name -> cyclops.session.v1.GetShipStatusResponse.Profile
+	53,  // 49: cyclops.session.v1.GetShipStatusResponse.position:type_name -> cyclops.session.v1.Position
+	65,  // 50: cyclops.session.v1.GetShipStatusResponse.energy:type_name -> cyclops.session.v1.ShipStore
+	65,  // 51: cyclops.session.v1.GetShipStatusResponse.shields:type_name -> cyclops.session.v1.ShipStore
+	65,  // 52: cyclops.session.v1.GetShipStatusResponse.torpedoes:type_name -> cyclops.session.v1.ShipStore
+	65,  // 53: cyclops.session.v1.GetShipStatusResponse.mines:type_name -> cyclops.session.v1.ShipStore
+	65,  // 54: cyclops.session.v1.GetShipStatusResponse.reserve_torpedoes:type_name -> cyclops.session.v1.ShipStore
+	65,  // 55: cyclops.session.v1.GetShipStatusResponse.reserve_mines:type_name -> cyclops.session.v1.ShipStore
+	64,  // 56: cyclops.session.v1.GetShipStatusResponse.subsystems:type_name -> cyclops.session.v1.SubsystemReport
+	65,  // 57: cyclops.session.v1.GetShipStatusResponse.life_support_reserve:type_name -> cyclops.session.v1.ShipStore
+	53,  // 58: cyclops.session.v1.DockShipRequest.installation:type_name -> cyclops.session.v1.Position
+	53,  // 59: cyclops.session.v1.DockShipResponse.installation:type_name -> cyclops.session.v1.Position
+	16,  // 60: cyclops.session.v1.DockFailure.reason:type_name -> cyclops.session.v1.DockFailure.Reason
+	17,  // 61: cyclops.session.v1.TransferEnergyFailure.reason:type_name -> cyclops.session.v1.TransferEnergyFailure.Reason
+	53,  // 62: cyclops.session.v1.FirePhaserRequest.position:type_name -> cyclops.session.v1.Position
+	77,  // 63: cyclops.session.v1.FirePhaserResponse.event:type_name -> cyclops.session.v1.CombatEvent
+	18,  // 64: cyclops.session.v1.PhaserFailure.reason:type_name -> cyclops.session.v1.PhaserFailure.Reason
+	53,  // 65: cyclops.session.v1.CombatParticipant.position:type_name -> cyclops.session.v1.Position
+	19,  // 66: cyclops.session.v1.CombatEvent.weapon:type_name -> cyclops.session.v1.CombatEvent.Weapon
+	76,  // 67: cyclops.session.v1.CombatEvent.attacker:type_name -> cyclops.session.v1.CombatParticipant
+	76,  // 68: cyclops.session.v1.CombatEvent.target:type_name -> cyclops.session.v1.CombatParticipant
+	20,  // 69: cyclops.session.v1.CombatEvent.outcome:type_name -> cyclops.session.v1.CombatEvent.Outcome
+	53,  // 70: cyclops.session.v1.CombatEvent.impact:type_name -> cyclops.session.v1.Position
+	6,   // 71: cyclops.session.v1.CombatEvent.incoming_bearing:type_name -> cyclops.session.v1.Heading
+	92,  // 72: cyclops.session.v1.CombatEvent.installation:type_name -> cyclops.session.v1.InstallationDefense
+	77,  // 73: cyclops.session.v1.ListCombatEventsResponse.events:type_name -> cyclops.session.v1.CombatEvent
+	21,  // 74: cyclops.session.v1.QuitFailure.reason:type_name -> cyclops.session.v1.QuitFailure.Reason
+	22,  // 75: cyclops.session.v1.ShieldRequest.action:type_name -> cyclops.session.v1.ShieldRequest.Action
+	53,  // 76: cyclops.session.v1.TorpedoRequest.targets:type_name -> cyclops.session.v1.Position
+	23,  // 77: cyclops.session.v1.WeaponOrderFailure.reason:type_name -> cyclops.session.v1.WeaponOrderFailure.Reason
+	53,  // 78: cyclops.session.v1.DropMineRequest.destination:type_name -> cyclops.session.v1.Position
+	53,  // 79: cyclops.session.v1.DropMineResponse.position:type_name -> cyclops.session.v1.Position
+	53,  // 80: cyclops.session.v1.DropMineResponse.mine_position:type_name -> cyclops.session.v1.Position
+	117, // 81: cyclops.session.v1.GetCombatScoresResponse.players:type_name -> cyclops.session.v1.GetCombatScoresResponse.Player
+	116, // 82: cyclops.session.v1.GetCombatScoresResponse.federation:type_name -> cyclops.session.v1.GetCombatScoresResponse.Total
+	116, // 83: cyclops.session.v1.GetCombatScoresResponse.empire:type_name -> cyclops.session.v1.GetCombatScoresResponse.Total
+	116, // 84: cyclops.session.v1.GetCombatScoresResponse.acheron:type_name -> cyclops.session.v1.GetCombatScoresResponse.Total
+	25,  // 85: cyclops.session.v1.PlanetActionRequest.action:type_name -> cyclops.session.v1.PlanetActionRequest.Action
+	53,  // 86: cyclops.session.v1.PlanetActionRequest.planet:type_name -> cyclops.session.v1.Position
+	53,  // 87: cyclops.session.v1.PlanetActionResponse.position:type_name -> cyclops.session.v1.Position
+	2,   // 88: cyclops.session.v1.PlanetActionResponse.owner:type_name -> cyclops.session.v1.Side
+	53,  // 89: cyclops.session.v1.InstallationDefense.position:type_name -> cyclops.session.v1.Position
+	2,   // 90: cyclops.session.v1.InstallationDefense.side:type_name -> cyclops.session.v1.Side
+	26,  // 91: cyclops.session.v1.RadioRequest.action:type_name -> cyclops.session.v1.RadioRequest.Action
+	27,  // 92: cyclops.session.v1.RadioResponse.result:type_name -> cyclops.session.v1.RadioResponse.Result
+	53,  // 93: cyclops.session.v1.DistressReport.position:type_name -> cyclops.session.v1.Position
+	65,  // 94: cyclops.session.v1.DistressReport.energy:type_name -> cyclops.session.v1.ShipStore
+	14,  // 95: cyclops.session.v1.DistressReport.warp_condition:type_name -> cyclops.session.v1.SubsystemReport.Condition
+	28,  // 96: cyclops.session.v1.RadioEvent.kind:type_name -> cyclops.session.v1.RadioEvent.Kind
+	96,  // 97: cyclops.session.v1.RadioEvent.distress:type_name -> cyclops.session.v1.DistressReport
+	29,  // 98: cyclops.session.v1.TeamIntelligenceRequest.sections:type_name -> cyclops.session.v1.TeamIntelligenceRequest.Section
+	2,   // 99: cyclops.session.v1.TeamIntelligenceRequest.installation_side:type_name -> cyclops.session.v1.Side
+	53,  // 100: cyclops.session.v1.TeamIntelligenceRequest.installation_position:type_name -> cyclops.session.v1.Position
+	53,  // 101: cyclops.session.v1.TeamInstallation.position:type_name -> cyclops.session.v1.Position
+	30,  // 102: cyclops.session.v1.TeamInstallation.kind:type_name -> cyclops.session.v1.TeamInstallation.Kind
+	2,   // 103: cyclops.session.v1.TeamInstallation.side:type_name -> cyclops.session.v1.Side
+	31,  // 104: cyclops.session.v1.FriendlyShipReport.source:type_name -> cyclops.session.v1.FriendlyShipReport.Source
+	53,  // 105: cyclops.session.v1.FriendlyShipReport.position:type_name -> cyclops.session.v1.Position
+	2,   // 106: cyclops.session.v1.TeamIntelligenceResponse.viewer_side:type_name -> cyclops.session.v1.Side
+	99,  // 107: cyclops.session.v1.TeamIntelligenceResponse.installations:type_name -> cyclops.session.v1.TeamInstallation
+	100, // 108: cyclops.session.v1.TeamIntelligenceResponse.friendly_ships:type_name -> cyclops.session.v1.FriendlyShipReport
+	119, // 109: cyclops.session.v1.TeamIntelligenceResponse.summary:type_name -> cyclops.session.v1.TeamIntelligenceResponse.Summary
+	32,  // 110: cyclops.session.v1.TeamIntelligenceFailure.reason:type_name -> cyclops.session.v1.TeamIntelligenceFailure.Reason
+	2,   // 111: cyclops.session.v1.HonorEntry.side:type_name -> cyclops.session.v1.Side
+	120, // 112: cyclops.session.v1.HonorEntry.ended_at:type_name -> google.protobuf.Timestamp
+	7,   // 113: cyclops.session.v1.HonorEntry.controller_type:type_name -> cyclops.session.v1.ControllerType
+	104, // 114: cyclops.session.v1.HonorRollResponse.entries:type_name -> cyclops.session.v1.HonorEntry
+	2,   // 115: cyclops.session.v1.ChroniclePlayer.side:type_name -> cyclops.session.v1.Side
+	24,  // 116: cyclops.session.v1.ChroniclePlayer.rank:type_name -> cyclops.session.v1.GetCombatScoresResponse.Rank
+	7,   // 117: cyclops.session.v1.ChroniclePlayer.controller_type:type_name -> cyclops.session.v1.ControllerType
+	107, // 118: cyclops.session.v1.ChroniclePlayer.statistics:type_name -> cyclops.session.v1.GameStatistics
+	120, // 119: cyclops.session.v1.ChronicleGame.started_at:type_name -> google.protobuf.Timestamp
+	120, // 120: cyclops.session.v1.ChronicleGame.ended_at:type_name -> google.protobuf.Timestamp
+	33,  // 121: cyclops.session.v1.ChronicleGame.outcome:type_name -> cyclops.session.v1.ChronicleGame.Outcome
+	2,   // 122: cyclops.session.v1.ChronicleGame.winning_side:type_name -> cyclops.session.v1.Side
+	108, // 123: cyclops.session.v1.ChronicleGame.players:type_name -> cyclops.session.v1.ChroniclePlayer
+	109, // 124: cyclops.session.v1.ChroniclesResponse.games:type_name -> cyclops.session.v1.ChronicleGame
+	24,  // 125: cyclops.session.v1.ActivationFailure.current_rank:type_name -> cyclops.session.v1.GetCombatScoresResponse.Rank
+	24,  // 126: cyclops.session.v1.ActivationFailure.required_rank:type_name -> cyclops.session.v1.GetCombatScoresResponse.Rank
+	64,  // 127: cyclops.session.v1.RepairShipResponse.subsystems:type_name -> cyclops.session.v1.SubsystemReport
+	2,   // 128: cyclops.session.v1.GetCombatScoresResponse.Player.side:type_name -> cyclops.session.v1.Side
+	24,  // 129: cyclops.session.v1.GetCombatScoresResponse.Player.rank:type_name -> cyclops.session.v1.GetCombatScoresResponse.Rank
+	116, // 130: cyclops.session.v1.GetCombatScoresResponse.Player.score:type_name -> cyclops.session.v1.GetCombatScoresResponse.Total
+	2,   // 131: cyclops.session.v1.TeamIntelligenceResponse.Counts.side:type_name -> cyclops.session.v1.Side
+	118, // 132: cyclops.session.v1.TeamIntelligenceResponse.Summary.federation:type_name -> cyclops.session.v1.TeamIntelligenceResponse.Counts
+	118, // 133: cyclops.session.v1.TeamIntelligenceResponse.Summary.empire:type_name -> cyclops.session.v1.TeamIntelligenceResponse.Counts
+	118, // 134: cyclops.session.v1.TeamIntelligenceResponse.Summary.neutral:type_name -> cyclops.session.v1.TeamIntelligenceResponse.Counts
+	39,  // 135: cyclops.session.v1.SessionService.CreateSession:input_type -> cyclops.session.v1.CreateSessionRequest
+	41,  // 136: cyclops.session.v1.SessionService.ListSessions:input_type -> cyclops.session.v1.ListSessionsRequest
+	43,  // 137: cyclops.session.v1.SessionService.JoinSession:input_type -> cyclops.session.v1.JoinSessionRequest
+	45,  // 138: cyclops.session.v1.SessionService.LobbyCommand:input_type -> cyclops.session.v1.LobbyCommandRequest
+	47,  // 139: cyclops.session.v1.SessionService.ActivateShip:input_type -> cyclops.session.v1.ActivateShipRequest
+	54,  // 140: cyclops.session.v1.SessionService.MoveShip:input_type -> cyclops.session.v1.MoveShipRequest
+	58,  // 141: cyclops.session.v1.SessionService.Scan:input_type -> cyclops.session.v1.ScanRequest
+	98,  // 142: cyclops.session.v1.SessionService.GetTeamIntelligence:input_type -> cyclops.session.v1.TeamIntelligenceRequest
+	62,  // 143: cyclops.session.v1.SessionService.GetShipStatus:input_type -> cyclops.session.v1.GetShipStatusRequest
+	67,  // 144: cyclops.session.v1.SessionService.DockShip:input_type -> cyclops.session.v1.DockShipRequest
+	70,  // 145: cyclops.session.v1.SessionService.TransferEnergy:input_type -> cyclops.session.v1.TransferEnergyRequest
+	73,  // 146: cyclops.session.v1.SessionService.FirePhaser:input_type -> cyclops.session.v1.FirePhaserRequest
+	93,  // 147: cyclops.session.v1.SessionService.RadioCommand:input_type -> cyclops.session.v1.RadioRequest
+	95,  // 148: cyclops.session.v1.SessionService.WatchRadio:input_type -> cyclops.session.v1.WatchRadioRequest
+	90,  // 149: cyclops.session.v1.SessionService.PlanetAction:input_type -> cyclops.session.v1.PlanetActionRequest
+	86,  // 150: cyclops.session.v1.SessionService.DropMine:input_type -> cyclops.session.v1.DropMineRequest
+	103, // 151: cyclops.session.v1.SessionService.GetHonorRoll:input_type -> cyclops.session.v1.HonorRollRequest
+	106, // 152: cyclops.session.v1.SessionService.GetChronicles:input_type -> cyclops.session.v1.ChroniclesRequest
+	88,  // 153: cyclops.session.v1.SessionService.GetCombatScores:input_type -> cyclops.session.v1.GetCombatScoresRequest
+	81,  // 154: cyclops.session.v1.SessionService.SetShields:input_type -> cyclops.session.v1.ShieldRequest
+	112, // 155: cyclops.session.v1.SessionService.RepairShip:input_type -> cyclops.session.v1.RepairShipRequest
+	114, // 156: cyclops.session.v1.SessionService.Tractor:input_type -> cyclops.session.v1.TractorRequest
+	83,  // 157: cyclops.session.v1.SessionService.FireTorpedoes:input_type -> cyclops.session.v1.TorpedoRequest
+	78,  // 158: cyclops.session.v1.SessionService.ListCombatEvents:input_type -> cyclops.session.v1.ListCombatEventsRequest
+	49,  // 159: cyclops.session.v1.SessionService.GetKillQueueStatus:input_type -> cyclops.session.v1.GetKillQueueStatusRequest
+	51,  // 160: cyclops.session.v1.SessionService.GetSessionStatus:input_type -> cyclops.session.v1.GetSessionStatusRequest
+	40,  // 161: cyclops.session.v1.SessionService.CreateSession:output_type -> cyclops.session.v1.CreateSessionResponse
+	42,  // 162: cyclops.session.v1.SessionService.ListSessions:output_type -> cyclops.session.v1.ListSessionsResponse
+	44,  // 163: cyclops.session.v1.SessionService.JoinSession:output_type -> cyclops.session.v1.JoinSessionResponse
+	46,  // 164: cyclops.session.v1.SessionService.LobbyCommand:output_type -> cyclops.session.v1.LobbyCommandResponse
+	48,  // 165: cyclops.session.v1.SessionService.ActivateShip:output_type -> cyclops.session.v1.ActivateShipResponse
+	55,  // 166: cyclops.session.v1.SessionService.MoveShip:output_type -> cyclops.session.v1.MoveShipResponse
+	60,  // 167: cyclops.session.v1.SessionService.Scan:output_type -> cyclops.session.v1.ScanResponse
+	101, // 168: cyclops.session.v1.SessionService.GetTeamIntelligence:output_type -> cyclops.session.v1.TeamIntelligenceResponse
+	66,  // 169: cyclops.session.v1.SessionService.GetShipStatus:output_type -> cyclops.session.v1.GetShipStatusResponse
+	68,  // 170: cyclops.session.v1.SessionService.DockShip:output_type -> cyclops.session.v1.DockShipResponse
+	71,  // 171: cyclops.session.v1.SessionService.TransferEnergy:output_type -> cyclops.session.v1.TransferEnergyResponse
+	74,  // 172: cyclops.session.v1.SessionService.FirePhaser:output_type -> cyclops.session.v1.FirePhaserResponse
+	94,  // 173: cyclops.session.v1.SessionService.RadioCommand:output_type -> cyclops.session.v1.RadioResponse
+	97,  // 174: cyclops.session.v1.SessionService.WatchRadio:output_type -> cyclops.session.v1.RadioEvent
+	91,  // 175: cyclops.session.v1.SessionService.PlanetAction:output_type -> cyclops.session.v1.PlanetActionResponse
+	87,  // 176: cyclops.session.v1.SessionService.DropMine:output_type -> cyclops.session.v1.DropMineResponse
+	105, // 177: cyclops.session.v1.SessionService.GetHonorRoll:output_type -> cyclops.session.v1.HonorRollResponse
+	110, // 178: cyclops.session.v1.SessionService.GetChronicles:output_type -> cyclops.session.v1.ChroniclesResponse
+	89,  // 179: cyclops.session.v1.SessionService.GetCombatScores:output_type -> cyclops.session.v1.GetCombatScoresResponse
+	82,  // 180: cyclops.session.v1.SessionService.SetShields:output_type -> cyclops.session.v1.ShieldResponse
+	113, // 181: cyclops.session.v1.SessionService.RepairShip:output_type -> cyclops.session.v1.RepairShipResponse
+	115, // 182: cyclops.session.v1.SessionService.Tractor:output_type -> cyclops.session.v1.TractorResponse
+	84,  // 183: cyclops.session.v1.SessionService.FireTorpedoes:output_type -> cyclops.session.v1.TorpedoResponse
+	79,  // 184: cyclops.session.v1.SessionService.ListCombatEvents:output_type -> cyclops.session.v1.ListCombatEventsResponse
+	50,  // 185: cyclops.session.v1.SessionService.GetKillQueueStatus:output_type -> cyclops.session.v1.GetKillQueueStatusResponse
+	52,  // 186: cyclops.session.v1.SessionService.GetSessionStatus:output_type -> cyclops.session.v1.GetSessionStatusResponse
+	161, // [161:187] is the sub-list for method output_type
+	135, // [135:161] is the sub-list for method input_type
+	135, // [135:135] is the sub-list for extension type_name
+	135, // [135:135] is the sub-list for extension extendee
+	0,   // [0:135] is the sub-list for field type_name
 }
 
 func init() { file_proto_session_v1_session_proto_init() }
@@ -1781,13 +9471,33 @@ func file_proto_session_v1_session_proto_init() {
 		return
 	}
 	file_proto_session_v1_session_proto_msgTypes[0].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[24].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[32].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[39].OneofWrappers = []any{
+		(*FirePhaserRequest_ShipName)(nil),
+		(*FirePhaserRequest_Position)(nil),
+	}
+	file_proto_session_v1_session_proto_msgTypes[43].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[45].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[62].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[64].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[65].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[66].OneofWrappers = []any{}
+	file_proto_session_v1_session_proto_msgTypes[78].OneofWrappers = []any{
+		(*RepairShipRequest_Amount)(nil),
+		(*RepairShipRequest_All)(nil),
+	}
+	file_proto_session_v1_session_proto_msgTypes[80].OneofWrappers = []any{
+		(*TractorRequest_TargetShipName)(nil),
+		(*TractorRequest_Release)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_session_v1_session_proto_rawDesc), len(file_proto_session_v1_session_proto_rawDesc)),
-			NumEnums:      5,
-			NumMessages:   19,
+			NumEnums:      34,
+			NumMessages:   86,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

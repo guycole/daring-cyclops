@@ -1,6 +1,6 @@
 # Session scoring
 
-**Status** Gameplay requirements. Runtime scoring is pending.
+**Status** Session scoring, lifetime profiles, rank eligibility, Honor Roll and Chronicles are implemented.
 
 ## Player scenario
 
@@ -190,3 +190,23 @@ Repeat finalization and verify the same totals and record count.
   and Chronicles files together, verify permissions and restart. Verify that recreating the container
   restores cumulative points and earned rank while starting with no live
   sessions. Test interrupted writes and concurrent updates from two games.
+
+## Session combat runtime
+
+GetCombatScores is an additive read of a session's player and team
+combat totals. It displays signed integer tenths. Score records are
+keyed by the exact username in that session and survive that player's
+departure or respawn as long as the session remains in memory.
+
+Attribution is captured at phaser fire, each actual torpedo launch,
+and mine deployment. Torpedo impact captures the shooter for any
+resulting chain. Mine contact uses the mine deployer. Score only
+applied ship hull and subsystem damage and applied starbase shield
+loss. Ship shield loss, mine destruction and gate damage award no
+direct points. Promotions use lifetime totals, and activation reads
+the saved rank. Chronicle finalization uses a pending record in the
+profile snapshot before publishing the JSON line, so restart recovery
+can complete a write without reapplying game statistics. Abandoned
+games are completed records and may qualify for the Honor Roll.
+Interrupted games preserve points and lifetime combat statistics but
+do not qualify for the Honor Roll or count as wins, losses or draws.

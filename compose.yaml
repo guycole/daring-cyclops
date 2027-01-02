@@ -4,6 +4,13 @@ services:
     image: ${CYCLOPS_IMAGE:-ghcr.io/guycole/daring-cyclops:local}
     ports:
       - "${CYCLOPS_BIND:-127.0.0.1}:${CYCLOPS_PORT:-50051}:50051"
+    volumes:
+      - type: bind
+        source: ${CYCLOPS_DATA_DIR:-./data}
+        target: /data
+        bind:
+          create_host_path: false
+    stop_grace_period: ${CYCLOPS_STOP_GRACE_PERIOD:-90s}
     read_only: true
     cap_drop:
       - ALL

@@ -467,3 +467,56 @@ Determine what makes a hit destructive, the nova's duration,
 and ship damage by distance.
 
 Set overheating damage severity and the chance of removing a planetary BUILD.
+
+## Ship phaser runtime
+
+FirePhaser supports player ships by name or coordinates. The server
+resolves visibility, allegiance, range, power and reserve energy at
+execution and again when a bank becomes available. Damage and shield
+loss round to whole points at application. For playtesting, overheating
+adds one phaser-control damage point per 100 excess points in the roll ×
+energy product, rounded up. Set the divisor under `phasers.overheating`
+in YAML. Installation and Acheron phaser targets and scoring remain separate work.
+
+FirePhaser shares the per-player request history with MOVE, DOCK and
+ENERGY. Clients that retry an accepted request with the same ID receive
+its original result within the history window. Current v1 clients
+require no migration. Older servers return UNIMPLEMENTED.
+
+ListCombatEvents provides a bounded polling feed for session members,
+including lobby players and players awaiting respawn. The server
+records the last 128 events and filters each recipient's view at the
+time of the shot. Poll after the last seen ID. A typed flag indicates
+when part of the requested history expired. Feed reads use the same
+username trust model as other session commands.
+
+### Photon torpedo and shield runtime
+
+SetShields accepts UP, DOWN, and signed TRANSFER. Raising charges
+the configured energy cost only when the shields successfully rise.
+Lowering preserves the reserve. A critical shield-control failure or
+empty reserve prevents raising. Successful raising drops cloak.
+
+FireTorpedoes accepts an ordered list of x/y aim points. Each round
+uses its own launch course and deviates independently. Launches use
+existing ready ammunition. The configured reload time holds the
+launcher's queue. Both RPCs share the existing request ID history.
+SCAN reads the live flight position and course. The combat feed carries
+outcomes and private incoming warnings.
+
+Use ten sectors of range and 400–800 whole damage points by default,
+based on DECWAR's ten-sector range and internal 4,000–8,000-point
+torpedo roll. Range is fixed for this playtest. Direct planet hits
+remove one BUILD and destroy the planet if the result is negative.
+Starbase hits consume shield points after deflection. For nova
+playtesting, ships take 600 hull damage at one sector and 300 at two,
+plus the configured shield loss if raised. The new values are editable
+in YAML. Gate damage and regeneration emit threshold transitions.
+Only recipients allowed to see a gate receive its status transitions.
+
+DROP uses ordinary impulse propulsion and leaves a mine in the vacated
+sector. It uses one charge only if the Miner leaves that sector. Apply
+mine contact on actual arrival before publishing the movement result
+or starting the next order. A mine committed to a scheduled cascade
+keeps its first trigger. Its blast still ignores Miners and ships in warp.
+Mine deployments use the existing per-player retry history.

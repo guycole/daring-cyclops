@@ -1,6 +1,6 @@
 # Planet capture and construction
 
-**Status** Requirements draft. Defaults come from the [shared balance
+**Status** Implemented for player ships. Defaults come from the [shared balance
 configuration](../../config/cyclops.example.yaml).
 
 ## Command processing
@@ -105,6 +105,19 @@ configuration](../../config/cyclops.example.yaml).
 ## Evidence and open decisions
 
 MegaWars §§7.2–7.3 and DECWAR BUILD.FOR and CAPTUR.FOR inform these
-rules. Cyclops applies the results at command completion. Decide how to
-handle a change in fortification level during capture and when to debit
-capture energy.
+rules. Cyclops debits energy when an action starts. Capture duration and
+price use the starting BUILD count. The final shot uses the fortification
+level at completion. If the planet is destroyed, converted or changes
+ownership during the attempt, the action cannot commit. The initial debit
+still applies.
+
+PlanetAction is additive to v1. Existing clients need no migration.
+Older servers return UNIMPLEMENTED. Retrying after a timeout with the
+same request ID returns the original outcome within the existing history,
+including private discovery if applicable.
+
+Recurring installation defense cycles and action completions share
+simulation event order. Defensive shots spend installation energy and use
+normal distance attenuation, then apply shield, hull and subsystem damage.
+Defense targeting covers player ships and the Acheron when visible and
+within range.

@@ -13,7 +13,7 @@ func TestStandardGalaxy(t *testing.T) {
 		sectors     int
 	}{
 		{"empty", "[]", 0},
-		{"with gate", "[{y: 37, x_min: 36, x_max: 38}]", 3},
+		{"with gate", "[{y: 37, x_min: 35, x_max: 39}]", 5},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			const fixture = `width: 75
@@ -41,7 +41,7 @@ void: `
 			if n != tc.sectors || m[37][37].Object != Gate {
 				t.Fatalf("got %d Void sectors, central sector %+v", n, m[37][37])
 			}
-			if n > 0 && (!((m[36][37].Object == Planet && m[38][37].Object == Star) || (m[38][37].Object == Planet && m[36][37].Object == Star)) || !m[37][37].Void) {
+			if n > 0 && (!((m[35][37].Object == Planet && m[39][37].Object == Star) || (m[39][37].Object == Planet && m[35][37].Object == Star)) || !m[37][37].Void) {
 				t.Fatal("missing Void objects")
 			}
 		})
@@ -53,7 +53,7 @@ func TestStandardLayoutSeeds(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(l.inside)+len(l.outside) != Size*Size-9 {
+	if len(l.inside)+len(l.outside)+len(l.approaches) != Size*Size-9 {
 		t.Fatal("unexpected free sector count")
 	}
 	seenStars, seenHoles := map[int]bool{}, map[int]bool{}
@@ -67,6 +67,9 @@ func TestStandardLayoutSeeds(t *testing.T) {
 		inside := map[Object]int{}
 		for x := range Size {
 			for y, s := range m[x] {
+				if (s.Object == Planet || s.Object == Star) && l.nearGate(x, y) {
+					t.Fatalf("seed %d: gate approach blocked at %d,%d", seed, x, y)
+				}
 				counts[s.Object]++
 				if s.Void {
 					inside[s.Object]++
@@ -140,5 +143,39 @@ func TestRejectInvalidGalaxySettings(t *testing.T) {
 				t.Fatal("accepted invalid layout")
 			}
 		})
+	}
+}
+
+func TestDevicePlacement(t *testing.T) {
+	layout, err := Parse(strings.Replace(config.GalaxyYAML, "void: []", "void: [{y: 0, x_min: 0, x_max: 74}]", 1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	a, b := layout.Generate(45, false), layout.Generate(45, false)
+	for _, m := range []*Map{a, b} {
+		if err := m.PlaceDevices(45, 2); err != nil {
+			t.Fatal(err)
+		}
+		count, accessible := 0, 0
+		for x := range m {
+			for _, s := range m[x] {
+				if !s.Device {
+					continue
+				}
+				if s.Object != Planet {
+					t.Fatal("device outside planet")
+				}
+				count++
+				if !s.Void {
+					accessible++
+				}
+			}
+		}
+		if count != 2 || accessible == 0 {
+			t.Fatal(count, accessible)
+		}
+	}
+	if *a != *b {
+		t.Fatal("device placement not reproducible")
 	}
 }

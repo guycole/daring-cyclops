@@ -2,6 +2,8 @@ package session
 
 import (
 	"testing"
+
+	"github.com/guycole/daring-cyclops/internal/server/galaxy"
 )
 
 // ---------------------------------------------------------------------------
@@ -185,10 +187,20 @@ func TestCheckVictory(t *testing.T) {
 	gs := newTestSession(t)
 	gs.State = SessionStateActive
 
-	// Empire wins: Federation has no active/lobby players, Empire has one active.
+	// An unstaffed side survives as long as it has holdings.
 	_ = gs.AddPlayerToLobby("Kang", SideEmpire)
 	_, _ = gs.AssignShip("Kang", "")
 
+	if won, _ := gs.CheckVictory(); won {
+		t.Fatal("solo game ended despite Federation bases")
+	}
+	for x := range gs.Galaxy {
+		for y, s := range gs.Galaxy[x] {
+			if s.Object == galaxy.FederationBase {
+				gs.Galaxy[x][y].Object = galaxy.Empty
+			}
+		}
+	}
 	won, side := gs.CheckVictory()
 	if !won {
 		t.Error("expected victory condition to be met")

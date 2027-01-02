@@ -45,3 +45,6 @@ Thumbs.db
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Local persistent game records
+/data/

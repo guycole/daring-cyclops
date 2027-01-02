@@ -19,13 +19,32 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SessionService_CreateSession_FullMethodName      = "/cyclops.session.v1.SessionService/CreateSession"
-	SessionService_ListSessions_FullMethodName       = "/cyclops.session.v1.SessionService/ListSessions"
-	SessionService_JoinSession_FullMethodName        = "/cyclops.session.v1.SessionService/JoinSession"
-	SessionService_LobbyCommand_FullMethodName       = "/cyclops.session.v1.SessionService/LobbyCommand"
-	SessionService_ActivateShip_FullMethodName       = "/cyclops.session.v1.SessionService/ActivateShip"
-	SessionService_GetKillQueueStatus_FullMethodName = "/cyclops.session.v1.SessionService/GetKillQueueStatus"
-	SessionService_GetSessionStatus_FullMethodName   = "/cyclops.session.v1.SessionService/GetSessionStatus"
+	SessionService_CreateSession_FullMethodName       = "/cyclops.session.v1.SessionService/CreateSession"
+	SessionService_ListSessions_FullMethodName        = "/cyclops.session.v1.SessionService/ListSessions"
+	SessionService_JoinSession_FullMethodName         = "/cyclops.session.v1.SessionService/JoinSession"
+	SessionService_LobbyCommand_FullMethodName        = "/cyclops.session.v1.SessionService/LobbyCommand"
+	SessionService_ActivateShip_FullMethodName        = "/cyclops.session.v1.SessionService/ActivateShip"
+	SessionService_MoveShip_FullMethodName            = "/cyclops.session.v1.SessionService/MoveShip"
+	SessionService_Scan_FullMethodName                = "/cyclops.session.v1.SessionService/Scan"
+	SessionService_GetTeamIntelligence_FullMethodName = "/cyclops.session.v1.SessionService/GetTeamIntelligence"
+	SessionService_GetShipStatus_FullMethodName       = "/cyclops.session.v1.SessionService/GetShipStatus"
+	SessionService_DockShip_FullMethodName            = "/cyclops.session.v1.SessionService/DockShip"
+	SessionService_TransferEnergy_FullMethodName      = "/cyclops.session.v1.SessionService/TransferEnergy"
+	SessionService_FirePhaser_FullMethodName          = "/cyclops.session.v1.SessionService/FirePhaser"
+	SessionService_RadioCommand_FullMethodName        = "/cyclops.session.v1.SessionService/RadioCommand"
+	SessionService_WatchRadio_FullMethodName          = "/cyclops.session.v1.SessionService/WatchRadio"
+	SessionService_PlanetAction_FullMethodName        = "/cyclops.session.v1.SessionService/PlanetAction"
+	SessionService_DropMine_FullMethodName            = "/cyclops.session.v1.SessionService/DropMine"
+	SessionService_GetHonorRoll_FullMethodName        = "/cyclops.session.v1.SessionService/GetHonorRoll"
+	SessionService_GetChronicles_FullMethodName       = "/cyclops.session.v1.SessionService/GetChronicles"
+	SessionService_GetCombatScores_FullMethodName     = "/cyclops.session.v1.SessionService/GetCombatScores"
+	SessionService_SetShields_FullMethodName          = "/cyclops.session.v1.SessionService/SetShields"
+	SessionService_RepairShip_FullMethodName          = "/cyclops.session.v1.SessionService/RepairShip"
+	SessionService_Tractor_FullMethodName             = "/cyclops.session.v1.SessionService/Tractor"
+	SessionService_FireTorpedoes_FullMethodName       = "/cyclops.session.v1.SessionService/FireTorpedoes"
+	SessionService_ListCombatEvents_FullMethodName    = "/cyclops.session.v1.SessionService/ListCombatEvents"
+	SessionService_GetKillQueueStatus_FullMethodName  = "/cyclops.session.v1.SessionService/GetKillQueueStatus"
+	SessionService_GetSessionStatus_FullMethodName    = "/cyclops.session.v1.SessionService/GetSessionStatus"
 )
 
 // SessionServiceClient is the client API for SessionService service.
@@ -48,6 +67,31 @@ type SessionServiceClient interface {
 	// Activate a ship and transition the player from lobby to active play.
 	// Only valid while the caller's player_state is PLAYER_STATE_LOBBY.
 	ActivateShip(ctx context.Context, in *ActivateShipRequest, opts ...grpc.CallOption) (*ActivateShipResponse, error)
+	// Wait for the queued order. Retry a lost reply with the same request_id.
+	MoveShip(ctx context.Context, in *MoveShipRequest, opts ...grpc.CallOption) (*MoveShipResponse, error)
+	// Each retry observes a fresh snapshot in ship command order.
+	Scan(ctx context.Context, in *ScanRequest, opts ...grpc.CallOption) (*ScanResponse, error)
+	// Private, queued snapshot. A retry reads the state at its own execution tick.
+	GetTeamIntelligence(ctx context.Context, in *TeamIntelligenceRequest, opts ...grpc.CallOption) (*TeamIntelligenceResponse, error)
+	GetShipStatus(ctx context.Context, in *GetShipStatusRequest, opts ...grpc.CallOption) (*GetShipStatusResponse, error)
+	// Resupply at an adjacent friendly planet or starbase in ship command order.
+	DockShip(ctx context.Context, in *DockShipRequest, opts ...grpc.CallOption) (*DockShipResponse, error)
+	// Transfer ship energy to an adjacent friendly ship.
+	TransferEnergy(ctx context.Context, in *TransferEnergyRequest, opts ...grpc.CallOption) (*TransferEnergyResponse, error)
+	FirePhaser(ctx context.Context, in *FirePhaserRequest, opts ...grpc.CallOption) (*FirePhaserResponse, error)
+	RadioCommand(ctx context.Context, in *RadioRequest, opts ...grpc.CallOption) (*RadioResponse, error)
+	WatchRadio(ctx context.Context, in *WatchRadioRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[RadioEvent], error)
+	PlanetAction(ctx context.Context, in *PlanetActionRequest, opts ...grpc.CallOption) (*PlanetActionResponse, error)
+	DropMine(ctx context.Context, in *DropMineRequest, opts ...grpc.CallOption) (*DropMineResponse, error)
+	GetHonorRoll(ctx context.Context, in *HonorRollRequest, opts ...grpc.CallOption) (*HonorRollResponse, error)
+	GetChronicles(ctx context.Context, in *ChroniclesRequest, opts ...grpc.CallOption) (*ChroniclesResponse, error)
+	GetCombatScores(ctx context.Context, in *GetCombatScoresRequest, opts ...grpc.CallOption) (*GetCombatScoresResponse, error)
+	SetShields(ctx context.Context, in *ShieldRequest, opts ...grpc.CallOption) (*ShieldResponse, error)
+	// Queued subsystem maintenance and reciprocal friendly towing.
+	RepairShip(ctx context.Context, in *RepairShipRequest, opts ...grpc.CallOption) (*RepairShipResponse, error)
+	Tractor(ctx context.Context, in *TractorRequest, opts ...grpc.CallOption) (*TractorResponse, error)
+	FireTorpedoes(ctx context.Context, in *TorpedoRequest, opts ...grpc.CallOption) (*TorpedoResponse, error)
+	ListCombatEvents(ctx context.Context, in *ListCombatEventsRequest, opts ...grpc.CallOption) (*ListCombatEventsResponse, error)
 	// Return the kill queue countdown for a player waiting to respawn.
 	// Only meaningful when the caller's player_state is PLAYER_STATE_KILL_QUEUE.
 	GetKillQueueStatus(ctx context.Context, in *GetKillQueueStatusRequest, opts ...grpc.CallOption) (*GetKillQueueStatusResponse, error)
@@ -114,6 +158,205 @@ func (c *sessionServiceClient) ActivateShip(ctx context.Context, in *ActivateShi
 	return out, nil
 }
 
+func (c *sessionServiceClient) MoveShip(ctx context.Context, in *MoveShipRequest, opts ...grpc.CallOption) (*MoveShipResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MoveShipResponse)
+	err := c.cc.Invoke(ctx, SessionService_MoveShip_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) Scan(ctx context.Context, in *ScanRequest, opts ...grpc.CallOption) (*ScanResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ScanResponse)
+	err := c.cc.Invoke(ctx, SessionService_Scan_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) GetTeamIntelligence(ctx context.Context, in *TeamIntelligenceRequest, opts ...grpc.CallOption) (*TeamIntelligenceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TeamIntelligenceResponse)
+	err := c.cc.Invoke(ctx, SessionService_GetTeamIntelligence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) GetShipStatus(ctx context.Context, in *GetShipStatusRequest, opts ...grpc.CallOption) (*GetShipStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetShipStatusResponse)
+	err := c.cc.Invoke(ctx, SessionService_GetShipStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) DockShip(ctx context.Context, in *DockShipRequest, opts ...grpc.CallOption) (*DockShipResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DockShipResponse)
+	err := c.cc.Invoke(ctx, SessionService_DockShip_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) TransferEnergy(ctx context.Context, in *TransferEnergyRequest, opts ...grpc.CallOption) (*TransferEnergyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TransferEnergyResponse)
+	err := c.cc.Invoke(ctx, SessionService_TransferEnergy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) FirePhaser(ctx context.Context, in *FirePhaserRequest, opts ...grpc.CallOption) (*FirePhaserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FirePhaserResponse)
+	err := c.cc.Invoke(ctx, SessionService_FirePhaser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) RadioCommand(ctx context.Context, in *RadioRequest, opts ...grpc.CallOption) (*RadioResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RadioResponse)
+	err := c.cc.Invoke(ctx, SessionService_RadioCommand_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) WatchRadio(ctx context.Context, in *WatchRadioRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[RadioEvent], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &SessionService_ServiceDesc.Streams[0], SessionService_WatchRadio_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[WatchRadioRequest, RadioEvent]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type SessionService_WatchRadioClient = grpc.ServerStreamingClient[RadioEvent]
+
+func (c *sessionServiceClient) PlanetAction(ctx context.Context, in *PlanetActionRequest, opts ...grpc.CallOption) (*PlanetActionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlanetActionResponse)
+	err := c.cc.Invoke(ctx, SessionService_PlanetAction_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) DropMine(ctx context.Context, in *DropMineRequest, opts ...grpc.CallOption) (*DropMineResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DropMineResponse)
+	err := c.cc.Invoke(ctx, SessionService_DropMine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) GetHonorRoll(ctx context.Context, in *HonorRollRequest, opts ...grpc.CallOption) (*HonorRollResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HonorRollResponse)
+	err := c.cc.Invoke(ctx, SessionService_GetHonorRoll_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) GetChronicles(ctx context.Context, in *ChroniclesRequest, opts ...grpc.CallOption) (*ChroniclesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChroniclesResponse)
+	err := c.cc.Invoke(ctx, SessionService_GetChronicles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) GetCombatScores(ctx context.Context, in *GetCombatScoresRequest, opts ...grpc.CallOption) (*GetCombatScoresResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCombatScoresResponse)
+	err := c.cc.Invoke(ctx, SessionService_GetCombatScores_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) SetShields(ctx context.Context, in *ShieldRequest, opts ...grpc.CallOption) (*ShieldResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShieldResponse)
+	err := c.cc.Invoke(ctx, SessionService_SetShields_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) RepairShip(ctx context.Context, in *RepairShipRequest, opts ...grpc.CallOption) (*RepairShipResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RepairShipResponse)
+	err := c.cc.Invoke(ctx, SessionService_RepairShip_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) Tractor(ctx context.Context, in *TractorRequest, opts ...grpc.CallOption) (*TractorResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TractorResponse)
+	err := c.cc.Invoke(ctx, SessionService_Tractor_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) FireTorpedoes(ctx context.Context, in *TorpedoRequest, opts ...grpc.CallOption) (*TorpedoResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TorpedoResponse)
+	err := c.cc.Invoke(ctx, SessionService_FireTorpedoes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionServiceClient) ListCombatEvents(ctx context.Context, in *ListCombatEventsRequest, opts ...grpc.CallOption) (*ListCombatEventsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCombatEventsResponse)
+	err := c.cc.Invoke(ctx, SessionService_ListCombatEvents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sessionServiceClient) GetKillQueueStatus(ctx context.Context, in *GetKillQueueStatusRequest, opts ...grpc.CallOption) (*GetKillQueueStatusResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetKillQueueStatusResponse)
@@ -154,6 +397,31 @@ type SessionServiceServer interface {
 	// Activate a ship and transition the player from lobby to active play.
 	// Only valid while the caller's player_state is PLAYER_STATE_LOBBY.
 	ActivateShip(context.Context, *ActivateShipRequest) (*ActivateShipResponse, error)
+	// Wait for the queued order. Retry a lost reply with the same request_id.
+	MoveShip(context.Context, *MoveShipRequest) (*MoveShipResponse, error)
+	// Each retry observes a fresh snapshot in ship command order.
+	Scan(context.Context, *ScanRequest) (*ScanResponse, error)
+	// Private, queued snapshot. A retry reads the state at its own execution tick.
+	GetTeamIntelligence(context.Context, *TeamIntelligenceRequest) (*TeamIntelligenceResponse, error)
+	GetShipStatus(context.Context, *GetShipStatusRequest) (*GetShipStatusResponse, error)
+	// Resupply at an adjacent friendly planet or starbase in ship command order.
+	DockShip(context.Context, *DockShipRequest) (*DockShipResponse, error)
+	// Transfer ship energy to an adjacent friendly ship.
+	TransferEnergy(context.Context, *TransferEnergyRequest) (*TransferEnergyResponse, error)
+	FirePhaser(context.Context, *FirePhaserRequest) (*FirePhaserResponse, error)
+	RadioCommand(context.Context, *RadioRequest) (*RadioResponse, error)
+	WatchRadio(*WatchRadioRequest, grpc.ServerStreamingServer[RadioEvent]) error
+	PlanetAction(context.Context, *PlanetActionRequest) (*PlanetActionResponse, error)
+	DropMine(context.Context, *DropMineRequest) (*DropMineResponse, error)
+	GetHonorRoll(context.Context, *HonorRollRequest) (*HonorRollResponse, error)
+	GetChronicles(context.Context, *ChroniclesRequest) (*ChroniclesResponse, error)
+	GetCombatScores(context.Context, *GetCombatScoresRequest) (*GetCombatScoresResponse, error)
+	SetShields(context.Context, *ShieldRequest) (*ShieldResponse, error)
+	// Queued subsystem maintenance and reciprocal friendly towing.
+	RepairShip(context.Context, *RepairShipRequest) (*RepairShipResponse, error)
+	Tractor(context.Context, *TractorRequest) (*TractorResponse, error)
+	FireTorpedoes(context.Context, *TorpedoRequest) (*TorpedoResponse, error)
+	ListCombatEvents(context.Context, *ListCombatEventsRequest) (*ListCombatEventsResponse, error)
 	// Return the kill queue countdown for a player waiting to respawn.
 	// Only meaningful when the caller's player_state is PLAYER_STATE_KILL_QUEUE.
 	GetKillQueueStatus(context.Context, *GetKillQueueStatusRequest) (*GetKillQueueStatusResponse, error)
@@ -184,6 +452,63 @@ func (UnimplementedSessionServiceServer) LobbyCommand(context.Context, *LobbyCom
 }
 func (UnimplementedSessionServiceServer) ActivateShip(context.Context, *ActivateShipRequest) (*ActivateShipResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateShip not implemented")
+}
+func (UnimplementedSessionServiceServer) MoveShip(context.Context, *MoveShipRequest) (*MoveShipResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method MoveShip not implemented")
+}
+func (UnimplementedSessionServiceServer) Scan(context.Context, *ScanRequest) (*ScanResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Scan not implemented")
+}
+func (UnimplementedSessionServiceServer) GetTeamIntelligence(context.Context, *TeamIntelligenceRequest) (*TeamIntelligenceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTeamIntelligence not implemented")
+}
+func (UnimplementedSessionServiceServer) GetShipStatus(context.Context, *GetShipStatusRequest) (*GetShipStatusResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetShipStatus not implemented")
+}
+func (UnimplementedSessionServiceServer) DockShip(context.Context, *DockShipRequest) (*DockShipResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DockShip not implemented")
+}
+func (UnimplementedSessionServiceServer) TransferEnergy(context.Context, *TransferEnergyRequest) (*TransferEnergyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method TransferEnergy not implemented")
+}
+func (UnimplementedSessionServiceServer) FirePhaser(context.Context, *FirePhaserRequest) (*FirePhaserResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method FirePhaser not implemented")
+}
+func (UnimplementedSessionServiceServer) RadioCommand(context.Context, *RadioRequest) (*RadioResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RadioCommand not implemented")
+}
+func (UnimplementedSessionServiceServer) WatchRadio(*WatchRadioRequest, grpc.ServerStreamingServer[RadioEvent]) error {
+	return status.Error(codes.Unimplemented, "method WatchRadio not implemented")
+}
+func (UnimplementedSessionServiceServer) PlanetAction(context.Context, *PlanetActionRequest) (*PlanetActionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PlanetAction not implemented")
+}
+func (UnimplementedSessionServiceServer) DropMine(context.Context, *DropMineRequest) (*DropMineResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DropMine not implemented")
+}
+func (UnimplementedSessionServiceServer) GetHonorRoll(context.Context, *HonorRollRequest) (*HonorRollResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetHonorRoll not implemented")
+}
+func (UnimplementedSessionServiceServer) GetChronicles(context.Context, *ChroniclesRequest) (*ChroniclesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetChronicles not implemented")
+}
+func (UnimplementedSessionServiceServer) GetCombatScores(context.Context, *GetCombatScoresRequest) (*GetCombatScoresResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCombatScores not implemented")
+}
+func (UnimplementedSessionServiceServer) SetShields(context.Context, *ShieldRequest) (*ShieldResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetShields not implemented")
+}
+func (UnimplementedSessionServiceServer) RepairShip(context.Context, *RepairShipRequest) (*RepairShipResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RepairShip not implemented")
+}
+func (UnimplementedSessionServiceServer) Tractor(context.Context, *TractorRequest) (*TractorResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Tractor not implemented")
+}
+func (UnimplementedSessionServiceServer) FireTorpedoes(context.Context, *TorpedoRequest) (*TorpedoResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method FireTorpedoes not implemented")
+}
+func (UnimplementedSessionServiceServer) ListCombatEvents(context.Context, *ListCombatEventsRequest) (*ListCombatEventsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCombatEvents not implemented")
 }
 func (UnimplementedSessionServiceServer) GetKillQueueStatus(context.Context, *GetKillQueueStatusRequest) (*GetKillQueueStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetKillQueueStatus not implemented")
@@ -302,6 +627,341 @@ func _SessionService_ActivateShip_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SessionService_MoveShip_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MoveShipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).MoveShip(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_MoveShip_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).MoveShip(ctx, req.(*MoveShipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_Scan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ScanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).Scan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_Scan_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).Scan(ctx, req.(*ScanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_GetTeamIntelligence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TeamIntelligenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).GetTeamIntelligence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_GetTeamIntelligence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).GetTeamIntelligence(ctx, req.(*TeamIntelligenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_GetShipStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetShipStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).GetShipStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_GetShipStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).GetShipStatus(ctx, req.(*GetShipStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_DockShip_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DockShipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).DockShip(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_DockShip_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).DockShip(ctx, req.(*DockShipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_TransferEnergy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TransferEnergyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).TransferEnergy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_TransferEnergy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).TransferEnergy(ctx, req.(*TransferEnergyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_FirePhaser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FirePhaserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).FirePhaser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_FirePhaser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).FirePhaser(ctx, req.(*FirePhaserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_RadioCommand_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RadioRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).RadioCommand(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_RadioCommand_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).RadioCommand(ctx, req.(*RadioRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_WatchRadio_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(WatchRadioRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(SessionServiceServer).WatchRadio(m, &grpc.GenericServerStream[WatchRadioRequest, RadioEvent]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type SessionService_WatchRadioServer = grpc.ServerStreamingServer[RadioEvent]
+
+func _SessionService_PlanetAction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlanetActionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).PlanetAction(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_PlanetAction_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).PlanetAction(ctx, req.(*PlanetActionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_DropMine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DropMineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).DropMine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_DropMine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).DropMine(ctx, req.(*DropMineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_GetHonorRoll_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HonorRollRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).GetHonorRoll(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_GetHonorRoll_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).GetHonorRoll(ctx, req.(*HonorRollRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_GetChronicles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChroniclesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).GetChronicles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_GetChronicles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).GetChronicles(ctx, req.(*ChroniclesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_GetCombatScores_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCombatScoresRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).GetCombatScores(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_GetCombatScores_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).GetCombatScores(ctx, req.(*GetCombatScoresRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_SetShields_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShieldRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).SetShields(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_SetShields_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).SetShields(ctx, req.(*ShieldRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_RepairShip_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RepairShipRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).RepairShip(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_RepairShip_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).RepairShip(ctx, req.(*RepairShipRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_Tractor_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TractorRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).Tractor(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_Tractor_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).Tractor(ctx, req.(*TractorRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_FireTorpedoes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TorpedoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).FireTorpedoes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_FireTorpedoes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).FireTorpedoes(ctx, req.(*TorpedoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SessionService_ListCombatEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCombatEventsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SessionServiceServer).ListCombatEvents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SessionService_ListCombatEvents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SessionServiceServer).ListCombatEvents(ctx, req.(*ListCombatEventsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SessionService_GetKillQueueStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetKillQueueStatusRequest)
 	if err := dec(in); err != nil {
@@ -366,6 +1026,78 @@ var SessionService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SessionService_ActivateShip_Handler,
 		},
 		{
+			MethodName: "MoveShip",
+			Handler:    _SessionService_MoveShip_Handler,
+		},
+		{
+			MethodName: "Scan",
+			Handler:    _SessionService_Scan_Handler,
+		},
+		{
+			MethodName: "GetTeamIntelligence",
+			Handler:    _SessionService_GetTeamIntelligence_Handler,
+		},
+		{
+			MethodName: "GetShipStatus",
+			Handler:    _SessionService_GetShipStatus_Handler,
+		},
+		{
+			MethodName: "DockShip",
+			Handler:    _SessionService_DockShip_Handler,
+		},
+		{
+			MethodName: "TransferEnergy",
+			Handler:    _SessionService_TransferEnergy_Handler,
+		},
+		{
+			MethodName: "FirePhaser",
+			Handler:    _SessionService_FirePhaser_Handler,
+		},
+		{
+			MethodName: "RadioCommand",
+			Handler:    _SessionService_RadioCommand_Handler,
+		},
+		{
+			MethodName: "PlanetAction",
+			Handler:    _SessionService_PlanetAction_Handler,
+		},
+		{
+			MethodName: "DropMine",
+			Handler:    _SessionService_DropMine_Handler,
+		},
+		{
+			MethodName: "GetHonorRoll",
+			Handler:    _SessionService_GetHonorRoll_Handler,
+		},
+		{
+			MethodName: "GetChronicles",
+			Handler:    _SessionService_GetChronicles_Handler,
+		},
+		{
+			MethodName: "GetCombatScores",
+			Handler:    _SessionService_GetCombatScores_Handler,
+		},
+		{
+			MethodName: "SetShields",
+			Handler:    _SessionService_SetShields_Handler,
+		},
+		{
+			MethodName: "RepairShip",
+			Handler:    _SessionService_RepairShip_Handler,
+		},
+		{
+			MethodName: "Tractor",
+			Handler:    _SessionService_Tractor_Handler,
+		},
+		{
+			MethodName: "FireTorpedoes",
+			Handler:    _SessionService_FireTorpedoes_Handler,
+		},
+		{
+			MethodName: "ListCombatEvents",
+			Handler:    _SessionService_ListCombatEvents_Handler,
+		},
+		{
 			MethodName: "GetKillQueueStatus",
 			Handler:    _SessionService_GetKillQueueStatus_Handler,
 		},
@@ -374,6 +1106,12 @@ var SessionService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SessionService_GetSessionStatus_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "WatchRadio",
+			Handler:       _SessionService_WatchRadio_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "proto/session/v1/session.proto",
 }

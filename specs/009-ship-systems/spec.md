@@ -662,3 +662,82 @@ Remaining decisions include movement costs,
 Flagship energy transfer limits per docking action, transfer losses and
 rounding, and whether a voluntary action may exhaust ship energy.
 Choose target priority when energy cannot cover all shots.
+
+## Runtime reporting contract
+
+[GetShipStatus](../002-game-session/contracts/session.proto) adds a queued,
+player-scoped snapshot to v1. Existing clients and the public GetSessionStatus
+response are unchanged. An older server returns UNIMPLEMENTED. Clients can
+retry after timeout. Each request observes its own execution tick and leaves
+the simulation clock, energy and random generator unchanged.
+
+The server resolves the ship from the session and supplied player identity.
+No target or origin can be selected. This is disclosure scoping only.
+Usernames remain unauthenticated. Inactive players receive a typed failure.
+A ship lost while waiting cancels pending reports.
+
+STATUS and DAMAGE use the same response. CLI field selection affects display
+only. Report ten devices including healthy devices. Give raw damage even above
+the critical threshold and normalized reliability in [0, 1]. An absent
+life_support_countdown means emergency air is inactive. Report remaining
+reserves independently. Omit inapplicable ammunition stores, preserving an
+explicit zero for empty stores. Report warp and sensor range after damage
+before energy constraints.
+
+For playtesting, commission ships with both energy reserves and ammunition
+full, shields lowered and radio enabled. Use the MegaWars ship examples for
+ready ammunition under `ammunition` in YAML. Scouts and Fighters carry ten
+torpedoes, Trainers use Fighter ammunition, and Miners carry five torpedoes
+and ten mines. Flagships use the existing three `flagship` capacities.
+Combat, radio controls, docking and resupply will update their respective
+fields as those systems become available.
+
+## Docking runtime
+
+DockShip adds installation resupply to v1. Supply explicit adjacent
+installation coordinates, including diagonals. The server validates
+the current ship position, ownership, cloak and Void access when the
+order reaches the front of the queue. Unavailable targets share one
+typed failure. A successful DOCK takes effect at that tick. Successful
+propulsion or gate departure clears the docked state.
+
+At each DOCK, debit the shared installation energy reserve in this order.
+Supply ship and shield energy at one unit per unit delivered, then
+manufacture torpedoes and mines. Starbase shields remain a separate
+defensive reserve. Apply the per-action energy limits under `docking`
+in YAML and cap delivery by headroom and available power. Refill emergency
+air on docking. Installations regenerate before commands complete on
+each tick. Docking does not trigger recurring transfers.
+
+Retry with the same player, coordinates and request ID to retrieve the
+same result within the shared 128-result movement and docking history.
+Using the same ID for a different command returns ALREADY_EXISTS.
+A timed-out RPC may still complete its accepted order. Older clients need
+no migration. Older servers reply UNIMPLEMENTED for newer RPC methods.
+
+### Direct transfer and Flagship docking
+
+ENERGY accepts the canonical name of an adjacent friendly ship and a
+maximum debit in whole units. It resolves the target at the front of
+the sender's queue. Cloaked ships cannot participate. A hidden or
+unreachable recipient returns the same unavailable failure. The ship
+names accepted by ENERGY and Flagship DOCK are case-insensitive.
+
+The delivered amount is the floor of the allowed debit multiplied by
+the configured efficiency, capped by receiver headroom. Charge the
+smallest debit that delivers that amount. If no whole unit can be
+delivered, return a typed failure. The default loss of 10% is under
+`energy_transfer`. Both ships' balances change in one operation.
+
+DOCK can target the name of a stationary adjacent friendly Flagship.
+Refill the visitor's emergency air. Transfer up to 500 ship energy
+without a surcharge, up to ten torpedoes from the fleet reserve, and
+up to ten mines for visiting Miners. Leave shields and the Flagship's
+ready magazine unchanged. Apply each capacity and available balance
+separately. The caps are configurable under `docking` and
+`torpedoes.replenishment_per_dock`. Departure on either ship or loss
+of either ship ends docking. Docking makes a single resupply transfer.
+
+TransferEnergy and Flagship DOCK share the existing per-player request
+history. The DockShip extension is additive. Older servers may reject
+a Flagship target as an invalid DOCK request.

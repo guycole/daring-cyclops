@@ -8,8 +8,12 @@ import (
 	"sync"
 	"time"
 
-	defaults "github.com/guycole/daring-cyclops/config"
+	pb "github.com/guycole/daring-cyclops/gen/proto/session/v1"
 	"github.com/guycole/daring-cyclops/internal/server/galaxy"
+	"github.com/guycole/daring-cyclops/internal/server/records"
+	"github.com/guycole/daring-cyclops/internal/server/settings"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // ---------------------------------------------------------------------------
@@ -166,6 +170,9 @@ type ShipSlot struct {
 
 // playerInfo tracks per-player metadata not visible in ShipSlot.
 type playerInfo struct {
+	gagged        map[string]bool
+	lastActivity  int64
+	replacement   bool
 	side          Side
 	priorSide     Side
 	shipSlotIndex int
@@ -187,8 +194,34 @@ type KillQueueEntry struct {
 // GameSession is the mutable state of one running game.
 // Methods on GameSession are NOT goroutine-safe; callers must hold mu.
 type GameSession struct {
-	Galaxy *galaxy.Map
-	mu     sync.Mutex // guards all fields below
+	records          records.Storage
+	startedAt        time.Time
+	finalGame        *records.Game
+	shutdownDeadline time.Time
+	Galaxy           *galaxy.Map
+	rules            *settings.Settings
+	clock            timeline
+	rng              *rand.Rand
+	ships            map[string]*ship
+	gates            []point
+	combat           []combatRecord
+	lastCombatID     uint64
+	lastRadioID      uint64
+	radioReceivers   map[*ship]*radioReceiver
+	known            [3]map[point]bool
+	mines            map[point]bool
+	mineSources      map[point]combatSource
+	scores           map[string]*combatScore
+	teamScores       [3]scoreTotal
+	rounds           []*sensorRound
+	projectiles      []*torpedoFlight
+	pendingNovas     map[point]bool
+	pendingMines     map[point]bool
+	acheron          *ship
+	npc              acheronState
+	reserved         map[point]string
+	receipts         map[string]*movementHistory
+	mu               sync.Mutex // guards all fields below
 
 	ID              string
 	State           SessionState
@@ -201,31 +234,38 @@ type GameSession struct {
 	KillQueue       []KillQueueEntry
 	Gripes          []string
 
-	players map[string]*playerInfo // player_name → internal info
+	departures    map[string]departure
+	emptyDeadline int64
+	players       map[string]*playerInfo // player_name → internal info
 }
 
-var standardLayout = func() *galaxy.Layout {
-	layout, err := galaxy.Parse(defaults.GalaxyYAML)
-	if err != nil {
-		panic(fmt.Errorf("embedded galaxy.yaml: %w", err))
-	}
-	return layout
-}()
+var standardSettings = settings.Defaults()
 
-// NewSession creates a session in WAITING state with slots pre-populated.
+// NewSession builds a standalone session with the packaged defaults.
 func NewSession(id string, config SessionConfig) *GameSession {
+	return newSession(id, config, standardSettings)
+}
+
+func newSession(id string, config SessionConfig, rules *settings.Settings) *GameSession {
 	seed := uint64(config.TournamentSeed)
 	if config.GameMode != GameModeTournament {
 		seed = rand.Uint64()
 	}
 	gs := &GameSession{
-		Galaxy:    standardLayout.Generate(seed, config.BlackHolesEnabled),
+		Galaxy:    rules.Layout.Generate(seed, config.BlackHolesEnabled),
+		rules:     rules,
+		rng:       rand.New(rand.NewPCG(seed, 2)),
+		ships:     make(map[string]*ship),
+		reserved:  make(map[point]string),
+		receipts:  make(map[string]*movementHistory),
 		ID:        id,
 		State:     SessionStateWaiting,
 		Config:    config,
 		CreatedAt: time.Now(),
 		players:   make(map[string]*playerInfo),
 	}
+	gs.departures = make(map[string]departure)
+	gs.initializeGalaxy(seed)
 	for classIndex, class := range shipRegistry {
 		for row, name := range class.federation {
 			i := classIndex*len(class.federation) + row
@@ -285,12 +325,19 @@ func (gs *GameSession) LookupPriorSide(playerName string) (Side, bool) {
 	if info, ok := gs.players[playerName]; ok {
 		return info.priorSide, true
 	}
+	if d, ok := gs.departures[playerName]; ok {
+		return d.side, true
+	}
 	return SideUnspecified, false
 }
 
 // AddPlayerToLobby assigns the first available UNOCCUPIED slot on side to the
 // player and transitions it to LOBBY.  Returns an error if the side is full.
 func (gs *GameSession) AddPlayerToLobby(playerName string, side Side) error {
+	return gs.addPlayerToLobby(playerName, side, false)
+}
+
+func (gs *GameSession) addPlayerToLobby(playerName string, side Side, automated bool) error {
 	if _, exists := gs.players[playerName]; exists {
 		return fmt.Errorf("player %q is already in this session", playerName)
 	}
@@ -300,13 +347,32 @@ func (gs *GameSession) AddPlayerToLobby(playerName string, side Side) error {
 	ss := gs.slots(side)
 	for i := range ss {
 		if ss[i].PlayerState == PlayerStateUnoccupied {
+			if gs.records != nil {
+				now := time.Now().UTC()
+				if _, err := gs.records.Update(playerName, func(p *records.Profile) {
+					if p.FirstLogin.IsZero() {
+						p.FirstLogin = now
+					}
+					p.LastLogin = now
+				}); err != nil {
+					return status.Errorf(codes.Unavailable, "save login: %v", err)
+				}
+			}
 			ss[i].PlayerName = playerName
 			ss[i].PlayerState = PlayerStateLobby
+			gs.emptyDeadline = 0
+			score := gs.ensureScore(playerName, side)
+			if score.stats.Commissioned == 0 {
+				score.automated = automated
+			}
 			gs.players[playerName] = &playerInfo{
+				lastActivity:  int64(gs.CurrentStardate),
+				replacement:   gs.departures[playerName].replacement,
 				side:          side,
 				priorSide:     side,
 				shipSlotIndex: i,
 			}
+			gs.reconcileAcheron()
 			return nil
 		}
 	}
@@ -316,10 +382,21 @@ func (gs *GameSession) AddPlayerToLobby(playerName string, side Side) error {
 // RemovePlayer transitions the player's slot back to UNOCCUPIED and removes
 // internal tracking.  It also removes any kill-queue entry for the player.
 func (gs *GameSession) RemovePlayer(playerName string) {
+	gs.cancelMovement(playerName)
+	follower := gs.releaseTow(gs.ships[playerName])
+	gs.releaseDocking(gs.ships[playerName])
+	gs.closeRadio(gs.ships[playerName])
+	delete(gs.ships, playerName)
 	if info, ok := gs.players[playerName]; ok {
 		ss := gs.slots(info.side)
+		active := ss[info.shipSlotIndex].PlayerState == PlayerStateActive
+		gs.departures[playerName] = departure{side: info.side, replacement: active || info.replacement}
 		ss[info.shipSlotIndex].clearOccupant()
 		delete(gs.players, playerName)
+		gs.reconcileAcheron()
+		if len(gs.players) == 0 && gs.State == SessionStateActive {
+			gs.emptyDeadline = int64(gs.CurrentStardate) + gs.rules.Session.Grace
+		}
 	}
 	// Remove kill-queue entry if present.
 	for i, e := range gs.KillQueue {
@@ -327,6 +404,9 @@ func (gs *GameSession) RemovePlayer(playerName string) {
 			gs.KillQueue = append(gs.KillQueue[:i], gs.KillQueue[i+1:]...)
 			break
 		}
+	}
+	if follower != nil {
+		gs.startNext(follower)
 	}
 }
 
@@ -348,8 +428,42 @@ func (gs *GameSession) AssignShip(playerName, preferredName string) (string, err
 		return "", fmt.Errorf("player %q is not in lobby state", playerName)
 	}
 
+	if info.replacement && !gs.hasHolding(info.side) {
+		return "", fmt.Errorf("replacement requires a friendly planet or starbase")
+	}
 	target := info.shipSlotIndex
-	if preferredName != "" {
+	rank := gs.playerRank(playerName)
+	if gs.records != nil {
+		target = -1
+		if preferredName != "" {
+			for i, slot := range ss {
+				if !strings.EqualFold(slot.ShipName, preferredName) {
+					continue
+				}
+				if needed := requiredRank(slot.ShipType); rank < needed {
+					return "", insufficientRank(rank, needed)
+				}
+				if slot.PlayerState == PlayerStateUnoccupied || i == info.shipSlotIndex {
+					target = i
+				}
+				break
+			}
+		}
+		if target < 0 && rank >= requiredRank(ss[info.shipSlotIndex].ShipType) {
+			target = info.shipSlotIndex
+		}
+		if target < 0 {
+			for i, slot := range ss {
+				if slot.PlayerState == PlayerStateUnoccupied && rank >= requiredRank(slot.ShipType) {
+					target = i
+					break
+				}
+			}
+		}
+		if target < 0 {
+			return "", fmt.Errorf("no eligible ship available")
+		}
+	} else if preferredName != "" {
 		for i := range ss {
 			if ss[i].PlayerState == PlayerStateUnoccupied && strings.EqualFold(ss[i].ShipName, preferredName) {
 				target = i
@@ -364,12 +478,18 @@ func (gs *GameSession) AssignShip(playerName, preferredName string) (string, err
 			}
 		}
 	}
+	if err := gs.launch(playerName, ss[target].ShipType, gs.records != nil && rank == pb.GetCombatScoresResponse_CADET); err != nil {
+		return "", err
+	}
 	if target != info.shipSlotIndex {
 		ss[info.shipSlotIndex].clearOccupant()
 		info.shipSlotIndex = target
 		ss[target].PlayerName = playerName
 	}
+	info.lastActivity = int64(gs.CurrentStardate)
+	info.replacement = false
 	ss[info.shipSlotIndex].PlayerState = PlayerStateActive
+	gs.ensureScore(playerName, info.side).stats.Commissioned++
 	return ss[info.shipSlotIndex].ShipName, nil
 }
 
@@ -384,6 +504,13 @@ func (gs *GameSession) KillPlayer(playerName string) error {
 	if ss[info.shipSlotIndex].PlayerState != PlayerStateActive {
 		return fmt.Errorf("player %q is not in active state", playerName)
 	}
+	gs.cancelMovement(playerName)
+	follower := gs.releaseTow(gs.ships[playerName])
+	gs.releaseDocking(gs.ships[playerName])
+	gs.closeRadio(gs.ships[playerName])
+	delete(gs.ships, playerName)
+	gs.ensureScore(playerName, info.side).stats.Lost++
+	info.replacement = true
 	ss[info.shipSlotIndex].PlayerState = PlayerStateKillQueue
 
 	entry := KillQueueEntry{
@@ -394,6 +521,23 @@ func (gs *GameSession) KillPlayer(playerName string) error {
 		EligibleAtStardate: gs.CurrentStardate + float64(gs.Config.RespawnWaitTicks),
 	}
 	gs.enqueueKill(entry)
+	if entry.EligibleAtStardate > gs.CurrentStardate {
+		// A stale deadline must never release a new occupant or a later death.
+		_ = gs.schedule(int64(entry.EligibleAtStardate), func() {
+			if gs.players[playerName] != info {
+				return
+			}
+			for _, e := range gs.KillQueue {
+				if e == entry {
+					_ = gs.RespawnToLobby(playerName)
+					return
+				}
+			}
+		})
+	}
+	if follower != nil {
+		gs.startNext(follower)
+	}
 	return nil
 }
 
@@ -401,6 +545,10 @@ func (gs *GameSession) KillPlayer(playerName string) error {
 // the oldest entry when the queue is full.
 func (gs *GameSession) enqueueKill(entry KillQueueEntry) {
 	if len(gs.KillQueue) >= 10 {
+		old := gs.KillQueue[0]
+		if info := gs.players[old.PlayerName]; info != nil {
+			gs.slots(info.side)[info.shipSlotIndex].PlayerState = PlayerStateLobby
+		}
 		gs.KillQueue = gs.KillQueue[1:]
 	}
 	gs.KillQueue = append(gs.KillQueue, entry)
@@ -431,28 +579,50 @@ func (gs *GameSession) RespawnToLobby(playerName string) error {
 	// Transition the slot back to LOBBY.
 	info := gs.players[playerName]
 	ss := gs.slots(info.side)
+	info.lastActivity = int64(gs.CurrentStardate)
 	ss[info.shipSlotIndex].PlayerState = PlayerStateLobby
 	return nil
 }
 
-// CheckVictory returns true and the winning side if all ships on a side are
-// either unoccupied or in the kill queue (i.e., no active or lobby players
-// remain on that side while the other side has at least one active player).
-// Returns false if no victory condition is met.
+// CheckVictory evaluates both sides after all events for the tick. A draw
+// has no winning side. A pending respawn requires a surviving holding.
 func (gs *GameSession) CheckVictory() (bool, Side) {
 	if gs.State != SessionStateActive {
 		return false, SideUnspecified
 	}
-	fedActive := gs.CountActive(SideFederation) + gs.CountLobby(SideFederation)
-	empActive := gs.CountActive(SideEmpire) + gs.CountLobby(SideEmpire)
-
-	if fedActive == 0 && empActive > 0 {
-		return true, SideEmpire
-	}
-	if empActive == 0 && fedActive > 0 {
+	fed := gs.CountActive(SideFederation) > 0 || gs.hasHolding(SideFederation)
+	emp := gs.CountActive(SideEmpire) > 0 || gs.hasHolding(SideEmpire)
+	switch {
+	case fed && emp:
+		return false, SideUnspecified
+	case fed:
 		return true, SideFederation
+	case emp:
+		return true, SideEmpire
+	default:
+		return true, SideUnspecified
 	}
-	return false, SideUnspecified
+}
+
+type departure struct {
+	side        Side
+	replacement bool
+	rejoinAt    int64
+}
+
+func (gs *GameSession) hasHolding(side Side) bool {
+	base := galaxy.FederationBase
+	if side == SideEmpire {
+		base = galaxy.EmpireBase
+	}
+	for x := range gs.Galaxy {
+		for _, tile := range gs.Galaxy[x] {
+			if tile.Object == base || tile.Object == galaxy.Planet && tile.Owner == base {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // ---------------------------------------------------------------------------
@@ -518,6 +688,7 @@ func (gs *GameSession) LobbyPoints() string {
 	sb.WriteString(fmt.Sprintf("Federation: %d active, %d in lobby\n", fedActive, fedLobby))
 	sb.WriteString(fmt.Sprintf("Empire:     %d active, %d in lobby\n", empActive, empLobby))
 	sb.WriteString(fmt.Sprintf("Kills in queue: %d\n", len(gs.KillQueue)))
+	sb.WriteString(fmt.Sprintf("Combat points (tenths): Federation %d, Empire %d\n", gs.teamScores[SideFederation].proto().TotalTenths, gs.teamScores[SideEmpire].proto().TotalTenths))
 	return sb.String()
 }
 

@@ -133,6 +133,6 @@ for local development.
 For a local smoke test, start the server and run Ping in a second terminal.
 
 ```sh
-go run ./cmd/cyclopsd -listen 127.0.0.1:50051
+go run ./cmd/cyclopsd -listen 127.0.0.1:50051 -data-dir ./data
 go run ./cmd/cyclops ping -server 127.0.0.1:50051
 ```

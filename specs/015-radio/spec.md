@@ -1,8 +1,6 @@
 # Ship radio and player communications
 
-**Status** TELL across the Void, cloaked messaging, direct Acheron contact and
-reception filters are confirmed. TELL and DISTRESS are transient. Other radio proposals remain under review.
-Existing radio damage, DISTRESS and mandatory notification rules remain in force.
+**Status** RADIO, TELL, DISTRESS, remote LIST reports and direct Acheron contact are implemented.
 
 ## Player scenario
 
@@ -154,3 +152,24 @@ RADIO.FOR manages reception and sender filters, and OUTMSG.FOR checks
 those filters before display. GETCMD.FOR drains pending messages.
 DECWAR also filters some base reports through radio settings. Cyclops
 keeps its mandatory announcements independent.
+
+## Live delivery
+
+RadioCommand and WatchRadio are additive v1 methods. Commands share the
+same request ID history as other ship actions. TELL does not change the
+sender's radio settings or remove filters. Address abbreviations resolve
+against the static ship registry so a rejection does not disclose who is
+active. Reserve the explicit ACHERON address for the NPC.
+
+Each active ship can open one WatchRadio stream. A READY frame confirms
+it can receive messages. The stream uses the existing session username
+trust model. A disconnected, busy or slow receiver cannot hold up the
+simulation. Only a bounded live buffer exists, so an overloaded listener
+can miss messages. No radio message is stored in snapshots or combat
+history. A new stream receives no old messages. A successful transmission
+does not indicate which receivers were connected or heard it.
+
+WatchRadio clients treat the message field as player-supplied data.
+For the CLI, quote the entire TELL expression at the shell to preserve
+whitespace, semicolons and slashes exactly. Radio control characters and
+line breaks are escaped in the terminal display.

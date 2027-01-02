@@ -1,6 +1,6 @@
 # Gameplay balance configuration
 
-**Status** Adopted design. Runtime configuration loading is pending.
+**Status** Adopted design. The startup loader validates the common file. Gameplay settings take effect as their systems are implemented.
 
 ## Operator scenario
 
@@ -55,7 +55,7 @@ arrival. IMPULSE and GATE still take two ticks.
 | [Acheron contact](../005-acheron-npc/spec.md#acheron-contact) | `acheron.tell_relocation_percent` defaults to 25. Require an integer from 0 through 100. | — |
 | [Red Alert](../009-ship-systems/spec.md#red-alert) | `alerts.red_alert_ticks` requires a positive integer. Default 15 simulation ticks from the latest qualifying event. | — |
 | [Cloaking](../009-ship-systems/spec.md#acheron-cloaking) | `cloaking.recloak_cooldown_ticks` defaults to 3 simulation ticks after the last shot. Require a positive integer. | — |
-| Movement | Command durations, one-tick engine stall, class warp ranges, [damage-based range limits](../008-ship-movement/spec.md#damaged-warp-range) and towing multiplier | Propulsion costs |
+| Movement | Command durations, one-tick engine stall, class warp ranges, [damage-based range limits](../008-ship-movement/spec.md#damaged-warp-range) and towing multiplier, 4 energy per squared sector, 2× with shields up | — |
 | Energy, shields and hull | Per-profile energy and hull capacities, alert percentage, shield activation cost | Transfer losses and docking amounts |
 | [Ship shield damage](../009-ship-systems/spec.md#ship-shield-damage) | 75% energy cost, 10% minimum depletion factor, nova loss of 20–30% of capacity | Fractional rounding |
 | [Torpedo flight](../011-combat-weapons/spec.md#photon-torpedoes) | One tick between burst launches, two sectors per tick starting one tick after launch | Range distribution |

@@ -3,6 +3,7 @@ package galaxy
 
 import (
 	"fmt"
+	"io"
 	"math/rand/v2"
 	"strings"
 
@@ -24,8 +25,14 @@ const (
 )
 
 type Sector struct {
-	Object Object
-	Void   bool
+	Owner                      Object // Planet allegiance uses FederationBase, EmpireBase or Empty (neutral).
+	Discovered                 bool
+	Object                     Object
+	Void                       bool
+	Device                     bool
+	Energy, Shields, Integrity int
+	Builds                     int
+	OwnershipRevision          uint64
 }
 
 // Map is indexed by [x][y], with (0,0) at the lower left.
@@ -47,9 +54,9 @@ type counts struct {
 }
 type point [2]int
 type Layout struct {
-	fixed           Map
-	inside, outside []point
-	counts          counts
+	fixed                       Map
+	inside, outside, approaches []point
+	counts                      counts
 }
 
 func Parse(data string) (*Layout, error) {
@@ -67,6 +74,9 @@ func Parse(data string) (*Layout, error) {
 	decoder.KnownFields(true)
 	if err := decoder.Decode(&cfg); err != nil {
 		return nil, err
+	}
+	if decoder.Decode(new(any)) != io.EOF {
+		return nil, fmt.Errorf("expected one galaxy document")
 	}
 	if cfg.Width != Size || cfg.Height != Size {
 		return nil, fmt.Errorf("expected %d by %d galaxy", Size, Size)
@@ -95,6 +105,10 @@ func Parse(data string) (*Layout, error) {
 			if s.Object == Gate {
 				continue
 			}
+			if l.nearGate(x, y) {
+				l.approaches = append(l.approaches, point{x, y})
+				continue
+			}
 			if s.Void {
 				l.inside = append(l.inside, point{x, y})
 			} else {
@@ -104,50 +118,100 @@ func Parse(data string) (*Layout, error) {
 	}
 	c := l.counts
 	if !c.Stars.valid() || !c.Holes.valid() || c.Bases < 1 || c.Bases > Size*Size || c.Planets < 2 || c.Planets > Size*Size ||
-		(len(cfg.Void) > 0 && len(l.inside) < 2) || len(l.outside) < 1 || 2*c.Bases+c.Planets+c.Stars.Max+c.Holes.Max > len(l.inside)+len(l.outside) {
+		(len(cfg.Void) > 0 && len(l.inside) < 2) || len(l.outside) < 1 || c.Planets+c.Stars.Max > len(l.inside)+len(l.outside) ||
+		2*c.Bases+c.Planets+c.Stars.Max+c.Holes.Max > len(l.inside)+len(l.outside)+len(l.approaches) {
 		return nil, fmt.Errorf("invalid generation counts or insufficient available sectors")
 	}
 	return l, nil
 }
 
-// Generate samples without replacement. Draw black holes last so toggling
-// them leaves all other objects unchanged for a given seed.
+func (l *Layout) nearGate(x, y int) bool {
+	for i := max(0, x-1); i <= min(Size-1, x+1); i++ {
+		for j := max(0, y-1); j <= min(Size-1, y+1); j++ {
+			if l.fixed[i][j].Object == Gate {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func (l *Layout) PlanetCount() int  { return l.counts.Planets }
+func (l *Layout) BasesPerSide() int { return l.counts.Bases }
+
+// Generate samples without replacement. Place restricted objects before
+// adding the gate approaches to the pool. Draw optional holes last.
 func (l *Layout) Generate(seed uint64, blackHoles bool) *Map {
 	r := rand.New(rand.NewPCG(seed, 0))
 	m := l.fixed
-	free := make([]point, 0, len(l.inside)+len(l.outside))
-	free = append(free, l.inside...)
-	free = append(free, l.outside...)
-	place := func(start, end int, obj Object) {
-		i := start + r.IntN(end-start)
-		p := free[i]
+	inside := append([]point(nil), l.inside...)
+	outside := append([]point(nil), l.outside...)
+	place := func(pool *[]point, obj Object) {
+		a := *pool
+		i := r.IntN(len(a))
+		p := a[i]
 		m[p[0]][p[1]].Object = obj
-		free[i], free[start] = free[start], free[i]
+		a[i] = a[len(a)-1]
+		*pool = a[:len(a)-1]
 	}
-	next := 0
-	planets, reservedStars := l.counts.Planets, 0
-	if len(l.inside) > 0 {
-		// Reserve two Void sectors and one accessible planet before mixing pools.
-		place(0, len(l.inside), Planet)
-		place(1, len(l.inside), Star)
-		place(len(l.inside), len(free), Planet)
-		free[2], free[len(l.inside)] = free[len(l.inside)], free[2]
-		next = 3
+	planets, stars := l.counts.Planets, l.counts.Stars.draw(r)
+	if len(inside) > 0 {
+		place(&inside, Planet)
+		place(&inside, Star)
+		place(&outside, Planet)
 		planets -= 2
-		reservedStars = 1
+		stars--
 	}
-	scatter := func(obj Object, n int) {
-		for range n {
-			place(next, len(free), obj)
-			next++
+	free := append(outside, inside...)
+	for range planets {
+		place(&free, Planet)
+	}
+	for range stars {
+		place(&free, Star)
+	}
+	free = append(free, l.approaches...)
+	for range l.counts.Bases {
+		place(&free, FederationBase)
+		place(&free, EmpireBase)
+	}
+	if blackHoles {
+		for range l.counts.Holes.draw(r) {
+			place(&free, BlackHole)
 		}
 	}
-	scatter(FederationBase, l.counts.Bases)
-	scatter(EmpireBase, l.counts.Bases)
-	scatter(Planet, planets)
-	scatter(Star, l.counts.Stars.draw(r)-reservedStars)
-	if blackHoles {
-		scatter(BlackHole, l.counts.Holes.draw(r))
-	}
 	return &m
+}
+
+// PlaceDevices uses an independent seeded stream. The first device must
+// be reachable by a ship that cannot yet enter the Void.
+func (m *Map) PlaceDevices(seed uint64, count int) error {
+	var normal, hidden []*Sector
+	for x := range m {
+		for y := range m[x] {
+			s := &m[x][y]
+			if s.Object != Planet || s.Device {
+				continue
+			}
+			if s.Void {
+				hidden = append(hidden, s)
+			} else {
+				normal = append(normal, s)
+			}
+		}
+	}
+	if count < 1 || len(normal) == 0 || count > len(normal)+len(hidden) {
+		return fmt.Errorf("cannot place %d devices", count)
+	}
+	r := rand.New(rand.NewPCG(seed, 1))
+	first := r.IntN(len(normal))
+	normal[first], normal[0] = normal[0], normal[first]
+	all := append(normal, hidden...)
+	for i := range count {
+		if i > 0 {
+			j := i + r.IntN(len(all)-i)
+			all[i], all[j] = all[j], all[i]
+		}
+		all[i].Device = true
+	}
+	return nil
 }

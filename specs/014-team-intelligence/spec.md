@@ -1,6 +1,6 @@
 # LIST and shared team intelligence
 
-**Status** Requirements draft. Live planetary intelligence and galaxy-wide SUMMARY totals are confirmed.
+**Status** LIST, SUMMARY, and DISTRESS are implemented.
 
 ## Known planets
 
@@ -125,3 +125,25 @@ Assistance requested.
    gets the report. Repeat with a sender in the Void and verify unequipped
    teammates receive nothing. Retry the same request within the retry
    window and verify there is no second broadcast or new radio roll.
+
+## Runtime interface
+
+GetTeamIntelligence is an additive v1 read at the head of the active
+ship's command queue. Each request takes a fresh snapshot. A retry may
+observe a later tick and makes its own radio reliability checks. A
+standalone SUMMARY makes no radio checks. Older clients can keep
+using the public session roster. Older servers reply UNIMPLEMENTED.
+
+LIST with no sections lists known planets, known starbases and other
+friendly ships. Planet and base filters use live allegiance and
+coordinates. Distances are measured in sectors including diagonals.
+CLOSEST considers only friendly ships with a successful position report.
+Remote ship reports use the in-game radios independently of the live
+TELL and DISTRESS listener. Switching either radio off disables the
+remote report, while a local sensor report remains available.
+
+SUMMARY counts visible active players on both teams, including ships in
+transit, and surviving installations. It counts the requester's own ship
+even while cloaked. The Acheron is outside the two teams. Ship LIST entries
+require normal space. Combined SUMMARY and LIST use the same tick and
+aggregate totals remain independent of LIST filters.

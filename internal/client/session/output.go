@@ -21,6 +21,7 @@ func FormatCreate(resp *sessionv1.CreateSessionResponse) string {
 	}
 	sb.WriteString(fmt.Sprintf("Acheron: %v  Black holes: %v\n", cfg.GetAcheronEnabled(), cfg.GetBlackHolesEnabled()))
 	sb.WriteString(fmt.Sprintf("Respawn wait: %d ticks\n", cfg.GetRespawnWaitTicks()))
+	sb.WriteString(formatRecordHolder(resp.GetRecordHolder()))
 	return sb.String()
 }
 
@@ -61,6 +62,7 @@ func FormatJoin(resp *sessionv1.JoinSessionResponse) string {
 		sb.WriteString(fmt.Sprintf("Note: you were redirected — %s\n", resp.GetRedirectReason()))
 	}
 	sb.WriteString(fmt.Sprintf("Acheron: %v  Black holes: %v\n", resp.GetAcheronEnabled(), resp.GetBlackHolesEnabled()))
+	sb.WriteString(formatRecordHolder(resp.GetRecordHolder()))
 	return sb.String()
 }
 
@@ -81,11 +83,15 @@ func FormatActivate(resp *sessionv1.ActivateShipResponse) string {
 	if resp == nil {
 		return "no response\n"
 	}
-	return fmt.Sprintf("Ship activated: %s (%s side)  Session: %s\n",
+	line := fmt.Sprintf("Ship activated: %s (%s side)  Session: %s\n",
 		resp.GetShipName(),
 		sideLabel(resp.GetSide()),
 		sessionStateLabel(resp.GetSessionState()),
 	)
+	if p := resp.GetPosition(); p != nil {
+		line += fmt.Sprintf("Position: (%d, %d)\n", p.X, p.Y)
+	}
+	return line
 }
 
 // FormatKillQueue renders a GetKillQueueStatusResponse for terminal display.

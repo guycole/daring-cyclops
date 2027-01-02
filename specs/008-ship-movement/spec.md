@@ -36,12 +36,14 @@ Numerical balance values are defaults under the [gameplay balance configuration]
   boundary. Do not reroute or inflict collision damage. An Acheron device
   permits Void transit. Entering a black hole destroys the ship regardless
   of equipment. See the [galaxy rules](../004-galaxy-model/spec.md).
-- **FR-005** Express travel and recovery times in session ticks. Proposed
-  warp energy is proportional to squared distance and doubles with shields
-  up. For an accepted MOVE or IMPULSE command, charge the full energy
+- **FR-005** Express travel and recovery times in session ticks. For playtesting,
+  charge `movement.energy_per_distance_squared` (default 4) times distance
+  squared and apply `movement.shields_up_multiplier` (default 2) with
+  shields raised. For an accepted MOVE or IMPULSE command, charge the full energy
   cost for the requested distance even if an obstruction shortens the
   trip or prevents all movement. Reject off-map destinations before
-  charging energy. Exact energy costs remain open.
+  charging energy. DECWAR MOVE.FOR charges 40 internal tenths per
+  squared sector. IMPULSE uses the same calculation at distance one.
 
 ## Damaged warp range
 
@@ -55,7 +57,11 @@ Numerical balance values are defaults under the [gameplay balance configuration]
   engagement roll, delay or energy charge. Within range, apply FR-022
   using the unrounded engine reliability. A successful engagement risks
   overdrive damage only when the requested distance exceeds the class's
-  unchanged `safe` range. Repairs affect subsequent commands.
+  unchanged `safe` range. Repairs affect subsequent commands. The initial
+  DECWAR-inspired playtest rate is 10 percentage points per excess sector
+  (capped at 100%), adding 1–400 whole damage points uniformly on failure.
+  Tune `movement.overdrive_risk_per_sector_percent` and
+  `movement.overdrive_max_damage` in YAML.
 
 ## Stargate operation
 
@@ -359,3 +365,23 @@ Rejecting it preserves both balances.
 Resolve occupied warp origins. Decide spawn safety, trajectory rounding,
 computed targets and when to check moving obstacles.
 No wire changes or gameplay implementation are included in this draft.
+
+## Additive v1 movement contract
+
+Use [SessionService.MoveShip](../002-game-session/contracts/session.proto)
+for MOVE, IMPULSE and GATE. The client supplies a session, player, unique
+request ID and mode. MOVE and IMPULSE require a signed coordinate pair,
+absolute unless relative is set. GATE takes no coordinates. A successful
+activation also returns the player's own position. Public roster responses
+never carry positions.
+
+The unary call waits for completion. A deadline does not cancel an accepted
+order. Retry identical input with the same ID to join the pending operation
+or replay its result. Keep the last 128 completed IDs per player per game,
+plus pending calls. Reusing a retained ID with different arguments returns
+ALREADY_EXISTS. After eviction do not retry automatically. Check the ship
+before issuing another order. Invalid requests return INVALID_ARGUMENT,
+failed gameplay checks return FAILED_PRECONDITION with MovementFailure
+details, and an unavailable old server returns UNIMPLEMENTED. Never replay
+a failed call as a different command. Existing RPCs and fields remain
+compatible. No migration is required. Older clients ignore the new field.

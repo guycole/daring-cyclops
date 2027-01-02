@@ -1,8 +1,6 @@
 # Administrative shutdown
 
-**Status** Requirements draft. Countdown, client notices and final record
-writes are pending implementation. The current server does not handle
-termination signals gracefully.
+**Status** SIGINT and SIGTERM start the configured countdown and finalize records. Current countdown notices are available through the combat feed and session RPC metadata.
 
 ## Operator command
 

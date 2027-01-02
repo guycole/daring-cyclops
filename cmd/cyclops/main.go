@@ -85,17 +85,85 @@ func runSession(args []string, stdout, stderr io.Writer) int {
 	case "create":
 		return runSessionCreate(args[1:], stdout, stderr)
 	case "list":
+		for _, arg := range args[1:] {
+			name, _, _ := strings.Cut(strings.TrimLeft(arg, "-"), "=")
+			if strings.HasPrefix(arg, "-") && (name == "session" || name == "player") {
+				return runIntelligence("list", args[1:], stdout, stderr)
+			}
+		}
 		return runSessionList(args[1:], stdout, stderr)
+	case "honor-roll", "chronicles":
+		if err := sessioncmd.RunHistory(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "intel", "summary":
+		return runIntelligence(args[0], args[1:], stdout, stderr)
 	case "join":
 		return runSessionJoin(args[1:], stdout, stderr)
 	case "lobby":
 		return runSessionLobby(args[1:], stdout, stderr)
+	case "scan", "sc", "srscan", "sr":
+		if err := sessioncmd.RunScan(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "radio", "ra", "tell", "te", "distress", "radio-listen":
+		if err := sessioncmd.RunRadio(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "capture", "build":
+		if err := sessioncmd.RunPlanetAction(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "drop-mine", "drop", "scores":
+		if err := sessioncmd.RunMinesAndScores(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "shields", "torpedo", "torpedoes":
+		if err := sessioncmd.RunWeapons(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "phaser", "phasers", "combat":
+		if err := sessioncmd.RunCombat(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "energy", "transfer-energy":
+		if err := sessioncmd.RunTransferEnergy(context.Background(), args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "dock":
+		if err := sessioncmd.RunDock(context.Background(), args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	case "move", "impulse", "gate":
+		if err := sessioncmd.RunMovement(context.Background(), args[0], args[1:], stdout, stderr); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
 	case "activate":
 		return runSessionActivate(args[1:], stdout, stderr)
 	case "kill-queue":
 		return runSessionKillQueue(args[1:], stdout, stderr)
-	case "status":
-		return runSessionStatus(args[1:], stdout, stderr)
+	case "status", "st", "ship-status", "damage", "damages", "da":
+		return runSessionStatus(args[0], args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "unknown session sub-command %q\n", args[0])
 		printSessionUsage(stderr)
@@ -119,6 +187,7 @@ func commonSessionFlags(fs *flag.FlagSet) *clientcfg.Config {
 
 func runSessionCreate(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("session create", flag.ContinueOnError)
+	bot := fs.Bool("bot", false, "declare an automated player")
 	fs.SetOutput(stderr)
 	cfg := commonSessionFlags(fs)
 
@@ -127,7 +196,7 @@ func runSessionCreate(args []string, stdout, stderr io.Writer) int {
 	tournament := fs.String("tournament", "", "tournament name (required for tournament mode)")
 	acheron := fs.Bool("acheron", true, "enable Acheron NPC")
 	blackholes := fs.Bool("blackholes", false, "enable black holes")
-	respawn := fs.Int("respawn", 120, "respawn wait ticks")
+	respawn := fs.Int("respawn", 0, "respawn wait ticks (0 uses server default)")
 
 	if err := fs.Parse(args); err != nil {
 		return 1
@@ -137,7 +206,12 @@ func runSessionCreate(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 
+	if *respawn < 0 || *respawn > 2147483647 {
+		fmt.Fprintln(stderr, "error: -respawn must be between 0 and 2147483647")
+		return 1
+	}
 	resp, err := sessioncmd.RunCreate(context.Background(), *cfg, sessioncmd.CreateOptions{
+		Automated:         *bot,
 		PlayerName:        *player,
 		GameMode:          *mode,
 		TournamentName:    *tournament,
@@ -184,6 +258,7 @@ func runSessionList(args []string, stdout, stderr io.Writer) int {
 
 func runSessionJoin(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("session join", flag.ContinueOnError)
+	bot := fs.Bool("bot", false, "declare an automated player")
 	fs.SetOutput(stderr)
 	cfg := commonSessionFlags(fs)
 
@@ -204,6 +279,7 @@ func runSessionJoin(args []string, stdout, stderr io.Writer) int {
 	}
 
 	resp, err := sessioncmd.RunJoin(context.Background(), *cfg, sessioncmd.JoinOptions{
+		Automated:     *bot,
 		SessionID:     *sessionID,
 		PlayerName:    *player,
 		PreferredSide: *side,
@@ -338,11 +414,12 @@ func runSessionKillQueue(args []string, stdout, stderr io.Writer) int {
 // session status
 // ---------------------------------------------------------------------------
 
-func runSessionStatus(args []string, stdout, stderr io.Writer) int {
+func runSessionStatus(command string, args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("session status", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	cfg := commonSessionFlags(fs)
 
+	player := fs.String("player", "", "acting player for private ship status")
 	sessionID := fs.String("session", "", "session ID (required)")
 
 	if err := fs.Parse(args); err != nil {
@@ -353,6 +430,21 @@ func runSessionStatus(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 
+	if command != "status" || *player != "" {
+		if *player == "" {
+			fmt.Fprintln(stderr, "error: -player is required for ship reports")
+			return 1
+		}
+		if err := sessioncmd.RunShipStatus(context.Background(), *cfg, *sessionID, *player, command, fs.Args(), stdout); err != nil {
+			fmt.Fprintln(stderr, err)
+			return 1
+		}
+		return 0
+	}
+	if fs.NArg() != 0 {
+		fmt.Fprintln(stderr, "error: provide -player for ship status fields")
+		return 1
+	}
 	resp, err := sessioncmd.RunStatus(context.Background(), *cfg, sessioncmd.StatusOptions{
 		SessionID: *sessionID,
 	})
@@ -375,5 +467,13 @@ func printUsage(output io.Writer) {
 
 func printSessionUsage(output io.Writer) {
 	fmt.Fprintln(output, "usage: cyclops session <sub-command> [flags]")
-	fmt.Fprintln(output, "sub-commands: create, list, join, lobby, activate, kill-queue, status")
+	fmt.Fprintln(output, "sub-commands: create, list, join, lobby, activate, move, impulse, gate, dock, energy, shields, phaser, torpedoes, drop-mine, capture, build, intel, summary, radio, tell, distress, combat, scores, honor-roll, chronicles, scan (sc), srscan (sr), kill-queue, status, ship-status (st), damage (da)")
+}
+
+func runIntelligence(command string, args []string, stdout, stderr io.Writer) int {
+	if err := sessioncmd.RunIntelligence(context.Background(), command, args, stdout, stderr); err != nil {
+		fmt.Fprintln(stderr, err)
+		return 1
+	}
+	return 0
 }

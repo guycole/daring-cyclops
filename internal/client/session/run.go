@@ -16,6 +16,7 @@ import (
 
 // CreateOptions parameterises a CreateSession call.
 type CreateOptions struct {
+	Automated         bool
 	PlayerName        string
 	GameMode          string // "regular" or "tournament"
 	TournamentName    string
@@ -31,6 +32,7 @@ type ListOptions struct {
 
 // JoinOptions parameterises a JoinSession call.
 type JoinOptions struct {
+	Automated     bool
 	SessionID     string
 	PlayerName    string
 	PreferredSide string // "federation" or "empire"
@@ -93,8 +95,9 @@ func RunCreate(ctx context.Context, cfg clientcfg.Config, opts CreateOptions) (*
 
 	client := sessionv1.NewSessionServiceClient(conn)
 	return client.CreateSession(rpcCtx, &sessionv1.CreateSessionRequest{
-		PlayerName: opts.PlayerName,
-		Config:     buildProtoConfig(opts),
+		PlayerName:     opts.PlayerName,
+		Config:         buildProtoConfig(opts),
+		ControllerType: clientController(opts.Automated),
 	})
 }
 
@@ -124,9 +127,10 @@ func RunJoin(ctx context.Context, cfg clientcfg.Config, opts JoinOptions) (*sess
 
 	client := sessionv1.NewSessionServiceClient(conn)
 	return client.JoinSession(rpcCtx, &sessionv1.JoinSessionRequest{
-		SessionId:     opts.SessionID,
-		PlayerName:    opts.PlayerName,
-		PreferredSide: parseSide(opts.PreferredSide),
+		SessionId:      opts.SessionID,
+		PlayerName:     opts.PlayerName,
+		PreferredSide:  parseSide(opts.PreferredSide),
+		ControllerType: clientController(opts.Automated),
 	})
 }
 
@@ -244,4 +248,11 @@ func parseLobbyCommand(s string) sessionv1.LobbyCommand {
 	default:
 		return sessionv1.LobbyCommand_LOBBY_COMMAND_UNSPECIFIED
 	}
+}
+
+func clientController(automated bool) sessionv1.ControllerType {
+	if automated {
+		return sessionv1.ControllerType_CONTROLLER_TYPE_AUTOMATED
+	}
+	return sessionv1.ControllerType_CONTROLLER_TYPE_HUMAN
 }

@@ -1,6 +1,6 @@
 # Feature Specification: Acheron NPC
 
-**Status** Draft for review. The session option exists. NPC gameplay is pending.
+**Status** NPC lifecycle, tactics, combat and radio contact are implemented.
 
 The Acheron gives solo players an opponent and threatens both sides in
 multiplayer games. The server controls one independent hostile ship per
@@ -339,3 +339,17 @@ The binary protobuf field numbers remain 3 and 4 respectively, both using
 the boolean wire encoding. Older clients that omit false receive the enabled
 default. Upgrade the server before clients to honor explicit disable requests.
 The CLI flag, generated source names, and JSON keys change in this release.
+
+## Runtime integration
+
+NPC decisions and lifecycle are server-owned. SCAN omits the cloaked or
+warping ship. The private, coordinate-free announcement uses the existing
+combat feed and can be read with `session combat`. The first tactical
+action can occur on the tick after spawn. Ordinary weapon hits,
+installation defenses and hazards apply through the same simulation as
+player combat. The scoreboard gives Acheron a separate session total.
+
+The event and score fields are additive to v1. Older clients can keep
+their current version. TELL relocation uses the live radio channel. A pending movement keeps
+its timing and displacement relative to the new sector. No NPC control
+RPC is required.

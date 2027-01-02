@@ -5,6 +5,7 @@
 !cmd/**/*.go
 !config/
 !config/layout.go
+!config/cyclops.example.yaml
 !config/galaxy.yaml
 !gen/
 !gen/**/*.go

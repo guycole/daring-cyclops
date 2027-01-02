@@ -138,6 +138,37 @@ service SessionService {
   // Only valid while the caller's player_state is PLAYER_STATE_LOBBY.
   rpc ActivateShip(ActivateShipRequest) returns (ActivateShipResponse);
 
+  // Wait for the queued order. Retry a lost reply with the same request_id.
+  rpc MoveShip(MoveShipRequest) returns (MoveShipResponse);
+
+  // Each retry observes a fresh snapshot in ship command order.
+  rpc Scan(ScanRequest) returns (ScanResponse);
+
+  // Private, queued snapshot. A retry reads the state at its own execution tick.
+  rpc GetTeamIntelligence(TeamIntelligenceRequest) returns (TeamIntelligenceResponse);
+  rpc GetShipStatus(GetShipStatusRequest) returns (GetShipStatusResponse);
+
+  // Resupply at an adjacent friendly planet or starbase in ship command order.
+  rpc DockShip(DockShipRequest) returns (DockShipResponse);
+
+  // Transfer ship energy to an adjacent friendly ship.
+  rpc TransferEnergy(TransferEnergyRequest) returns (TransferEnergyResponse);
+
+  rpc FirePhaser(FirePhaserRequest) returns (FirePhaserResponse);
+  rpc RadioCommand(RadioRequest) returns (RadioResponse);
+  rpc WatchRadio(WatchRadioRequest) returns (stream RadioEvent);
+  rpc PlanetAction(PlanetActionRequest) returns (PlanetActionResponse);
+  rpc DropMine(DropMineRequest) returns (DropMineResponse);
+  rpc GetHonorRoll(HonorRollRequest) returns (HonorRollResponse);
+  rpc GetChronicles(ChroniclesRequest) returns (ChroniclesResponse);
+  rpc GetCombatScores(GetCombatScoresRequest) returns (GetCombatScoresResponse);
+  rpc SetShields(ShieldRequest) returns (ShieldResponse);
+  // Queued subsystem maintenance and reciprocal friendly towing.
+  rpc RepairShip(RepairShipRequest) returns (RepairShipResponse);
+  rpc Tractor(TractorRequest) returns (TractorResponse);
+  rpc FireTorpedoes(TorpedoRequest) returns (TorpedoResponse);
+  rpc ListCombatEvents(ListCombatEventsRequest) returns (ListCombatEventsResponse);
+
   // Return the kill queue countdown for a player waiting to respawn.
   // Only meaningful when the caller's player_state is PLAYER_STATE_KILL_QUEUE.
   rpc GetKillQueueStatus(GetKillQueueStatusRequest) returns (GetKillQueueStatusResponse);
@@ -152,6 +183,7 @@ service SessionService {
 // ---------------------------------------------------------------------------
 
 message CreateSessionRequest {
+  ControllerType controller_type = 3;
   // Name of the creating player.
   string player_name = 1;
   // Game options chosen by the first player.
@@ -159,6 +191,7 @@ message CreateSessionRequest {
 }
 
 message CreateSessionResponse {
+  HonorEntry record_holder = 3;
   // Server-generated UUID for the new session.
   string session_id = 1;
   // Confirmed configuration (server may apply defaults for zero-value fields).
@@ -180,6 +213,7 @@ message JoinSessionRequest {
   // Preferred side. The server may redirect to the other side if the
   // requested side is full or the teams are too unbalanced.
   Side preferred_side = 3;
+  ControllerType controller_type = 4;
 }
 
 message JoinSessionResponse {
@@ -192,6 +226,7 @@ message JoinSessionResponse {
   // Whether the session enables the Acheron and black holes, for lobby display.
   bool acheron_enabled = 4;
   bool black_holes_enabled = 5;
+  HonorEntry record_holder = 6;
 }
 
 // Lobby commands available before a player activates a ship.
@@ -237,6 +272,7 @@ message ActivateShipResponse {
   Side side = 2;
   // The session transitions to ACTIVE on the first successful ActivateShip.
   SessionState session_state = 3;
+  Position position = 4;
 }
 
 message GetKillQueueStatusRequest {
@@ -258,4 +294,751 @@ message GetSessionStatusRequest {
 
 message GetSessionStatusResponse {
   SessionStatus status = 1;
+}
+
+
+message Position {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+enum MovementMode {
+  MOVEMENT_MODE_UNSPECIFIED = 0;
+  MOVEMENT_MODE_MOVE = 1;
+  MOVEMENT_MODE_IMPULSE = 2;
+  MOVEMENT_MODE_GATE = 3;
+}
+
+message MoveShipRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  MovementMode mode = 4;
+  Position destination = 5;
+  bool relative = 6;
+}
+
+message MoveShipResponse {
+  Position position = 1;
+  int64 completed_tick = 2;
+  bool obstructed = 3;
+  bool destroyed = 4;
+  int64 ship_energy = 5;
+  TowArrival follower = 6;
+}
+
+message TowArrival {
+  string ship_name = 1;
+  Position position = 2;
+  bool destroyed = 3;
+}
+
+// Returned in gRPC status details. Hidden gate failures share a generic reason.
+message MovementFailure {
+  enum Reason {
+    UNSPECIFIED = 0;
+    NOT_ACTIVE = 1;
+    OFF_MAP = 2;
+    OUT_OF_RANGE = 3;
+    NO_ENERGY = 4;
+    ENGINE_STALL = 5;
+    GATE_UNAVAILABLE = 6;
+    GATE_REGENERATING = 7;
+    SHIELDS_RAISED = 8;
+    CANCELLED = 9;
+    TOW_ACTIVE = 10;
+    TOW_PARTNER_BUSY = 11;
+  }
+  Reason reason = 1;
+  int64 retry_after_ticks = 2;
+}
+
+message ScanRequest {
+  string session_id = 1;
+  string player_name = 2;
+  bool short_range = 3;
+  enum Direction {
+    ALL = 0;
+    UP = 1;
+    DOWN = 2;
+    LEFT = 3;
+    RIGHT = 4;
+    CORNER = 5;
+  }
+  Direction direction = 4;
+  // Radii, or signed offsets for CORNER. A single radius applies to both axes.
+  optional int32 x = 5;
+  optional int32 y = 6;
+  bool warning = 7;
+}
+
+enum Heading {
+  HEADING_UNSPECIFIED = 0;
+  EAST = 1;
+  NORTHEAST = 2;
+  NORTH = 3;
+  NORTHWEST = 4;
+  WEST = 5;
+  SOUTHWEST = 6;
+  SOUTH = 7;
+  SOUTHEAST = 8;
+}
+
+message ScanCell {
+  enum Kind {
+    EMPTY = 0;
+    BLANK = 1; // Black hole or unrevealed Void.
+    STAR = 2;
+    PLANET = 3;
+    BASE = 4;
+    GATE = 5;
+    SHIP = 6;
+    ACHERON = 7;
+    MINE = 8;
+  }
+  Position position = 1;
+  Kind kind = 2;
+  Side side = 3;
+  string ship_name = 4;
+  bool warning = 5;
+  repeated Heading torpedoes = 6;
+}
+
+message ScanResponse {
+  int64 tick = 1;
+  Position origin = 2;
+  Position lower_left = 3;
+  Position upper_right = 4;
+  Side viewer_side = 5;
+  // Inclusive rectangle, north to south and west to east.
+  repeated ScanCell cells = 6;
+}
+
+message ScanFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    SYNTAX = 1;
+    NOT_ACTIVE = 2;
+    SENSORS_DISABLED = 3;
+    QUEUE_FULL = 4;
+    CANCELLED = 5;
+  }
+  Reason reason = 1;
+}
+
+message GetShipStatusRequest {
+  string session_id = 1;
+  string player_name = 2;
+}
+
+message ShipStatusFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    INVALID_REQUEST = 1;
+    NOT_ACTIVE = 2;
+    QUEUE_FULL = 3;
+    CANCELLED = 4;
+    SESSION_NOT_FOUND = 5;
+  }
+  Reason reason = 1;
+}
+
+message SubsystemReport {
+  enum Device {
+    UNSPECIFIED = 0;
+    WARP_ENGINES = 1;
+    IMPULSE_ENGINES = 2;
+    TORPEDO_TUBES = 3;
+    PHASER_CONTROL = 4;
+    DEFLECTOR_SHIELDS = 5;
+    COMPUTER = 6;
+    LIFE_SUPPORT = 7;
+    SUBSPACE_RADIO = 8;
+    TRACTOR_BEAM = 9;
+    SENSORS = 10;
+  }
+  enum Condition {
+    UNKNOWN = 0;
+    OPERATIONAL = 1;
+    DEGRADED = 2;
+    INOPERATIVE = 3;
+  }
+  Device device = 1;
+  Condition condition = 2;
+  int64 damage = 3;
+  double reliability = 4; // 0 through 1.
+}
+
+message ShipStore {
+  int64 current = 1;
+  int64 capacity = 2;
+}
+
+message GetShipStatusResponse {
+  enum Profile {
+    UNSPECIFIED = 0;
+    SCOUT = 1;
+    FIGHTER = 2;
+    TRAINER = 3;
+    MINER = 4;
+    FLAGSHIP = 5;
+  }
+  int64 tick = 1;
+  string ship_name = 2;
+  Side side = 3;
+  Profile profile = 4;
+  Position position = 5;
+  ShipStore energy = 6;
+  ShipStore shields = 7;
+  bool shields_raised = 8;
+  double effective_shield_fraction = 9; // Zero when lowered.
+  int64 hull_damage = 10;
+  int64 hull_capacity = 11;
+  bool disabled = 12;
+  bool yellow_alert = 13;
+  bool red_alert = 14;
+  bool docked = 15;
+  bool radio_enabled = 16;
+  bool acheron_device = 17;
+  bool cloaked = 18;
+  ShipStore torpedoes = 19;
+  ShipStore mines = 20; // Miner only.
+  ShipStore reserve_torpedoes = 21; // Flagship only.
+  ShipStore reserve_mines = 22; // Flagship only.
+  int64 critical_damage = 23;
+  repeated SubsystemReport subsystems = 24;
+  ShipStore life_support_reserve = 25;
+  optional int64 life_support_countdown = 26; // Absent when inactive.
+  int32 warp_range = 27;
+  int32 sensor_range = 28;
+  string tow_partner = 29; // Empty when no tractor link exists.
+}
+
+message DockShipRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  Position installation = 4;
+  // Specify either an installation or the canonical name of a Flagship.
+  string flagship_name = 5;
+}
+
+message DockShipResponse {
+  int64 completed_tick = 1;
+  Position installation = 2;
+  int64 ship_energy_received = 3;
+  int64 shield_energy_received = 4;
+  int64 torpedoes_received = 5;
+  int64 mines_received = 6;
+  int64 reserve_torpedoes_received = 7;
+  int64 reserve_mines_received = 8;
+  string flagship_name = 9;
+}
+
+message DockFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    INVALID_REQUEST = 1;
+    NOT_ACTIVE = 2;
+    QUEUE_FULL = 3;
+    CANCELLED = 4;
+    UNAVAILABLE = 5;
+    CLOAKED = 6;
+  }
+  Reason reason = 1;
+}
+
+message TransferEnergyRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  string recipient_ship_name = 4;
+  int64 energy_requested = 5;
+}
+
+message TransferEnergyResponse {
+  int64 completed_tick = 1;
+  int64 energy_debited = 2;
+  int64 energy_received = 3;
+}
+
+message TransferEnergyFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    INVALID_REQUEST = 1;
+    NOT_ACTIVE = 2;
+    QUEUE_FULL = 3;
+    CANCELLED = 4;
+    UNAVAILABLE = 5;
+    NO_DELIVERY = 6;
+  }
+  Reason reason = 1;
+}
+
+message FirePhaserRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  oneof target {
+    string ship_name = 4;
+    Position position = 5;
+  }
+  optional int32 energy = 6;
+}
+
+message FirePhaserResponse {
+  CombatEvent event = 1;
+  int64 energy_debited = 2;
+  int64 bank_ready_tick = 3;
+}
+
+message PhaserFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    INVALID_REQUEST = 1;
+    NOT_ACTIVE = 2;
+    QUEUE_FULL = 3;
+    CANCELLED = 4;
+    UNAVAILABLE = 5;
+    FRIENDLY = 6;
+    INVALID_POWER = 7;
+    NO_ENERGY = 8;
+    CONTROL_DISABLED = 9;
+  }
+  Reason reason = 1;
+}
+
+message CombatParticipant {
+  string ship_name = 1;
+  Position position = 2;
+}
+
+message CombatEvent {
+  enum Weapon {
+    UNSPECIFIED = 0;
+    PHASER = 1;
+    TORPEDO = 2;
+    NOVA = 3;
+    MINE = 4;
+    INSTALLATION_PHASER = 5;
+  }
+  uint64 id = 1;
+  int64 tick = 2;
+  Weapon weapon = 3;
+  CombatParticipant attacker = 4;
+  CombatParticipant target = 5;
+  bool hit = 6;
+  optional int64 hull_damage = 7;
+  optional int64 shield_energy_lost = 8;
+  optional double shield_fraction_remaining = 9;
+  optional bool target_destroyed = 10;
+  enum Outcome {
+    UNSPECIFIED_OUTCOME = 0;
+    IMPACT = 1;
+    DEFLECTED = 2;
+    ABSORBED = 3;
+    MISSED = 4;
+    INCOMING = 5;
+    GATE_DISABLED = 6;
+    GATE_RESTORED = 7;
+    ACHERON_ACTIVITY = 8;
+    SERVER_SHUTDOWN = 9;
+  }
+  Outcome outcome = 11;
+  Position impact = 12;
+  Heading incoming_bearing = 13;
+  int32 incoming_range = 14;
+  InstallationDefense installation = 15;
+  optional int64 shutdown_seconds = 16;
+}
+
+message ListCombatEventsRequest {
+  string session_id = 1;
+  string player_name = 2;
+  uint64 after_id = 3;
+}
+
+message ListCombatEventsResponse {
+  repeated CombatEvent events = 1;
+  optional int64 shutdown_seconds = 4;
+  uint64 latest_id = 2;
+  // True when events after the cursor are older than the retained history.
+  bool history_truncated = 3;
+}
+
+message QuitFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    RED_ALERT = 1;
+  }
+  Reason reason = 1;
+}
+
+message ShieldRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  enum Action {
+    UNSPECIFIED = 0;
+    UP = 1;
+    DOWN = 2;
+    TRANSFER = 3;
+  }
+  Action action = 4;
+  // Positive transfers to shields. Negative transfers to ship energy.
+  int32 units = 5;
+}
+message ShieldResponse {
+  int64 completed_tick = 1;
+  bool raised = 2;
+  int64 ship_energy = 3;
+  int64 shield_energy = 4;
+  int64 energy_debited = 5;
+  int64 units_transferred = 6;
+}
+message TorpedoRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  // One coordinate per round, in launch order.
+  repeated Position targets = 4;
+}
+message TorpedoResponse {
+  int32 launched = 1;
+  int32 remaining_ammunition = 2;
+  int64 completed_tick = 3;
+  bool misfired = 4;
+}
+message WeaponOrderFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    INVALID_REQUEST = 1;
+    NOT_ACTIVE = 2;
+    QUEUE_FULL = 3;
+    CANCELLED = 4;
+    UNAVAILABLE = 5;
+    NO_ENERGY = 6;
+    DEVICE_DISABLED = 7;
+    NO_AMMUNITION = 8;
+    NOT_MINER = 9;
+    CLOAKED = 10;
+    BASE_LIMIT = 11;
+    TARGET_CHANGED = 12;
+  }
+  Reason reason = 1;
+}
+
+message DropMineRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  Position destination = 4;
+  bool relative = 5;
+}
+message DropMineResponse {
+  int64 completed_tick = 1;
+  Position position = 2;
+  Position mine_position = 3; // Absent if the move did not leave a mine.
+  int32 remaining_mines = 4;
+  bool destroyed = 5;
+}
+message GetCombatScoresRequest {
+  string session_id = 1;
+}
+message GetCombatScoresResponse {
+  enum Rank {
+    UNKNOWN = 0;
+    CADET = 1;
+    LIEUTENANT = 2;
+    CAPTAIN = 3;
+    ADMIRAL = 4;
+  }
+  message Total {
+    int64 damage_tenths = 1;
+    int64 destruction_tenths = 2;
+    int64 total_tenths = 3;
+    int64 objectives_tenths = 4;
+  }
+  message Player {
+    string player_name = 1;
+    Side side = 2;
+    Rank rank = 3;
+    Total score = 4;
+  }
+  repeated Player players = 1;
+  Total federation = 2;
+  Total empire = 3;
+  Total acheron = 4;
+}
+
+message PlanetActionRequest {
+  enum Action {
+    UNSPECIFIED = 0;
+    CAPTURE = 1;
+    BUILD = 2;
+  }
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  Action action = 4;
+  Position planet = 5;
+  bool relative = 6;
+}
+
+message PlanetActionResponse {
+  int64 completed_tick = 1;
+  Position position = 2;
+  Side owner = 3;
+  int32 builds = 4;
+  bool starbase = 5;
+  bool device_discovered = 6; // Private to the captor.
+  bool ship_destroyed = 7;
+  int64 energy_debited = 8;
+  int64 points_awarded_tenths = 9;
+}
+
+message InstallationDefense {
+  Position position = 1;
+  Side side = 2; // Unspecified for a neutral planet.
+  int32 builds = 3;
+  bool starbase = 4;
+  int64 power = 5;
+  bool final_shot = 6;
+}
+
+message RadioRequest {
+  enum Action {
+    UNSPECIFIED = 0;
+    ON = 1;
+    OFF = 2;
+    GAG = 3;
+    UNGAG = 4;
+    TELL = 5;
+    DISTRESS = 6;
+  }
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+  Action action = 4;
+  repeated string recipients = 5;
+  string message = 6;
+}
+
+message RadioResponse {
+  enum Result {
+    UNSPECIFIED = 0;
+    SETTINGS_UPDATED = 1;
+    TRANSMITTED = 2;
+    TRANSMISSION_FAILED = 3;
+    ACHERON_UNAVAILABLE = 4;
+  }
+  int64 completed_tick = 1;
+  Result result = 2;
+  bool radio_enabled = 3;
+}
+
+message WatchRadioRequest {
+  string session_id = 1;
+  string player_name = 2;
+}
+
+message DistressReport {
+  Position position = 1;
+  ShipStore energy = 2;
+  int64 hull_damage = 3;
+  int64 hull_capacity = 4;
+  double shield_fraction = 5;
+  bool shields_raised = 6;
+  SubsystemReport.Condition warp_condition = 7;
+  optional int64 life_support_ticks = 8;
+}
+
+message RadioEvent {
+  enum Kind {
+    UNKNOWN = 0;
+    READY = 1;
+    MESSAGE = 2;
+    DISTRESS = 3;
+  }
+  Kind kind = 1;
+  uint64 id = 2;
+  int64 tick = 3;
+  string sender_ship_name = 4;
+  string message = 5;
+  DistressReport distress = 6;
+}
+
+message TeamIntelligenceRequest {
+  enum Section {
+    UNSPECIFIED = 0;
+    PLANETS = 1;
+    STARBASES = 2;
+    FRIENDLY_SHIPS = 3;
+    SUMMARY = 4;
+  }
+  string session_id = 1;
+  string player_name = 2;
+  // Omit sections to list planets, starbases, and friendly ships.
+  repeated Section sections = 3;
+  // Filters apply to LIST entries only. Unspecified side means neutral when present.
+  optional Side installation_side = 4;
+  Position installation_position = 5;
+  optional int32 max_distance = 6;
+  bool closest_ship = 7;
+}
+
+message TeamInstallation {
+  enum Kind {
+    UNSPECIFIED = 0;
+    PLANET = 1;
+    STARBASE = 2;
+  }
+  Position position = 1;
+  Kind kind = 2;
+  Side side = 3;
+  optional int32 builds = 4; // Present for planets, including zero.
+}
+
+message FriendlyShipReport {
+  enum Source {
+    UNAVAILABLE = 0;
+    LOCAL_SENSORS = 1;
+    RADIO = 2;
+  }
+  string ship_name = 1;
+  Source source = 2;
+  Position position = 3; // Absent when unavailable.
+  optional double shield_fraction = 4; // Present even at zero when available.
+}
+
+message TeamIntelligenceResponse {
+  message Counts {
+    Side side = 1;
+    int32 ships = 2;
+    int32 starbases = 3;
+    int32 planets = 4;
+  }
+  message Summary {
+    Counts federation = 1;
+    Counts empire = 2;
+    Counts neutral = 3;
+  }
+
+  int64 tick = 1;
+  Side viewer_side = 2;
+  repeated TeamInstallation installations = 3;
+  repeated FriendlyShipReport friendly_ships = 4;
+  Summary summary = 5; // Present only when SUMMARY was requested.
+}
+
+message TeamIntelligenceFailure {
+  enum Reason {
+    UNKNOWN = 0;
+    INVALID_REQUEST = 1;
+    NOT_ACTIVE = 2;
+    QUEUE_FULL = 3;
+    CANCELLED = 4;
+  }
+  Reason reason = 1;
+}
+
+enum ControllerType {
+  CONTROLLER_TYPE_UNSPECIFIED = 0;
+  CONTROLLER_TYPE_HUMAN = 1;
+  CONTROLLER_TYPE_AUTOMATED = 2;
+}
+message HonorRollRequest {}
+message HonorEntry {
+  string player_name = 1;
+  Side side = 2;
+  int64 score_tenths = 3;
+  google.protobuf.Timestamp ended_at = 4;
+  ControllerType controller_type = 5;
+}
+message HonorRollResponse {
+  repeated HonorEntry entries = 1;
+}
+message ChroniclesRequest {
+  uint32 limit = 1; // Zero uses the default page size.
+}
+message GameStatistics {
+  int32 ships_commissioned = 1;
+  int32 ships_lost = 2;
+  int32 enemy_ships_destroyed = 3;
+  int32 friendly_ships_destroyed = 4;
+  int32 acherons_destroyed = 5;
+  int32 starbases_destroyed = 6;
+  int32 planets_captured = 7;
+  int32 starbases_built = 8;
+}
+message ChroniclePlayer {
+  string player_name = 1;
+  Side side = 2;
+  int64 score_tenths = 3;
+  GetCombatScoresResponse.Rank rank = 4;
+  ControllerType controller_type = 5;
+  GameStatistics statistics = 6;
+}
+message ChronicleGame {
+  enum Outcome {
+    UNKNOWN = 0;
+    CONQUEST = 1;
+    DRAW = 2;
+    ABANDONED = 3;
+    INTERRUPTED = 4;
+  }
+  string session_id = 1;
+  google.protobuf.Timestamp started_at = 2;
+  google.protobuf.Timestamp ended_at = 3;
+  Outcome outcome = 4;
+  Side winning_side = 5;
+  int64 federation_tenths = 6;
+  int64 empire_tenths = 7;
+  int64 acheron_tenths = 8;
+  int32 federation_ships = 9;
+  int32 empire_ships = 10;
+  string highest_scorer = 11;
+  repeated ChroniclePlayer players = 12;
+}
+message ChroniclesResponse { repeated ChronicleGame games = 1; }
+message ActivationFailure {
+  GetCombatScoresResponse.Rank current_rank = 1;
+  GetCombatScoresResponse.Rank required_rank = 2;
+}
+
+message RepairShipRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+
+  // Omit both to apply the default repair. Amount must be positive.
+  oneof work {
+    int64 amount = 4;
+    bool all = 5;
+  }
+}
+
+message RepairShipResponse {
+  int64 completed_tick = 1;
+  // Per-device limit fixed when the repair starts.
+  int64 capped_amount = 2;
+  // Actual total explicit repair across devices, excluding automatic repairs.
+  int64 points_applied = 3;
+  repeated SubsystemReport subsystems = 4;
+}
+
+message TractorRequest {
+  string session_id = 1;
+  string player_name = 2;
+  string request_id = 3;
+
+  oneof action {
+    string target_ship_name = 4;
+    bool release = 5;
+  }
+}
+
+message TractorResponse {
+  int64 completed_tick = 1;
+  string tow_partner = 2; // Empty after releasing the link.
 }
